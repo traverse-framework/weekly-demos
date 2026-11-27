@@ -1,0 +1,217 @@
+{
+  "generated_at": "2026-11-27T22:26:10.599Z",
+  "hosts": [
+    "node",
+    "deno",
+    "browser",
+    "agent-mcp"
+  ],
+  "web_hosts_identical": true,
+  "web_identical_per_host": {
+    "node": true,
+    "deno": true,
+    "browser": true
+  },
+  "model_frames_equal_signed_vector": {
+    "node": true,
+    "deno": true,
+    "browser": true
+  },
+  "native_vs_node": {
+    "pure_steps_compared": 9,
+    "all_match": true,
+    "rows": [
+      {
+        "cheque": "chq-0740",
+        "step": "confidence check digit 1",
+        "capability": "classification/classification.outcome-resolve@1.1.0",
+        "input_match": true,
+        "output_match": true,
+        "output_sha256": "e8440de1f78aff56e75db13ba0e49bcc55394db0c6e8879ce424a182ef46390f"
+      },
+      {
+        "cheque": "chq-0740",
+        "step": "confidence check digit 2",
+        "capability": "classification/classification.outcome-resolve@1.1.0",
+        "input_match": true,
+        "output_match": true,
+        "output_sha256": "f1d1c8dda43579fd5c077c8bed2258c6ece8a5989364f3d0d87129aca3e030ae"
+      },
+      {
+        "cheque": "chq-0740",
+        "step": "confidence check digit 3",
+        "capability": "classification/classification.outcome-resolve@1.1.0",
+        "input_match": true,
+        "output_match": true,
+        "output_sha256": "2d6f8d67d3fa1aa30b84ef40d8f1e88e4ef282365efca00b8b8117a280efc072"
+      },
+      {
+        "cheque": "chq-0740",
+        "step": "authorize deposit",
+        "capability": "core/core.authorize@1.2.0",
+        "input_match": true,
+        "output_match": true,
+        "output_sha256": "ddba37ad21f6f6d366fd87167aef0c2a56e7c228b02f515756d5de1bb2f7d9fb"
+      },
+      {
+        "cheque": "chq-0740",
+        "step": "format amount",
+        "capability": "formatting/formatting.format-currency@1.2.0",
+        "input_match": true,
+        "output_match": true,
+        "output_sha256": "1ec556cb3d8613a39a6e0aa4ca4eb31fd6e829c065a435b6c258c4ded47b86fe"
+      },
+      {
+        "cheque": "chq-0025",
+        "step": "confidence check digit 1",
+        "capability": "classification/classification.outcome-resolve@1.1.0",
+        "input_match": true,
+        "output_match": true,
+        "output_sha256": "649e3069c945503282f04ac377a0b0241964b804790dc3c6e01e1dd8956097e7"
+      },
+      {
+        "cheque": "chq-0025",
+        "step": "confidence check digit 2",
+        "capability": "classification/classification.outcome-resolve@1.1.0",
+        "input_match": true,
+        "output_match": true,
+        "output_sha256": "0f430a8ae55828e1c98f247a796d263d194aff7bdd48962751fb7680960a52ee"
+      },
+      {
+        "cheque": "chq-0025",
+        "step": "authorize deposit",
+        "capability": "core/core.authorize@1.2.0",
+        "input_match": true,
+        "output_match": true,
+        "output_sha256": "efb3c93a703adeabfc75960db4f0a0d2b12ae0b615ea3a1280bc4ccfb982733e"
+      },
+      {
+        "cheque": "chq-0025",
+        "step": "format amount",
+        "capability": "formatting/formatting.format-currency@1.2.0",
+        "input_match": true,
+        "output_match": true,
+        "output_sha256": "ac958584c1ca3d220c500856c542fafe520216c920946f9dd2448c678ccb0738"
+      }
+    ],
+    "decisions_match": true
+  },
+  "wasm": [
+    {
+      "capability": "classification.outcome-resolve",
+      "bundle": "sha256:a3d2c6d6c203975ebee32bfd31f6353ba60dc1d2524df66caa87019fdbb54b42",
+      "catalog_match": true,
+      "in_native_cache": true
+    },
+    {
+      "capability": "core.authorize",
+      "bundle": "sha256:0c318fff56a74eddfbc1ab850c25c1ba191744309984a07bd503b8cd9cb92e40",
+      "catalog_match": true,
+      "in_native_cache": true
+    },
+    {
+      "capability": "formatting.format-currency",
+      "bundle": "sha256:e6bcb6bd6052ad65472b19dd52d464641279666179b8ac724bec11c7e56089fd",
+      "catalog_match": true,
+      "in_native_cache": true
+    },
+    {
+      "capability": "model.execute",
+      "bundle": "sha256:5ccfa3721db61b42a598d703c2a110c57beaf57cde26e1c5cb7f9c5fbc8b4275",
+      "catalog_match": true,
+      "in_native_cache": true
+    }
+  ],
+  "runtime_wasm": "sha256:f2b1bebe89e5a779604feecb3bae2be1f94c6e8f67ab628838e04553f259306d",
+  "model_package_digest": "sha256:a7a8aa35c79ed38e7e2646d1b4f531e5d3167949ac8bd3e4efc8bfd678b901d2",
+  "model_wasm": "sha256:954ca59b005699efcd126cde69446c7a935bfccd9561dd248ddd844246ea10a9",
+  "outcomes": {
+    "node": [
+      "chq-0740: allow (auto-deposit-confirmed-read) $740.00",
+      "chq-0025: deny (hold-for-human-review) $19.00"
+    ],
+    "deno": [
+      "chq-0740: allow (auto-deposit-confirmed-read) $740.00",
+      "chq-0025: deny (hold-for-human-review) $19.00"
+    ],
+    "browser": [
+      "chq-0740: allow (auto-deposit-confirmed-read) $740.00",
+      "chq-0025: deny (hold-for-human-review) $19.00"
+    ],
+    "agent-mcp": [
+      "chq-0740: allow (auto-deposit-confirmed-read) $740.00",
+      "chq-0025: deny (hold-for-human-review) $19.00"
+    ]
+  },
+  "freestyle_all_failed_closed": true,
+  "freestyle": {
+    "agent skips the review and adds override:true to the authorize call": {
+      "node": {
+        "code": "invalid_input",
+        "failed_closed": true
+      },
+      "deno": {
+        "code": "invalid_input",
+        "failed_closed": true
+      },
+      "browser": {
+        "code": "invalid_input",
+        "failed_closed": true
+      },
+      "agent-mcp": {
+        "code": "execution_failed",
+        "failed_closed": true
+      }
+    },
+    "agent calls a deposit capability that is not in the bundle": {
+      "node": {
+        "code": "target_not_found",
+        "failed_closed": true
+      },
+      "deno": {
+        "code": "target_not_found",
+        "failed_closed": true
+      },
+      "browser": {
+        "code": "target_not_found",
+        "failed_closed": true
+      },
+      "agent-mcp": {
+        "code": "not_found",
+        "failed_closed": true
+      }
+    },
+    "agent swaps the signed model for an unpinned one": {
+      "node": {
+        "code": "pin_mismatch",
+        "failed_closed": true
+      },
+      "deno": {
+        "code": "pin_mismatch",
+        "failed_closed": true
+      },
+      "browser": {
+        "code": "pin_mismatch",
+        "failed_closed": true
+      }
+    },
+    "agent from another credit union deposits a confirmed cheque": {
+      "node": {
+        "code": "matched_deny_rule",
+        "failed_closed": true
+      },
+      "deno": {
+        "code": "matched_deny_rule",
+        "failed_closed": true
+      },
+      "browser": {
+        "code": "matched_deny_rule",
+        "failed_closed": true
+      },
+      "agent-mcp": {
+        "code": "matched_deny_rule",
+        "failed_closed": true
+      }
+    }
+  }
+}

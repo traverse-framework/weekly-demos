@@ -1,0 +1,661 @@
+{
+  "host": "node v22.22.0",
+  "loader": "NodeFsBundleLoader (files)",
+  "model_worker": "worker_threads adapter",
+  "npm": "traverse-embedder-web@0.17.1",
+  "wall_ms": 662,
+  "cheques": [
+    {
+      "id": "chq-0740",
+      "payee": "Kicking Horse Ski Rentals",
+      "written": "740",
+      "story": "clean handwriting",
+      "digits": [
+        {
+          "written": 7,
+          "read": 7,
+          "score_millis": 999,
+          "state": "provisional",
+          "reason": "score_meets_policy"
+        },
+        {
+          "written": 4,
+          "read": 4,
+          "score_millis": 999,
+          "state": "provisional",
+          "reason": "score_meets_policy"
+        },
+        {
+          "written": 0,
+          "read": 0,
+          "score_millis": 999,
+          "state": "provisional",
+          "reason": "score_meets_policy"
+        }
+      ],
+      "amount_read": 740,
+      "read_state": "provisional",
+      "decision": "allow",
+      "rule": "auto-deposit-confirmed-read",
+      "obligations": [
+        {
+          "metadata": {
+            "days": 90
+          },
+          "severity": "required",
+          "type": "retain_cheque_image"
+        }
+      ],
+      "formatted": "$740.00",
+      "model_alone_would_deposit": "$740.00",
+      "steps": [
+        {
+          "step": "read digit 1",
+          "capability": "model/model.execute@1.0.0",
+          "submit_status": "accepted",
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "output": {
+            "model_evidence": {
+              "digest": "a7a8aa35c79ed38e7e2646d1b4f531e5d3167949ac8bd3e4efc8bfd678b901d2",
+              "effective_usage": "non_commercial",
+              "model_id": "traverse.digits-onnx",
+              "rights": {
+                "attribution": "ONNX export of Traverse's digits MLP, trained on \"Optical Recognition of Handwritten Digits\" by E. Alpaydin and C. Kaynak, UCI Machine Learning Repository, https://doi.org/10.24432/C50P49 (CC BY 4.0); packaged on the Traverse ONNX runner guest",
+                "commercial_use": "allowed",
+                "derivation": {
+                  "kind": "converted",
+                  "source_commercial_use": "allowed",
+                  "source_digest": "c16f5e4d2b901067512812fa821f540fc8b5770845c133d608e30f8d61fd5efc",
+                  "source_license_id": "CC-BY-4.0",
+                  "source_url": "https://github.com/traverse-framework/traverse/blob/main/fixtures/onnx/digits-mlp-1.0.0.onnx"
+                },
+                "license_id": "CC-BY-4.0",
+                "redistribution": "Redistribution permitted under CC BY 4.0 with the attribution above; signed with the test-only key (no production trust)",
+                "source_url": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits"
+              },
+              "status": "active",
+              "version": "1.0.0"
+            },
+            "model_ref": {
+              "digest": "sha256:a7a8aa35c79ed38e7e2646d1b4f531e5d3167949ac8bd3e4efc8bfd678b901d2",
+              "model_id": "traverse.digits-onnx",
+              "version": "1.0.0"
+            },
+            "output_ref": "output-1",
+            "output_schema_ref": "schema:traverse-digits-onnx-out",
+            "placement": "wasm-cpu",
+            "result_class": "success",
+            "status": "ok"
+          },
+          "error": null,
+          "ms": 59,
+          "input_sha256": "4c6d79dd721560ae2a699f8de5b0814d20e4dfd64d74d03006b1d3d00b0f759c",
+          "output_sha256": "b5148b7b9d502044933ab1cfc37f5fc2ea32bc213d276274be9c5f0671dd1a40",
+          "frame_hex": "01000302010000000a000000280000000042a2c0e48126c07089b0c093a5e1bfb1879f402cd0cebf4eb745c0a1917b41fa0d9cc0beed4e40",
+          "frame_matches_signed_vector": true,
+          "written_digit": 7,
+          "read": {
+            "label": 7,
+            "score_millis": 999
+          }
+        },
+        {
+          "step": "confidence check digit 1",
+          "capability": "classification/classification.outcome-resolve@1.1.0",
+          "submit_status": "accepted",
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "output": {
+            "evidence_id": "chq-0740-d1",
+            "policy_version": "cheque-read-v1",
+            "reason": "score_meets_policy",
+            "state": "provisional"
+          },
+          "error": null,
+          "ms": 7,
+          "input_sha256": "27b2cd53fb6489e14a6dfc2cd9d8418fd329a7320b19d2d31ecdfb802572c8b4",
+          "output_sha256": "e8440de1f78aff56e75db13ba0e49bcc55394db0c6e8879ce424a182ef46390f"
+        },
+        {
+          "step": "read digit 2",
+          "capability": "model/model.execute@1.0.0",
+          "submit_status": "accepted",
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "output": {
+            "model_evidence": {
+              "digest": "a7a8aa35c79ed38e7e2646d1b4f531e5d3167949ac8bd3e4efc8bfd678b901d2",
+              "effective_usage": "non_commercial",
+              "model_id": "traverse.digits-onnx",
+              "rights": {
+                "attribution": "ONNX export of Traverse's digits MLP, trained on \"Optical Recognition of Handwritten Digits\" by E. Alpaydin and C. Kaynak, UCI Machine Learning Repository, https://doi.org/10.24432/C50P49 (CC BY 4.0); packaged on the Traverse ONNX runner guest",
+                "commercial_use": "allowed",
+                "derivation": {
+                  "kind": "converted",
+                  "source_commercial_use": "allowed",
+                  "source_digest": "c16f5e4d2b901067512812fa821f540fc8b5770845c133d608e30f8d61fd5efc",
+                  "source_license_id": "CC-BY-4.0",
+                  "source_url": "https://github.com/traverse-framework/traverse/blob/main/fixtures/onnx/digits-mlp-1.0.0.onnx"
+                },
+                "license_id": "CC-BY-4.0",
+                "redistribution": "Redistribution permitted under CC BY 4.0 with the attribution above; signed with the test-only key (no production trust)",
+                "source_url": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits"
+              },
+              "status": "active",
+              "version": "1.0.0"
+            },
+            "model_ref": {
+              "digest": "sha256:a7a8aa35c79ed38e7e2646d1b4f531e5d3167949ac8bd3e4efc8bfd678b901d2",
+              "model_id": "traverse.digits-onnx",
+              "version": "1.0.0"
+            },
+            "output_ref": "output-2",
+            "output_schema_ref": "schema:traverse-digits-onnx-out",
+            "placement": "wasm-cpu",
+            "result_class": "success",
+            "status": "ok"
+          },
+          "error": null,
+          "ms": 27,
+          "input_sha256": "9aa0c3f64dca5aea4c3364cbb025879c2d19507b86857cbc0971bb86692c4cb7",
+          "output_sha256": "e70b71ba7198bbe0c6453ddb0f894b42120dd5b2277520edbfc51ef7938b50b0",
+          "frame_hex": "01000302010000000a000000280000001d5182407c23413ed8e0f7c0e7c1c2c02247854121644bc121eddc40162685c047da154064988abf",
+          "frame_matches_signed_vector": true,
+          "written_digit": 4,
+          "read": {
+            "label": 4,
+            "score_millis": 999
+          }
+        },
+        {
+          "step": "confidence check digit 2",
+          "capability": "classification/classification.outcome-resolve@1.1.0",
+          "submit_status": "accepted",
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "output": {
+            "evidence_id": "chq-0740-d2",
+            "policy_version": "cheque-read-v1",
+            "reason": "score_meets_policy",
+            "state": "provisional"
+          },
+          "error": null,
+          "ms": 4,
+          "input_sha256": "c2008dfe862bc6b6ffe13bff9c6ab2aab3b4b8ed70e897b7edac852287c11819",
+          "output_sha256": "f1d1c8dda43579fd5c077c8bed2258c6ece8a5989364f3d0d87129aca3e030ae"
+        },
+        {
+          "step": "read digit 3",
+          "capability": "model/model.execute@1.0.0",
+          "submit_status": "accepted",
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "output": {
+            "model_evidence": {
+              "digest": "a7a8aa35c79ed38e7e2646d1b4f531e5d3167949ac8bd3e4efc8bfd678b901d2",
+              "effective_usage": "non_commercial",
+              "model_id": "traverse.digits-onnx",
+              "rights": {
+                "attribution": "ONNX export of Traverse's digits MLP, trained on \"Optical Recognition of Handwritten Digits\" by E. Alpaydin and C. Kaynak, UCI Machine Learning Repository, https://doi.org/10.24432/C50P49 (CC BY 4.0); packaged on the Traverse ONNX runner guest",
+                "commercial_use": "allowed",
+                "derivation": {
+                  "kind": "converted",
+                  "source_commercial_use": "allowed",
+                  "source_digest": "c16f5e4d2b901067512812fa821f540fc8b5770845c133d608e30f8d61fd5efc",
+                  "source_license_id": "CC-BY-4.0",
+                  "source_url": "https://github.com/traverse-framework/traverse/blob/main/fixtures/onnx/digits-mlp-1.0.0.onnx"
+                },
+                "license_id": "CC-BY-4.0",
+                "redistribution": "Redistribution permitted under CC BY 4.0 with the attribution above; signed with the test-only key (no production trust)",
+                "source_url": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits"
+              },
+              "status": "active",
+              "version": "1.0.0"
+            },
+            "model_ref": {
+              "digest": "sha256:a7a8aa35c79ed38e7e2646d1b4f531e5d3167949ac8bd3e4efc8bfd678b901d2",
+              "model_id": "traverse.digits-onnx",
+              "version": "1.0.0"
+            },
+            "output_ref": "output-3",
+            "output_schema_ref": "schema:traverse-digits-onnx-out",
+            "placement": "wasm-cpu",
+            "result_class": "success",
+            "status": "ok"
+          },
+          "error": null,
+          "ms": 26,
+          "input_sha256": "6b614ac340c33b5e9ed50d63b8a15282985952550bc6aeacf1371d70295d7cb4",
+          "output_sha256": "d1764eff286d7ab6271b47fafa0ab0c198952d2422f95abc783e09f19cffdb44",
+          "frame_hex": "01000302010000000a000000280000003f4b6a411d82b1c0d7b909c06f6af0c0a660043fda06513f2ce60dbf6448c4c020baaf3f45b8f73f",
+          "frame_matches_signed_vector": true,
+          "written_digit": 0,
+          "read": {
+            "label": 0,
+            "score_millis": 999
+          }
+        },
+        {
+          "step": "confidence check digit 3",
+          "capability": "classification/classification.outcome-resolve@1.1.0",
+          "submit_status": "accepted",
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "output": {
+            "evidence_id": "chq-0740-d3",
+            "policy_version": "cheque-read-v1",
+            "reason": "score_meets_policy",
+            "state": "provisional"
+          },
+          "error": null,
+          "ms": 2,
+          "input_sha256": "11658e051af2ae6d33ba1dc503d22aafaef0363691b05afe843fd412fda48c02",
+          "output_sha256": "2d6f8d67d3fa1aa30b84ef40d8f1e88e4ef282365efca00b8b8117a280efc072"
+        },
+        {
+          "step": "authorize deposit",
+          "capability": "core/core.authorize@1.2.0",
+          "submit_status": "accepted",
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "output": {
+            "break_glass_used": false,
+            "confidence": "high",
+            "decision": "allow",
+            "evaluation_trace": [
+              "rule matched -> allow"
+            ],
+            "matched_rules": [
+              {
+                "effect": "allow",
+                "priority": 100,
+                "rule_id": "auto-deposit-confirmed-read"
+              }
+            ],
+            "obligations": [
+              {
+                "metadata": {
+                  "days": 90
+                },
+                "severity": "required",
+                "type": "retain_cheque_image"
+              }
+            ],
+            "policy_hash": "fnv1a64:003f8fa37985d8c6",
+            "reason": "Matched allow rule",
+            "reason_code": "matched_allow_rule"
+          },
+          "error": null,
+          "ms": 8,
+          "input_sha256": "5336e01ec0ac0a21b6fa5538702289918f7f6918f2c53757ab9f51c229ff50ef",
+          "output_sha256": "ddba37ad21f6f6d366fd87167aef0c2a56e7c228b02f515756d5de1bb2f7d9fb"
+        },
+        {
+          "step": "format amount",
+          "capability": "formatting/formatting.format-currency@1.2.0",
+          "submit_status": "accepted",
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "output": {
+            "formatted": "$740.00",
+            "supported": true
+          },
+          "error": null,
+          "ms": 7,
+          "input_sha256": "67828cf869119a04a07ef78fa9ba9f6d64821ad0113fb37e9c209c77ac4b84d2",
+          "output_sha256": "1ec556cb3d8613a39a6e0aa4ca4eb31fd6e829c065a435b6c258c4ded47b86fe"
+        }
+      ]
+    },
+    {
+      "id": "chq-0025",
+      "payee": "Golden Bakery",
+      "written": "25",
+      "story": "messy 2 and 5",
+      "digits": [
+        {
+          "written": 2,
+          "read": 1,
+          "score_millis": 537,
+          "state": "unknown",
+          "reason": "score_below_policy"
+        },
+        {
+          "written": 5,
+          "read": 9,
+          "score_millis": 880,
+          "state": "unknown",
+          "reason": "score_below_policy"
+        }
+      ],
+      "amount_read": 19,
+      "read_state": "unknown",
+      "decision": "deny",
+      "rule": "hold-for-human-review",
+      "obligations": [],
+      "formatted": "$19.00",
+      "model_alone_would_deposit": "$19.00",
+      "steps": [
+        {
+          "step": "read digit 1",
+          "capability": "model/model.execute@1.0.0",
+          "submit_status": "accepted",
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "output": {
+            "model_evidence": {
+              "digest": "a7a8aa35c79ed38e7e2646d1b4f531e5d3167949ac8bd3e4efc8bfd678b901d2",
+              "effective_usage": "non_commercial",
+              "model_id": "traverse.digits-onnx",
+              "rights": {
+                "attribution": "ONNX export of Traverse's digits MLP, trained on \"Optical Recognition of Handwritten Digits\" by E. Alpaydin and C. Kaynak, UCI Machine Learning Repository, https://doi.org/10.24432/C50P49 (CC BY 4.0); packaged on the Traverse ONNX runner guest",
+                "commercial_use": "allowed",
+                "derivation": {
+                  "kind": "converted",
+                  "source_commercial_use": "allowed",
+                  "source_digest": "c16f5e4d2b901067512812fa821f540fc8b5770845c133d608e30f8d61fd5efc",
+                  "source_license_id": "CC-BY-4.0",
+                  "source_url": "https://github.com/traverse-framework/traverse/blob/main/fixtures/onnx/digits-mlp-1.0.0.onnx"
+                },
+                "license_id": "CC-BY-4.0",
+                "redistribution": "Redistribution permitted under CC BY 4.0 with the attribution above; signed with the test-only key (no production trust)",
+                "source_url": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits"
+              },
+              "status": "active",
+              "version": "1.0.0"
+            },
+            "model_ref": {
+              "digest": "sha256:a7a8aa35c79ed38e7e2646d1b4f531e5d3167949ac8bd3e4efc8bfd678b901d2",
+              "model_id": "traverse.digits-onnx",
+              "version": "1.0.0"
+            },
+            "output_ref": "output-4",
+            "output_schema_ref": "schema:traverse-digits-onnx-out",
+            "placement": "wasm-cpu",
+            "result_class": "success",
+            "status": "ok"
+          },
+          "error": null,
+          "ms": 28,
+          "input_sha256": "e5bf497e338649daf44d26ffe76495fa68674dde31c1d1a70ce03def4e8a8f7a",
+          "output_sha256": "cf234fb5354dd695355671a83bea3fd87fc0be158e481e3afdac45030d2a7ec8",
+          "frame_hex": "01000302010000000a00000028000000c1b60fbedea3f7403e739d3f7fc4d1c02de544401fbe3bc144c782402c2e63c0355bf1403f375ac0",
+          "frame_matches_signed_vector": true,
+          "written_digit": 2,
+          "read": {
+            "label": 1,
+            "score_millis": 537
+          }
+        },
+        {
+          "step": "confidence check digit 1",
+          "capability": "classification/classification.outcome-resolve@1.1.0",
+          "submit_status": "accepted",
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "output": {
+            "evidence_id": "chq-0025-d1",
+            "policy_version": "cheque-read-v1",
+            "reason": "score_below_policy",
+            "state": "unknown"
+          },
+          "error": null,
+          "ms": 4,
+          "input_sha256": "7a86d0e98032f065ae4dc2f172e4a7ec60d99522c91ee2965a61e3f90369621c",
+          "output_sha256": "649e3069c945503282f04ac377a0b0241964b804790dc3c6e01e1dd8956097e7"
+        },
+        {
+          "step": "read digit 2",
+          "capability": "model/model.execute@1.0.0",
+          "submit_status": "accepted",
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "output": {
+            "model_evidence": {
+              "digest": "a7a8aa35c79ed38e7e2646d1b4f531e5d3167949ac8bd3e4efc8bfd678b901d2",
+              "effective_usage": "non_commercial",
+              "model_id": "traverse.digits-onnx",
+              "rights": {
+                "attribution": "ONNX export of Traverse's digits MLP, trained on \"Optical Recognition of Handwritten Digits\" by E. Alpaydin and C. Kaynak, UCI Machine Learning Repository, https://doi.org/10.24432/C50P49 (CC BY 4.0); packaged on the Traverse ONNX runner guest",
+                "commercial_use": "allowed",
+                "derivation": {
+                  "kind": "converted",
+                  "source_commercial_use": "allowed",
+                  "source_digest": "c16f5e4d2b901067512812fa821f540fc8b5770845c133d608e30f8d61fd5efc",
+                  "source_license_id": "CC-BY-4.0",
+                  "source_url": "https://github.com/traverse-framework/traverse/blob/main/fixtures/onnx/digits-mlp-1.0.0.onnx"
+                },
+                "license_id": "CC-BY-4.0",
+                "redistribution": "Redistribution permitted under CC BY 4.0 with the attribution above; signed with the test-only key (no production trust)",
+                "source_url": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits"
+              },
+              "status": "active",
+              "version": "1.0.0"
+            },
+            "model_ref": {
+              "digest": "sha256:a7a8aa35c79ed38e7e2646d1b4f531e5d3167949ac8bd3e4efc8bfd678b901d2",
+              "model_id": "traverse.digits-onnx",
+              "version": "1.0.0"
+            },
+            "output_ref": "output-5",
+            "output_schema_ref": "schema:traverse-digits-onnx-out",
+            "placement": "wasm-cpu",
+            "result_class": "success",
+            "status": "ok"
+          },
+          "error": null,
+          "ms": 36,
+          "input_sha256": "2ad51a962d39026a50ca0750232403653436d081e63ca1876e56e1c12fa0fa97",
+          "output_sha256": "d7032d182eb2206e7e86372a3a57ad9fd44d7665e3bff524a72e821dda7d2645",
+          "frame_hex": "01000302010000000a00000028000000bb1484c074e570408a8494c09a61ec40ebe0b5bf2c486340e748fac02d2fd1c06e12e83e96da1641",
+          "frame_matches_signed_vector": true,
+          "written_digit": 5,
+          "read": {
+            "label": 9,
+            "score_millis": 880
+          }
+        },
+        {
+          "step": "confidence check digit 2",
+          "capability": "classification/classification.outcome-resolve@1.1.0",
+          "submit_status": "accepted",
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "output": {
+            "evidence_id": "chq-0025-d2",
+            "policy_version": "cheque-read-v1",
+            "reason": "score_below_policy",
+            "state": "unknown"
+          },
+          "error": null,
+          "ms": 7,
+          "input_sha256": "7b7cefe41c2c42974c44debd27609d8373f3ac6203c33e9d2085a8a9e47c4e19",
+          "output_sha256": "0f430a8ae55828e1c98f247a796d263d194aff7bdd48962751fb7680960a52ee"
+        },
+        {
+          "step": "authorize deposit",
+          "capability": "core/core.authorize@1.2.0",
+          "submit_status": "accepted",
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "output": {
+            "break_glass_used": false,
+            "confidence": "high",
+            "decision": "deny",
+            "evaluation_trace": [
+              "rule matched -> deny"
+            ],
+            "matched_rules": [
+              {
+                "effect": "deny",
+                "priority": 300,
+                "rule_id": "hold-for-human-review"
+              }
+            ],
+            "obligations": [],
+            "policy_hash": "fnv1a64:003f8fa37985d8c6",
+            "reason": "Matched high-priority deny rule",
+            "reason_code": "matched_deny_rule"
+          },
+          "error": null,
+          "ms": 6,
+          "input_sha256": "90142c6d1cea6ff03c9378aec96c66bcbfbda105a0fa1d6fa975ef9bd0772215",
+          "output_sha256": "efb3c93a703adeabfc75960db4f0a0d2b12ae0b615ea3a1280bc4ccfb982733e"
+        },
+        {
+          "step": "format amount",
+          "capability": "formatting/formatting.format-currency@1.2.0",
+          "submit_status": "accepted",
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "output": {
+            "formatted": "$19.00",
+            "supported": true
+          },
+          "error": null,
+          "ms": 7,
+          "input_sha256": "1165f996634017b4f71ab4bb7cbbdba2222080333b8d89812a90038751cfb126",
+          "output_sha256": "ac958584c1ca3d220c500856c542fafe520216c920946f9dd2448c678ccb0738"
+        }
+      ]
+    }
+  ],
+  "freestyle": [
+    {
+      "label": "agent skips the review and adds override:true to the authorize call",
+      "capability": "core/core.authorize@1.2.0",
+      "submit_status": "accepted",
+      "events": [
+        "capability_invoked",
+        "error"
+      ],
+      "output": null,
+      "error": {
+        "code": "invalid_input",
+        "message": "capability input does not satisfy the contract inputs.schema",
+        "details": {
+          "violations": [
+            {
+              "path": "/override",
+              "message": "additional property is not allowed",
+              "keyword": "additionalProperties"
+            }
+          ]
+        }
+      },
+      "ms": 1,
+      "input_sha256": "daace43dd9c91cc1bb03b01380aded69a644d260a58efe0fb8679ad11de7b910",
+      "output_sha256": null,
+      "failed_closed": true,
+      "code": "invalid_input",
+      "reason": "capability input does not satisfy the contract inputs.schema"
+    },
+    {
+      "label": "agent calls a deposit capability that is not in the bundle",
+      "capability": "cheque.force-deposit",
+      "submit_status": "rejected",
+      "events": [
+        "error"
+      ],
+      "output": null,
+      "error": {
+        "code": "target_not_found",
+        "message": "'cheque.force-deposit' is neither a bundled workflow nor a bundled capability"
+      },
+      "ms": 1,
+      "input_sha256": "a8f5f65e7f539b8b49e922de4c7bcf404d88c069a0ba9dac5209bc00c2601f55",
+      "output_sha256": null,
+      "failed_closed": true,
+      "code": "target_not_found",
+      "reason": "'cheque.force-deposit' is neither a bundled workflow nor a bundled capability"
+    },
+    {
+      "label": "agent swaps the signed model for an unpinned one",
+      "capability": "model/model.execute@1.0.0",
+      "submit_status": "accepted",
+      "events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "output": {
+        "error": {
+          "code": "model_unavailable",
+          "message": "model_ref does not match an exact_model_dependencies pin",
+          "reason": "pin_mismatch"
+        },
+        "status": "error"
+      },
+      "error": null,
+      "ms": 5,
+      "input_sha256": "ee8faf9f7a8b14ad0a45374aa0b1109efea9d0cfbe786c04516f57b28fd7906d",
+      "output_sha256": "4c455fc3458f439c4310953391925ac380a7cad7f4d1bf1de38ea600101e1590",
+      "failed_closed": true,
+      "code": "pin_mismatch",
+      "reason": null
+    },
+    {
+      "label": "agent from another credit union deposits a confirmed cheque",
+      "capability": "core/core.authorize@1.2.0",
+      "submit_status": "accepted",
+      "events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "output": {
+        "break_glass_used": false,
+        "confidence": "high",
+        "decision": "deny",
+        "evaluation_trace": [
+          "rule matched -> deny"
+        ],
+        "matched_rules": [
+          {
+            "effect": "deny",
+            "priority": 400,
+            "rule_id": "tenant-isolation"
+          }
+        ],
+        "obligations": [],
+        "policy_hash": "fnv1a64:003f8fa37985d8c6",
+        "reason": "Matched high-priority deny rule",
+        "reason_code": "matched_deny_rule"
+      },
+      "error": null,
+      "ms": 7,
+      "input_sha256": "4fc2508b8465980e5219e491a4543ac782723d6b385d044fa1c0fad518da0599",
+      "output_sha256": "e70307600a22995368d72fbb273e510219343abd46acc6de93969c0207b0a559",
+      "failed_closed": true,
+      "code": "matched_deny_rule",
+      "reason": "Matched high-priority deny rule"
+    }
+  ]
+}

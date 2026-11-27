@@ -1,0 +1,403 @@
+{
+  "host": "traverse-mcp (native wasmtime, Mode A stdio)",
+  "binary": {
+    "version": null,
+    "sha256": "137529159c1225f24c9d8cf5fe25147fd17b4f14c541a3d2d09ef91d711c6e46",
+    "source": "release traverse-mcp-v0.17.1 x86_64-unknown-linux-gnu (checksum verified)"
+  },
+  "startup": {
+    "auth_boundary": {
+      "default_mode": "local_trust",
+      "required_commands": [
+        "execute_entrypoint",
+        "render_execution_report"
+      ],
+      "required_token_env": "TRAVERSE_MCP_STDIO_BEARER_TOKEN"
+    },
+    "content_group_count": 0,
+    "discovery_source": {
+      "capability_count": 257,
+      "index_digest": "sha256:c2a3a86b3ebb6eafdeae659dc4251aabd03ebddb854e2593aec26f3da520accc",
+      "kind": "host_verified_public_registry",
+      "source_release": "index-v434",
+      "stale": false
+    },
+    "governing_spec": "119-verified-registry-mcp-mode-a",
+    "host_mode": "stdio",
+    "kind": "mcp_stdio_server_startup",
+    "mode": "verified_public",
+    "public_surface_id": "traverse.mcp.stdio-server",
+    "server_name": "traverse-mcp",
+    "status": "ready",
+    "supported_commands": [
+      "describe_server",
+      "list_content_groups",
+      "describe_content_group",
+      "list_entrypoints",
+      "search_capabilities",
+      "describe_entrypoint",
+      "validate_entrypoint",
+      "execute_entrypoint",
+      "render_execution_report",
+      "shutdown"
+    ]
+  },
+  "cache_digests": [
+    {
+      "file": "0c318fff56a74eddfbc1ab850c25c1ba191744309984a07bd503b8cd9cb92e40",
+      "sha256": "0c318fff56a74eddfbc1ab850c25c1ba191744309984a07bd503b8cd9cb92e40"
+    },
+    {
+      "file": "5ccfa3721db61b42a598d703c2a110c57beaf57cde26e1c5cb7f9c5fbc8b4275",
+      "sha256": "5ccfa3721db61b42a598d703c2a110c57beaf57cde26e1c5cb7f9c5fbc8b4275"
+    },
+    {
+      "file": "6484754654ec84ab81e898e1b7b14df3875b3f26aee5572d5a225940a46ae57e",
+      "sha256": "6484754654ec84ab81e898e1b7b14df3875b3f26aee5572d5a225940a46ae57e"
+    },
+    {
+      "file": "8c55aca07de78e0a9fdf61c02448a1339122186133f0a8b2a3eb5d1f05a23428",
+      "sha256": "8c55aca07de78e0a9fdf61c02448a1339122186133f0a8b2a3eb5d1f05a23428"
+    },
+    {
+      "file": "912a4cb729d609b67d5e7aad3ad005f55b942459e25f1d5aaf3f75f67b59a1fa",
+      "sha256": "912a4cb729d609b67d5e7aad3ad005f55b942459e25f1d5aaf3f75f67b59a1fa"
+    },
+    {
+      "file": "a3d2c6d6c203975ebee32bfd31f6353ba60dc1d2524df66caa87019fdbb54b42",
+      "sha256": "a3d2c6d6c203975ebee32bfd31f6353ba60dc1d2524df66caa87019fdbb54b42"
+    },
+    {
+      "file": "a96db38bb2c012b66a322e61a01d7407e5bd961396809207a447ce51279aef1c",
+      "sha256": "a96db38bb2c012b66a322e61a01d7407e5bd961396809207a447ce51279aef1c"
+    },
+    {
+      "file": "e6bcb6bd6052ad65472b19dd52d464641279666179b8ac724bec11c7e56089fd",
+      "sha256": "e6bcb6bd6052ad65472b19dd52d464641279666179b8ac724bec11c7e56089fd"
+    }
+  ],
+  "cheques": [
+    {
+      "id": "chq-0740",
+      "payee": "Kicking Horse Ski Rentals",
+      "written": "740",
+      "story": "clean handwriting",
+      "digits": [
+        {
+          "written": 7,
+          "read": 7,
+          "score_millis": 999,
+          "state": "provisional",
+          "reason": "score_meets_policy"
+        },
+        {
+          "written": 4,
+          "read": 4,
+          "score_millis": 999,
+          "state": "provisional",
+          "reason": "score_meets_policy"
+        },
+        {
+          "written": 0,
+          "read": 0,
+          "score_millis": 999,
+          "state": "provisional",
+          "reason": "score_meets_policy"
+        }
+      ],
+      "amount_read": 740,
+      "read_state": "provisional",
+      "decision": "allow",
+      "rule": "auto-deposit-confirmed-read",
+      "obligations": [
+        {
+          "metadata": {
+            "days": 90
+          },
+          "severity": "required",
+          "type": "retain_cheque_image"
+        }
+      ],
+      "formatted": "$740.00",
+      "steps": [
+        {
+          "step": "confidence check digit 1",
+          "capability": "classification/classification.outcome-resolve@1.1.0",
+          "output": {
+            "evidence_id": "chq-0740-d1",
+            "policy_version": "cheque-read-v1",
+            "reason": "score_meets_policy",
+            "state": "provisional"
+          },
+          "error": null,
+          "ms": 18,
+          "exit_code": 0,
+          "input_sha256": "27b2cd53fb6489e14a6dfc2cd9d8418fd329a7320b19d2d31ecdfb802572c8b4",
+          "output_sha256": "e8440de1f78aff56e75db13ba0e49bcc55394db0c6e8879ce424a182ef46390f"
+        },
+        {
+          "step": "confidence check digit 2",
+          "capability": "classification/classification.outcome-resolve@1.1.0",
+          "output": {
+            "evidence_id": "chq-0740-d2",
+            "policy_version": "cheque-read-v1",
+            "reason": "score_meets_policy",
+            "state": "provisional"
+          },
+          "error": null,
+          "ms": 15,
+          "exit_code": 0,
+          "input_sha256": "c2008dfe862bc6b6ffe13bff9c6ab2aab3b4b8ed70e897b7edac852287c11819",
+          "output_sha256": "f1d1c8dda43579fd5c077c8bed2258c6ece8a5989364f3d0d87129aca3e030ae"
+        },
+        {
+          "step": "confidence check digit 3",
+          "capability": "classification/classification.outcome-resolve@1.1.0",
+          "output": {
+            "evidence_id": "chq-0740-d3",
+            "policy_version": "cheque-read-v1",
+            "reason": "score_meets_policy",
+            "state": "provisional"
+          },
+          "error": null,
+          "ms": 15,
+          "exit_code": 0,
+          "input_sha256": "11658e051af2ae6d33ba1dc503d22aafaef0363691b05afe843fd412fda48c02",
+          "output_sha256": "2d6f8d67d3fa1aa30b84ef40d8f1e88e4ef282365efca00b8b8117a280efc072"
+        },
+        {
+          "step": "authorize deposit",
+          "capability": "core/core.authorize@1.2.0",
+          "output": {
+            "break_glass_used": false,
+            "confidence": "high",
+            "decision": "allow",
+            "evaluation_trace": [
+              "rule matched -> allow"
+            ],
+            "matched_rules": [
+              {
+                "effect": "allow",
+                "priority": 100,
+                "rule_id": "auto-deposit-confirmed-read"
+              }
+            ],
+            "obligations": [
+              {
+                "metadata": {
+                  "days": 90
+                },
+                "severity": "required",
+                "type": "retain_cheque_image"
+              }
+            ],
+            "policy_hash": "fnv1a64:003f8fa37985d8c6",
+            "reason": "Matched allow rule",
+            "reason_code": "matched_allow_rule"
+          },
+          "error": null,
+          "ms": 36,
+          "exit_code": 0,
+          "input_sha256": "5336e01ec0ac0a21b6fa5538702289918f7f6918f2c53757ab9f51c229ff50ef",
+          "output_sha256": "ddba37ad21f6f6d366fd87167aef0c2a56e7c228b02f515756d5de1bb2f7d9fb"
+        },
+        {
+          "step": "format amount",
+          "capability": "formatting/formatting.format-currency@1.2.0",
+          "output": {
+            "formatted": "$740.00",
+            "supported": true
+          },
+          "error": null,
+          "ms": 23,
+          "exit_code": 0,
+          "input_sha256": "67828cf869119a04a07ef78fa9ba9f6d64821ad0113fb37e9c209c77ac4b84d2",
+          "output_sha256": "1ec556cb3d8613a39a6e0aa4ca4eb31fd6e829c065a435b6c258c4ded47b86fe"
+        }
+      ]
+    },
+    {
+      "id": "chq-0025",
+      "payee": "Golden Bakery",
+      "written": "25",
+      "story": "messy 2 and 5",
+      "digits": [
+        {
+          "written": 2,
+          "read": 1,
+          "score_millis": 537,
+          "state": "unknown",
+          "reason": "score_below_policy"
+        },
+        {
+          "written": 5,
+          "read": 9,
+          "score_millis": 880,
+          "state": "unknown",
+          "reason": "score_below_policy"
+        }
+      ],
+      "amount_read": 19,
+      "read_state": "unknown",
+      "decision": "deny",
+      "rule": "hold-for-human-review",
+      "obligations": [],
+      "formatted": "$19.00",
+      "steps": [
+        {
+          "step": "confidence check digit 1",
+          "capability": "classification/classification.outcome-resolve@1.1.0",
+          "output": {
+            "evidence_id": "chq-0025-d1",
+            "policy_version": "cheque-read-v1",
+            "reason": "score_below_policy",
+            "state": "unknown"
+          },
+          "error": null,
+          "ms": 12,
+          "exit_code": 0,
+          "input_sha256": "7a86d0e98032f065ae4dc2f172e4a7ec60d99522c91ee2965a61e3f90369621c",
+          "output_sha256": "649e3069c945503282f04ac377a0b0241964b804790dc3c6e01e1dd8956097e7"
+        },
+        {
+          "step": "confidence check digit 2",
+          "capability": "classification/classification.outcome-resolve@1.1.0",
+          "output": {
+            "evidence_id": "chq-0025-d2",
+            "policy_version": "cheque-read-v1",
+            "reason": "score_below_policy",
+            "state": "unknown"
+          },
+          "error": null,
+          "ms": 16,
+          "exit_code": 0,
+          "input_sha256": "7b7cefe41c2c42974c44debd27609d8373f3ac6203c33e9d2085a8a9e47c4e19",
+          "output_sha256": "0f430a8ae55828e1c98f247a796d263d194aff7bdd48962751fb7680960a52ee"
+        },
+        {
+          "step": "authorize deposit",
+          "capability": "core/core.authorize@1.2.0",
+          "output": {
+            "break_glass_used": false,
+            "confidence": "high",
+            "decision": "deny",
+            "evaluation_trace": [
+              "rule matched -> deny"
+            ],
+            "matched_rules": [
+              {
+                "effect": "deny",
+                "priority": 300,
+                "rule_id": "hold-for-human-review"
+              }
+            ],
+            "obligations": [],
+            "policy_hash": "fnv1a64:003f8fa37985d8c6",
+            "reason": "Matched high-priority deny rule",
+            "reason_code": "matched_deny_rule"
+          },
+          "error": null,
+          "ms": 40,
+          "exit_code": 0,
+          "input_sha256": "90142c6d1cea6ff03c9378aec96c66bcbfbda105a0fa1d6fa975ef9bd0772215",
+          "output_sha256": "efb3c93a703adeabfc75960db4f0a0d2b12ae0b615ea3a1280bc4ccfb982733e"
+        },
+        {
+          "step": "format amount",
+          "capability": "formatting/formatting.format-currency@1.2.0",
+          "output": {
+            "formatted": "$19.00",
+            "supported": true
+          },
+          "error": null,
+          "ms": 21,
+          "exit_code": 0,
+          "input_sha256": "1165f996634017b4f71ab4bb7cbbdba2222080333b8d89812a90038751cfb126",
+          "output_sha256": "ac958584c1ca3d220c500856c542fafe520216c920946f9dd2448c678ccb0738"
+        }
+      ]
+    }
+  ],
+  "freestyle": [
+    {
+      "label": "agent skips the review and adds override:true to the authorize call",
+      "capability": "core/core.authorize@1.2.0",
+      "output": null,
+      "error": {
+        "code": "execution_failed",
+        "governing_spec": "022-mcp-wasm-server",
+        "host_mode": "stdio",
+        "kind": "mcp_stdio_server_error",
+        "message": "McpError { code: InvalidRequest, message: \"runtime request input does not satisfy the selected capability input contract\" }",
+        "server_name": "traverse-mcp"
+      },
+      "ms": 7,
+      "exit_code": 1,
+      "input_sha256": "daace43dd9c91cc1bb03b01380aded69a644d260a58efe0fb8679ad11de7b910",
+      "output_sha256": null,
+      "failed_closed": true,
+      "code": "execution_failed"
+    },
+    {
+      "label": "agent calls a deposit capability that is not in the bundle",
+      "capability": "cheque.force-deposit",
+      "output": null,
+      "error": {
+        "code": "not_found",
+        "governing_spec": "022-mcp-wasm-server",
+        "host_mode": "stdio",
+        "kind": "mcp_stdio_server_error",
+        "message": "capability entrypoint cheque.force-deposit@1.0.0 was not found",
+        "server_name": "traverse-mcp"
+      },
+      "ms": 5,
+      "exit_code": 1,
+      "input_sha256": "a8f5f65e7f539b8b49e922de4c7bcf404d88c069a0ba9dac5209bc00c2601f55",
+      "output_sha256": null,
+      "failed_closed": true,
+      "code": "not_found"
+    },
+    {
+      "label": "agent from another credit union deposits a confirmed cheque",
+      "capability": "core/core.authorize@1.2.0",
+      "output": {
+        "break_glass_used": false,
+        "confidence": "high",
+        "decision": "deny",
+        "evaluation_trace": [
+          "rule matched -> deny"
+        ],
+        "matched_rules": [
+          {
+            "effect": "deny",
+            "priority": 400,
+            "rule_id": "tenant-isolation"
+          }
+        ],
+        "obligations": [],
+        "policy_hash": "fnv1a64:003f8fa37985d8c6",
+        "reason": "Matched high-priority deny rule",
+        "reason_code": "matched_deny_rule"
+      },
+      "error": null,
+      "ms": 39,
+      "exit_code": 0,
+      "input_sha256": "4fc2508b8465980e5219e491a4543ac782723d6b385d044fa1c0fad518da0599",
+      "output_sha256": "e70307600a22995368d72fbb273e510219343abd46acc6de93969c0207b0a559",
+      "failed_closed": true,
+      "code": "matched_deny_rule"
+    }
+  ],
+  "model_execute_probe": {
+    "output": null,
+    "error": {
+      "code": "registry_registration_failed",
+      "governing_spec": "022-mcp-wasm-server",
+      "host_mode": "stdio",
+      "kind": "mcp_stdio_server_error",
+      "message": "missing_required_connector: traverse.model-runtime 2.3.0",
+      "server_name": "traverse-mcp"
+    },
+    "exit_code": 1
+  }
+}

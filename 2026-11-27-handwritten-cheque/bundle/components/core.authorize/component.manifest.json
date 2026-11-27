@@ -1,0 +1,19 @@
+{
+  "component_id": "catalog.core.authorize",
+  "version": "1.2.0",
+  "schema_version": "1.0.0",
+  "capability_id": "core.authorize",
+  "capability_version": "1.2.0",
+  "execution_mode": "wasm",
+  "contract_path": "contract.json",
+  "wasm_binary_path": "core-authorize.wasm",
+  "wasm_digest": "sha256:0c318fff56a74eddfbc1ab850c25c1ba191744309984a07bd503b8cd9cb92e40",
+  "runtime_constraints": {},
+  "permitted_targets": [
+    "local",
+    "browser"
+  ],
+  "dependencies": [],
+  "connector_requirements": [],
+  "validation_evidence": []
+}

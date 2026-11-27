@@ -1,0 +1,2387 @@
+{
+  "_minimal": {
+    "note": "Minimal catalog: only the capabilities this demo executes. Full registry catalog is not vendored.",
+    "source": "https://registry.traverse-framework.com/catalog.json",
+    "generated_at": "2026-11-27T22:12:38.966Z",
+    "allowlist": [
+      "model/model.execute@1.0.0",
+      "classification/classification.outcome-resolve@1.1.0",
+      "core/core.authorize@1.2.0",
+      "formatting/formatting.format-currency@1.2.0"
+    ],
+    "stripped_fields": [
+      "classification/classification.outcome-resolve@1.1.0.contract.owner.contact",
+      "classification/classification.outcome-resolve@1.1.0.contract.owner.team",
+      "classification/classification.outcome-resolve@1.1.0.contract.provenance.author"
+    ]
+  },
+  "capabilities": [
+    {
+      "reference": "model/model.execute@1.0.0",
+      "deprecated": false,
+      "revoked": false,
+      "revocation": null,
+      "contract": {
+        "kind": "capability_contract",
+        "schema_version": "1.0.0",
+        "id": "model.execute",
+        "namespace": "model",
+        "name": "execute",
+        "version": "1.0.0",
+        "lifecycle": "active",
+        "owner": {
+          "team": "traverse-core",
+          "contact": "https://github.com/enricopiovesan"
+        },
+        "summary": "Execute a signed exact-ref model package through traverse.model-runtime (Spec 138).",
+        "description": "Catalog-facing shim over the traverse.model-runtime connector operation model.execute. Consumers supply an exact-ref model pin (model_id, version, digest), a host-staged input_ref, app-declared model_usage (commercial|non_commercial), and a trust_root of allowed signer key ids. The capability validates those inputs, dispatches via mediated connector_invoke, and surfaces the host's verified model_evidence on success. Fail-closed Spec 138 reasons (digest_mismatch, key_untrusted, signature_invalid, rights_mismatch, rights_policy_denied, usage_undeclared, package_revoked, model_unavailable) pass through unchanged. It does not fetch Hugging Face, hold signing keys, or select a model — the pin is consumer-supplied. The reference package for catalog demos is traverse.digits-onnx@1.0.0 from Traverse fixtures.",
+        "use_cases": [
+          {
+            "scenario": "As an inference operator, I want a signed exact-ref digits-onnx package executed with declared non_commercial usage so that the host returns verified model_evidence without embedding a model in this capability.",
+            "input_example": {
+              "model_ref": {
+                "model_id": "traverse.digits-onnx",
+                "version": "1.0.0",
+                "digest": "sha256:ecc32b909bd495c975e2c07a0f73ed85929026325bd8cf7865b9eec9293e03cb"
+              },
+              "input_ref": "host:input:digits-frame-1",
+              "policy_ref": "policy:default-wasm-cpu",
+              "data_classification": "public",
+              "input_schema_ref": "schema:traverse-digits-onnx-in",
+              "input_schema_version": "1.0.0",
+              "max_output_bytes": 56,
+              "model_usage": "non_commercial",
+              "trust_root": {
+                "allowed_signers": [
+                  "traverse-test-model-signing"
+                ]
+              }
+            },
+            "output_example": {
+              "status": "ok",
+              "output_ref": "host:output:digits-1",
+              "output_schema_ref": "schema:traverse-digits-onnx-out",
+              "model_ref": {
+                "model_id": "traverse.digits-onnx",
+                "version": "1.0.0",
+                "digest": "sha256:ecc32b909bd495c975e2c07a0f73ed85929026325bd8cf7865b9eec9293e03cb"
+              },
+              "placement": "wasm-cpu",
+              "result_class": "ok",
+              "model_evidence": {
+                "license_id": "CC-BY-4.0",
+                "commercial_use": "allowed"
+              }
+            },
+            "happy": true,
+            "persona_ref": "inference-operator"
+          },
+          {
+            "scenario": "As an inference operator, I want an omitted model_usage rejected with usage_undeclared so that undeclared commercial intent cannot silently proceed.",
+            "input_example": {
+              "model_ref": {
+                "model_id": "traverse.digits-onnx",
+                "version": "1.0.0",
+                "digest": "sha256:ecc32b909bd495c975e2c07a0f73ed85929026325bd8cf7865b9eec9293e03cb"
+              },
+              "input_ref": "host:input:digits-frame-1",
+              "policy_ref": "policy:default-wasm-cpu",
+              "data_classification": "public",
+              "input_schema_ref": "schema:traverse-digits-onnx-in",
+              "input_schema_version": "1.0.0",
+              "max_output_bytes": 56,
+              "trust_root": {
+                "allowed_signers": [
+                  "traverse-test-model-signing"
+                ]
+              }
+            },
+            "output_example": {
+              "status": "error",
+              "output_ref": "",
+              "output_schema_ref": "",
+              "model_ref": {
+                "model_id": "",
+                "version": "",
+                "digest": ""
+              },
+              "placement": "",
+              "result_class": "error",
+              "reason": "usage_undeclared"
+            },
+            "happy": false,
+            "persona_ref": "inference-operator"
+          },
+          {
+            "scenario": "As an inference operator, I want an empty trust_root rejected with key_untrusted so that unsigned or untrusted packages cannot execute.",
+            "input_example": {
+              "model_ref": {
+                "model_id": "traverse.digits-onnx",
+                "version": "1.0.0",
+                "digest": "sha256:ecc32b909bd495c975e2c07a0f73ed85929026325bd8cf7865b9eec9293e03cb"
+              },
+              "input_ref": "host:input:digits-frame-1",
+              "policy_ref": "policy:default-wasm-cpu",
+              "data_classification": "public",
+              "input_schema_ref": "schema:traverse-digits-onnx-in",
+              "input_schema_version": "1.0.0",
+              "max_output_bytes": 56,
+              "model_usage": "commercial",
+              "trust_root": {
+                "allowed_signers": []
+              }
+            },
+            "output_example": {
+              "status": "error",
+              "output_ref": "",
+              "output_schema_ref": "",
+              "model_ref": {
+                "model_id": "",
+                "version": "",
+                "digest": ""
+              },
+              "placement": "",
+              "result_class": "error",
+              "reason": "key_untrusted"
+            },
+            "happy": false,
+            "persona_ref": "inference-operator"
+          },
+          {
+            "scenario": "As an inference operator, I want a tampered package digest reported as digest_mismatch so that integrity failures stay fail-closed across hosts.",
+            "input_example": {
+              "model_ref": {
+                "model_id": "traverse.digits-onnx",
+                "version": "1.0.0",
+                "digest": "sha256:ecc32b909bd495c975e2c07a0f73ed85929026325bd8cf7865b9eec9293e03cb"
+              },
+              "input_ref": "host:input:digits-frame-1",
+              "policy_ref": "policy:default-wasm-cpu",
+              "data_classification": "public",
+              "input_schema_ref": "schema:traverse-digits-onnx-in",
+              "input_schema_version": "1.0.0",
+              "max_output_bytes": 56,
+              "model_usage": "non_commercial",
+              "trust_root": {
+                "allowed_signers": [
+                  "traverse-test-model-signing"
+                ]
+              }
+            },
+            "output_example": {
+              "status": "error",
+              "output_ref": "",
+              "output_schema_ref": "",
+              "model_ref": {
+                "model_id": "",
+                "version": "",
+                "digest": ""
+              },
+              "placement": "",
+              "result_class": "error",
+              "reason": "digest_mismatch"
+            },
+            "happy": false,
+            "persona_ref": "inference-operator",
+            "connector_fixture": {
+              "activated": true,
+              "responses": [
+                {
+                  "connector_id": "traverse.model-runtime",
+                  "operation": "model.execute",
+                  "body": {
+                    "abi_version": "1.0.0",
+                    "result_class": "model_unavailable",
+                    "payload": {
+                      "status": "error",
+                      "reason": "digest_mismatch"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "scenario": "As an inference operator, I want a rights pin mismatch reported as rights_mismatch so that package rights cannot drift from the declared pin.",
+            "input_example": {
+              "model_ref": {
+                "model_id": "traverse.digits-onnx",
+                "version": "1.0.0",
+                "digest": "sha256:ecc32b909bd495c975e2c07a0f73ed85929026325bd8cf7865b9eec9293e03cb"
+              },
+              "input_ref": "host:input:digits-frame-1",
+              "policy_ref": "policy:default-wasm-cpu",
+              "data_classification": "public",
+              "input_schema_ref": "schema:traverse-digits-onnx-in",
+              "input_schema_version": "1.0.0",
+              "max_output_bytes": 56,
+              "model_usage": "non_commercial",
+              "trust_root": {
+                "allowed_signers": [
+                  "traverse-test-model-signing"
+                ]
+              }
+            },
+            "output_example": {
+              "status": "error",
+              "output_ref": "",
+              "output_schema_ref": "",
+              "model_ref": {
+                "model_id": "",
+                "version": "",
+                "digest": ""
+              },
+              "placement": "",
+              "result_class": "error",
+              "reason": "rights_mismatch"
+            },
+            "happy": false,
+            "persona_ref": "inference-operator",
+            "connector_fixture": {
+              "activated": true,
+              "responses": [
+                {
+                  "connector_id": "traverse.model-runtime",
+                  "operation": "model.execute",
+                  "body": {
+                    "abi_version": "1.0.0",
+                    "result_class": "model_unavailable",
+                    "payload": {
+                      "status": "error",
+                      "reason": "rights_mismatch"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "inputs": {
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "model_ref",
+              "input_ref",
+              "policy_ref",
+              "data_classification",
+              "input_schema_ref",
+              "input_schema_version",
+              "max_output_bytes",
+              "model_usage",
+              "trust_root"
+            ],
+            "properties": {
+              "model_ref": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "model_id",
+                  "version",
+                  "digest"
+                ],
+                "properties": {
+                  "model_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "version": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "digest": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "input_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "policy_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data_classification": {
+                "type": "string",
+                "minLength": 1
+              },
+              "input_schema_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "input_schema_version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "max_output_bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16777216
+              },
+              "model_usage": {
+                "type": "string",
+                "enum": [
+                  "commercial",
+                  "non_commercial"
+                ]
+              },
+              "trust_root": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "allowed_signers"
+                ],
+                "properties": {
+                  "allowed_signers": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "outputs": {
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "output_ref",
+              "output_schema_ref",
+              "model_ref",
+              "placement",
+              "result_class"
+            ],
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "ok",
+                  "error"
+                ]
+              },
+              "output_ref": {
+                "type": "string"
+              },
+              "output_schema_ref": {
+                "type": "string"
+              },
+              "model_ref": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "model_id",
+                  "version",
+                  "digest"
+                ],
+                "properties": {
+                  "model_id": {
+                    "type": "string"
+                  },
+                  "version": {
+                    "type": "string"
+                  },
+                  "digest": {
+                    "type": "string"
+                  }
+                }
+              },
+              "placement": {
+                "type": "string"
+              },
+              "result_class": {
+                "type": "string"
+              },
+              "model_evidence": {
+                "type": "object"
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "connector_requirements": [
+          {
+            "connector_id": "traverse.model-runtime",
+            "version": "2.3.0"
+          }
+        ],
+        "execution": {
+          "binary_format": "wasm",
+          "constraints": {
+            "filesystem_access": "none",
+            "host_api_access": "exception_required",
+            "network_access": "forbidden"
+          },
+          "entrypoint": {
+            "command": "run",
+            "kind": "wasi-command"
+          },
+          "preferred_targets": [
+            "local",
+            "browser",
+            "edge",
+            "device"
+          ]
+        },
+        "artifact": {
+          "digest": "sha256:5ccfa3721db61b42a598d703c2a110c57beaf57cde26e1c5cb7f9c5fbc8b4275",
+          "url": "https://github.com/traverse-framework/registry/releases/download/artifacts/model.execute-1.0.0/model-execute-agent.wasm"
+        },
+        "authoring": {
+          "method": "llm-assisted",
+          "source_revision": "codex/issue-633-model-execute",
+          "test_evidence": "capability-src/model-execute: 8 unit tests covering happy path, usage_undeclared, key_untrusted, eight Spec 138 fail-closed reasons, unbound connector; cargo llvm-cov functions=100% lines>=95% regions>=95%.",
+          "review": {
+            "decision": "pending-qualified-review",
+            "reviewer": "traverse-registry-maintainer"
+          }
+        },
+        "licensing": {
+          "spdx_expression": "MIT OR Apache-2.0",
+          "commercial_use": "allowed",
+          "redistribution": "allowed",
+          "attribution_required": true,
+          "verification": {
+            "status": "maintainer-declared"
+          },
+          "license_files": [
+            "LICENSE-MIT",
+            "LICENSE-APACHE"
+          ],
+          "source_url": "https://github.com/traverse-framework/registry"
+        },
+        "risk": {
+          "effect_class": "external_effect",
+          "determinism_class": "model_derived",
+          "data_flow": {
+            "accepted_data_classifications": [],
+            "produced_data_classifications": [],
+            "egress_policy": "denied"
+          },
+          "reliability": {
+            "idempotency_required": false,
+            "retryable": true,
+            "compensation_available": true
+          }
+        },
+        "permissions": [
+          {
+            "id": "model.execute.execute"
+          }
+        ],
+        "permitted_targets": [
+          "local",
+          "browser",
+          "edge",
+          "device"
+        ],
+        "policies": [
+          {
+            "id": "exact-ref-model-pin"
+          },
+          {
+            "id": "fail-closed-model-rights"
+          }
+        ],
+        "preconditions": [
+          {
+            "id": "exact-ref-present",
+            "description": "model_ref carries model_id, version, and digest."
+          },
+          {
+            "id": "model-usage-declared",
+            "description": "model_usage is commercial or non_commercial."
+          },
+          {
+            "id": "trust-root-present",
+            "description": "trust_root.allowed_signers is a non-empty array."
+          },
+          {
+            "id": "model-runtime-activated",
+            "description": "Host has activated traverse.model-runtime."
+          }
+        ],
+        "postconditions": [
+          {
+            "id": "evidence-or-reason",
+            "description": "Success carries model_evidence; failure carries a Spec 138 reason."
+          },
+          {
+            "id": "no-host-secret-leakage",
+            "description": "No signing keys, host paths, or credentials appear in output."
+          }
+        ],
+        "provenance": {
+          "author": "traverse-core",
+          "created_at": "2026-10-15T00:00:00Z",
+          "source": "greenfield",
+          "spec_ref": "138-governed-exact-model-execution",
+          "adr_refs": [],
+          "exception_refs": [
+            "mediated-connector-invoke"
+          ]
+        },
+        "service_type": "stateless",
+        "side_effects": [
+          {
+            "kind": "external_call",
+            "description": "Invokes traverse.model-runtime model.execute for the supplied exact-ref pin."
+          }
+        ],
+        "consumes": [],
+        "emits": [],
+        "dependencies": [],
+        "evidence": [],
+        "event_trigger": null,
+        "state_schema": null
+      },
+      "test_coverage": null,
+      "risk": {
+        "data_flow": {
+          "accepted_data_classifications": [],
+          "egress_policy": "denied",
+          "produced_data_classifications": []
+        },
+        "determinism_class": "model_derived",
+        "effect_class": "external_effect",
+        "reliability": {
+          "compensation_available": true,
+          "idempotency_required": false,
+          "retryable": true
+        }
+      },
+      "is_automatic_eligible": false,
+      "risk_source": "declared",
+      "contract_url": "https://registry.traverse-framework.com/artifacts/model.execute-1.0.0/contract.json",
+      "contract_digest": "sha256:a96db38bb2c012b66a322e61a01d7407e5bd961396809207a447ce51279aef1c"
+    },
+    {
+      "reference": "classification/classification.outcome-resolve@1.1.0",
+      "deprecated": false,
+      "revoked": false,
+      "revocation": null,
+      "contract": {
+        "licensing": {
+          "spdx_expression": "Apache-2.0",
+          "commercial_use": "allowed",
+          "redistribution": "allowed",
+          "attribution_required": true,
+          "verification": {
+            "status": "maintainer-declared"
+          },
+          "license_files": [
+            "LICENSE"
+          ],
+          "source_url": "https://github.com/traverse-framework/registry/blob/main/LICENSE"
+        },
+        "artifact": {
+          "digest": "sha256:a3d2c6d6c203975ebee32bfd31f6353ba60dc1d2524df66caa87019fdbb54b42",
+          "url": "https://github.com/traverse-framework/registry/releases/download/artifacts/classification.outcome-resolve-1.0.0/outcome-resolve.wasm"
+        },
+        "connector_requirements": [],
+        "consumes": [],
+        "dependencies": [],
+        "description": "Pure standalone classification policy. It converts supplied scored evidence, candidate status, compatibility assertions, and policy thresholds into one of provisional, unknown, surprising, or rejected. It does not run a model, inspect raw inputs, read storage, query sources, or know any application workflow.",
+        "emits": [],
+        "event_trigger": null,
+        "evidence": [],
+        "execution": {
+          "binary_format": "wasm",
+          "constraints": {
+            "filesystem_access": "none",
+            "host_api_access": "none",
+            "network_access": "forbidden"
+          },
+          "entrypoint": {
+            "command": "run",
+            "kind": "wasi-command"
+          },
+          "preferred_targets": [
+            "local",
+            "browser",
+            "edge",
+            "device"
+          ]
+        },
+        "id": "classification.outcome-resolve",
+        "inputs": {
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "candidate": {
+                "additionalProperties": true,
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "enum": [
+                      "expected",
+                      "rare",
+                      "absent"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status"
+                ],
+                "type": "object"
+              },
+              "evidence": {
+                "additionalProperties": true,
+                "properties": {
+                  "compatible": {
+                    "type": "boolean"
+                  },
+                  "id": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "score_millis": {
+                    "maximum": 1000,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id",
+                  "compatible"
+                ],
+                "type": "object"
+              },
+              "policy": {
+                "additionalProperties": false,
+                "properties": {
+                  "minimum_score_millis": {
+                    "maximum": 1000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "version": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "version",
+                  "minimum_score_millis"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "evidence",
+              "policy"
+            ],
+            "type": "object"
+          }
+        },
+        "kind": "capability_contract",
+        "lifecycle": "active",
+        "name": "outcome-resolve",
+        "namespace": "classification",
+        "outputs": {
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "evidence_id": {
+                "type": "string"
+              },
+              "policy_version": {
+                "type": "string"
+              },
+              "reason": {
+                "enum": [
+                  "score_meets_policy",
+                  "score_below_policy",
+                  "rare_candidate",
+                  "candidate_not_listed",
+                  "unscored_evidence",
+                  "compatibility_incompatible"
+                ],
+                "type": "string"
+              },
+              "state": {
+                "enum": [
+                  "provisional",
+                  "unknown",
+                  "surprising",
+                  "rejected"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "evidence_id",
+              "state",
+              "reason",
+              "policy_version"
+            ],
+            "type": "object"
+          }
+        },
+        "owner": {},
+        "permissions": [
+          {
+            "id": "classification.outcome-resolve.execute"
+          }
+        ],
+        "permitted_targets": [
+          "local",
+          "browser",
+          "edge",
+          "device"
+        ],
+        "policies": [
+          {
+            "id": "deterministic-policy-only"
+          },
+          {
+            "id": "absence-not-inferred"
+          }
+        ],
+        "postconditions": [
+          {
+            "description": "Exactly one governed state is returned for each evidence input.",
+            "id": "exclusive-state"
+          },
+          {
+            "description": "Evidence without score_millis can only resolve to unknown or rejected.",
+            "id": "unscored-is-never-promoted"
+          }
+        ],
+        "preconditions": [
+          {
+            "description": "A non-empty policy version and bounded score threshold are supplied.",
+            "id": "policy-is-versioned"
+          }
+        ],
+        "provenance": {
+          "adr_refs": [
+            "DECISION_RECORD.md"
+          ],
+          "created_at": "2026-08-21T00:00:00Z",
+          "exception_refs": [],
+          "source": "greenfield",
+          "spec_ref": "100-capability-package-authoring@1.0.0"
+        },
+        "schema_version": "1.0.0",
+        "service_type": "stateless",
+        "side_effects": [
+          {
+            "description": "Pure calculation; no host, network, filesystem, model, state, or workflow access.",
+            "kind": "memory_only"
+          }
+        ],
+        "state_schema": null,
+        "summary": "Resolve supplied scored evidence into one governed classification outcome.",
+        "use_cases": [
+          {
+            "happy": true,
+            "input_example": {
+              "candidate": {
+                "label": "expected label",
+                "status": "expected"
+              },
+              "evidence": {
+                "compatible": true,
+                "id": "ev-provisional",
+                "score_millis": 920
+              },
+              "policy": {
+                "minimum_score_millis": 800,
+                "version": "resolver-1"
+              }
+            },
+            "output_example": {
+              "evidence_id": "ev-provisional",
+              "policy_version": "resolver-1",
+              "reason": "score_meets_policy",
+              "state": "provisional"
+            },
+            "persona_ref": "classification-consumer",
+            "scenario": "As a classification consumer, I want expected scored evidence above policy threshold marked provisional so that downstream review can consider it."
+          },
+          {
+            "happy": false,
+            "input_example": {
+              "candidate": {
+                "label": "rare label",
+                "status": "rare"
+              },
+              "evidence": {
+                "compatible": true,
+                "id": "ev-rare",
+                "score_millis": 920
+              },
+              "policy": {
+                "minimum_score_millis": 800,
+                "version": "resolver-1"
+              }
+            },
+            "output_example": {
+              "evidence_id": "ev-rare",
+              "policy_version": "resolver-1",
+              "reason": "rare_candidate",
+              "state": "surprising"
+            },
+            "persona_ref": "classification-consumer",
+            "scenario": "As a classification consumer, I want rare scored evidence above policy threshold quarantined as surprising so that unusual high-confidence cases are reviewed instead of silently promoted."
+          },
+          {
+            "happy": false,
+            "input_example": {
+              "candidate": {
+                "label": "expected label",
+                "status": "expected"
+              },
+              "evidence": {
+                "compatible": true,
+                "id": "ev-unscored"
+              },
+              "policy": {
+                "minimum_score_millis": 800,
+                "version": "resolver-1"
+              }
+            },
+            "output_example": {
+              "evidence_id": "ev-unscored",
+              "policy_version": "resolver-1",
+              "reason": "unscored_evidence",
+              "state": "unknown"
+            },
+            "persona_ref": "classification-consumer",
+            "scenario": "As a classification consumer, I want unscored evidence kept unknown so that raw candidate claims never become governed outcomes."
+          },
+          {
+            "happy": false,
+            "input_example": {
+              "candidate": {
+                "label": "expected label",
+                "status": "expected"
+              },
+              "evidence": {
+                "compatible": false,
+                "id": "ev-incompatible",
+                "score_millis": 1000
+              },
+              "policy": {
+                "minimum_score_millis": 800,
+                "version": "resolver-1"
+              }
+            },
+            "output_example": {
+              "evidence_id": "ev-incompatible",
+              "policy_version": "resolver-1",
+              "reason": "compatibility_incompatible",
+              "state": "rejected"
+            },
+            "persona_ref": "classification-consumer",
+            "scenario": "As a classification consumer, I want incompatible evidence rejected so that impossible claims cannot enter downstream review."
+          },
+          {
+            "happy": false,
+            "input_example": {
+              "candidate": {
+                "label": "out-of-scope example",
+                "status": "absent"
+              },
+              "evidence": {
+                "compatible": true,
+                "id": "ev-absent",
+                "score_millis": 980
+              },
+              "policy": {
+                "minimum_score_millis": 800,
+                "version": "resolver-1"
+              }
+            },
+            "output_example": {
+              "evidence_id": "ev-absent",
+              "policy_version": "resolver-1",
+              "reason": "candidate_not_listed",
+              "state": "unknown"
+            },
+            "persona_ref": "classification-consumer",
+            "scenario": "As a classification consumer, I want absent candidates kept unknown so that out-of-scope labels are not promoted into governed outcomes."
+          }
+        ],
+        "version": "1.1.0",
+        "authoring": {
+          "method": "llm-assisted",
+          "source_revision": "ops/418-risk-classify-tier1",
+          "test_evidence": "Metadata-only successor to classification.outcome-resolve@1.0.0: adds spec-024 risk classification (pure_read/deterministic). Execution logic and WASM artifact byte-identical to 1.0.0; capability-src/classification-outcome-resolve cargo llvm-cov unchanged (functions=100%, lines/regions>=95%).",
+          "review": {
+            "decision": "pending-qualified-review",
+            "reviewer": "traverse-registry-maintainer"
+          }
+        },
+        "risk": {
+          "effect_class": "pure_read",
+          "determinism_class": "deterministic",
+          "data_flow": {
+            "accepted_data_classifications": [],
+            "produced_data_classifications": [],
+            "egress_policy": "denied"
+          },
+          "reliability": {
+            "idempotency_required": false,
+            "retryable": true,
+            "compensation_available": true
+          }
+        },
+        "artifact_reuse": {
+          "kind": "metadata_only_successor",
+          "of": "classification.outcome-resolve@1.0.0",
+          "justification": "Metadata-only successor of classification.outcome-resolve@1.0.0: contract version 1.1.0 reuses the byte-identical WASM artifact hosted under artifacts/classification.outcome-resolve-1.0.0 (digest sha256:a3d2c6d6c203975ebee32bfd31f6353ba60dc1d2524df66caa87019fdbb54b42). Authoring/risk/lifecycle/catalog metadata may differ; artifact bytes do not."
+        }
+      },
+      "test_coverage": {
+        "lines_percent": 97,
+        "functions_percent": 100,
+        "regions_percent": 96.8,
+        "test_count": 8
+      },
+      "risk": {
+        "data_flow": {
+          "accepted_data_classifications": [],
+          "egress_policy": "denied",
+          "produced_data_classifications": []
+        },
+        "determinism_class": "deterministic",
+        "effect_class": "pure_read",
+        "reliability": {
+          "compensation_available": true,
+          "idempotency_required": false,
+          "retryable": true
+        }
+      },
+      "is_automatic_eligible": true,
+      "risk_source": "declared",
+      "contract_url": "https://registry.traverse-framework.com/artifacts/classification.outcome-resolve-1.1.0/contract.json",
+      "contract_digest": "sha256:912a4cb729d609b67d5e7aad3ad005f55b942459e25f1d5aaf3f75f67b59a1fa"
+    },
+    {
+      "reference": "core/core.authorize@1.2.0",
+      "deprecated": false,
+      "revoked": false,
+      "revocation": null,
+      "contract": {
+        "kind": "capability_contract",
+        "schema_version": "1.0.0",
+        "id": "core.authorize",
+        "namespace": "core",
+        "name": "authorize",
+        "version": "1.2.0",
+        "lifecycle": "active",
+        "owner": {
+          "team": "traverse-core",
+          "contact": "capability-authors@traverse-framework.com"
+        },
+        "summary": "Pure authorization evaluator: allow/deny for principal+action+resource under a caller-supplied versioned policy.",
+        "description": "Pure authorization evaluator: allow/deny for principal+action+resource under a caller-supplied versioned policy (RBAC/hybrid rule matching, tenant/status conditions, break-glass, obligations).\n\nImplemented and smoke-tested matrix (use_cases):\n- admin role allow (matched_allow_rule)\n- tenant isolation deny (matched_deny_rule)\n- owner update allow (matched_allow_rule)\n- suspended principal deny (matched_deny_rule)\n- allow with obligations (matched_allow_rule)\n- no matching rule → deny (no_matching_rule)\n- empty policy rules → empty_or_invalid_policy\n- break-glass override (break_glass_override)\n- missing principal.id → invalid_principal\n- missing action → invalid_action\n- missing resource.type → invalid_resource\n\nKnown limitations (intentional in 1.2.0):\n- policy.mode values abac/explicit removed from schema (not distinct evaluator modes in this binary)\n- default_effect narrowed to deny (fail-closed); allow-default not published\n- obligation severity narrowed to required\n- condition_failed / policy_evaluation_error are not emitted as distinct reason_codes\n- Condition DSL is a practical subset (eq/neq on selected attribute paths), not full XACML/Cedar",
+        "use_cases": [
+          {
+            "scenario": "As a platform security engineer, I want an admin user with the correct role to be allowed to delete a document so that privileged operations succeed when policy permits them.",
+            "input_example": {
+              "principal": {
+                "id": "user-42",
+                "roles": [
+                  "admin"
+                ],
+                "attributes": {
+                  "tenant_id": "t-100"
+                },
+                "groups": []
+              },
+              "action": "delete",
+              "resource": {
+                "type": "document",
+                "id": "doc-99",
+                "attributes": {
+                  "tenant_id": "t-100"
+                },
+                "owner_id": "user-7"
+              },
+              "context": {
+                "request_time": "2026-08-07T22:00:00Z"
+              },
+              "policy": {
+                "version": "1.0",
+                "mode": "hybrid",
+                "default_effect": "deny",
+                "rules": [
+                  {
+                    "id": "admin-delete",
+                    "effect": "allow",
+                    "priority": 100,
+                    "principal": {
+                      "roles": [
+                        "admin"
+                      ]
+                    },
+                    "action": [
+                      "delete"
+                    ],
+                    "resource": {
+                      "type": "document"
+                    }
+                  }
+                ]
+              }
+            },
+            "output_example": {
+              "decision": "allow",
+              "reason": "Matched rule admin-delete (priority 100)",
+              "reason_code": "matched_allow_rule",
+              "matched_rules": [
+                {
+                  "rule_id": "admin-delete",
+                  "effect": "allow",
+                  "priority": 100
+                }
+              ],
+              "obligations": [],
+              "evaluation_trace": [
+                "policy_version=1.0 mode=hybrid default=deny",
+                "evaluated 1 rule(s)",
+                "rule admin-delete matched on role+action+resource.type → allow"
+              ],
+              "policy_hash": "fnv1a64:3a7f...",
+              "confidence": "high",
+              "break_glass_used": false
+            },
+            "happy": true,
+            "persona_ref": "platform-security-engineer"
+          },
+          {
+            "scenario": "As a multi-tenant SaaS developer, I want a user to be denied access to a resource that belongs to a different tenant even if they hold a powerful role, so that tenant isolation is enforced.",
+            "input_example": {
+              "principal": {
+                "id": "user-42",
+                "roles": [
+                  "admin"
+                ],
+                "attributes": {
+                  "tenant_id": "t-100"
+                }
+              },
+              "action": "read",
+              "resource": {
+                "type": "document",
+                "id": "doc-77",
+                "attributes": {
+                  "tenant_id": "t-200"
+                }
+              },
+              "context": {},
+              "policy": {
+                "version": "1.0",
+                "mode": "hybrid",
+                "default_effect": "deny",
+                "rules": [
+                  {
+                    "id": "tenant-isolation",
+                    "effect": "deny",
+                    "priority": 200,
+                    "condition": {
+                      "op": "neq",
+                      "left": "principal.attributes.tenant_id",
+                      "right": "resource.attributes.tenant_id"
+                    }
+                  },
+                  {
+                    "id": "admin-read",
+                    "effect": "allow",
+                    "priority": 100,
+                    "principal": {
+                      "roles": [
+                        "admin"
+                      ]
+                    },
+                    "action": [
+                      "read"
+                    ],
+                    "resource": {
+                      "type": "document"
+                    }
+                  }
+                ]
+              }
+            },
+            "output_example": {
+              "decision": "deny",
+              "reason": "Matched high-priority deny rule tenant-isolation",
+              "reason_code": "matched_deny_rule",
+              "matched_rules": [
+                {
+                  "rule_id": "tenant-isolation",
+                  "effect": "deny",
+                  "priority": 200
+                }
+              ],
+              "obligations": [],
+              "evaluation_trace": [
+                "policy_version=1.0 mode=hybrid default=deny",
+                "rule tenant-isolation condition matched → deny (priority 200 wins)"
+              ],
+              "policy_hash": "fnv1a64:9c2e...",
+              "confidence": "high",
+              "break_glass_used": false
+            },
+            "happy": false,
+            "persona_ref": "multi-tenant-saas-developer"
+          },
+          {
+            "scenario": "As a collaboration product owner, I want the owner of a resource to always be able to update it, so that ownership rights are respected regardless of role.",
+            "input_example": {
+              "principal": {
+                "id": "user-7",
+                "roles": [
+                  "member"
+                ]
+              },
+              "action": "update",
+              "resource": {
+                "type": "document",
+                "id": "doc-99",
+                "owner_id": "user-7"
+              },
+              "context": {},
+              "policy": {
+                "version": "1.0",
+                "mode": "hybrid",
+                "default_effect": "deny",
+                "rules": [
+                  {
+                    "id": "owner-update",
+                    "effect": "allow",
+                    "priority": 150,
+                    "condition": {
+                      "op": "eq",
+                      "left": "principal.id",
+                      "right": "resource.owner_id"
+                    },
+                    "action": [
+                      "update"
+                    ]
+                  }
+                ]
+              }
+            },
+            "output_example": {
+              "decision": "allow",
+              "reason": "Matched ownership rule owner-update",
+              "reason_code": "matched_allow_rule",
+              "matched_rules": [
+                {
+                  "rule_id": "owner-update",
+                  "effect": "allow",
+                  "priority": 150
+                }
+              ],
+              "obligations": [],
+              "evaluation_trace": [
+                "rule owner-update condition principal.id == resource.owner_id → allow"
+              ],
+              "policy_hash": "fnv1a64:1b4d...",
+              "confidence": "high",
+              "break_glass_used": false
+            },
+            "happy": true,
+            "persona_ref": "collaboration-product-owner"
+          },
+          {
+            "scenario": "As a security engineer, I want a high-priority explicit deny to override an allow rule so that a compromised or suspended account cannot exercise privileges.",
+            "input_example": {
+              "principal": {
+                "id": "user-99",
+                "roles": [
+                  "admin"
+                ],
+                "attributes": {
+                  "status": "suspended"
+                }
+              },
+              "action": "delete",
+              "resource": {
+                "type": "document",
+                "id": "doc-1"
+              },
+              "context": {},
+              "policy": {
+                "version": "1.0",
+                "mode": "hybrid",
+                "default_effect": "deny",
+                "rules": [
+                  {
+                    "id": "suspended-deny",
+                    "effect": "deny",
+                    "priority": 300,
+                    "principal": {
+                      "attributes": {
+                        "status": "suspended"
+                      }
+                    }
+                  },
+                  {
+                    "id": "admin-delete",
+                    "effect": "allow",
+                    "priority": 100,
+                    "principal": {
+                      "roles": [
+                        "admin"
+                      ]
+                    },
+                    "action": [
+                      "delete"
+                    ]
+                  }
+                ]
+              }
+            },
+            "output_example": {
+              "decision": "deny",
+              "reason": "Matched high-priority deny rule suspended-deny",
+              "reason_code": "matched_deny_rule",
+              "matched_rules": [
+                {
+                  "rule_id": "suspended-deny",
+                  "effect": "deny",
+                  "priority": 300
+                }
+              ],
+              "obligations": [],
+              "evaluation_trace": [
+                "rule suspended-deny matched on principal.attributes.status → deny (priority 300)"
+              ],
+              "policy_hash": "fnv1a64:7e8a...",
+              "confidence": "high",
+              "break_glass_used": false
+            },
+            "happy": false,
+            "persona_ref": "platform-security-engineer"
+          },
+          {
+            "scenario": "As a compliance officer, I want an allow decision to carry structured obligations (require MFA + audit) so that the calling system can enforce additional controls.",
+            "input_example": {
+              "principal": {
+                "id": "user-42",
+                "roles": [
+                  "finance"
+                ]
+              },
+              "action": "transfer",
+              "resource": {
+                "type": "payment",
+                "id": "pay-55",
+                "attributes": {
+                  "amount": 50000
+                }
+              },
+              "context": {
+                "amount": 50000
+              },
+              "policy": {
+                "version": "1.0",
+                "mode": "hybrid",
+                "default_effect": "deny",
+                "rules": [
+                  {
+                    "id": "high-value-transfer",
+                    "effect": "allow",
+                    "priority": 100,
+                    "principal": {
+                      "roles": [
+                        "finance"
+                      ]
+                    },
+                    "action": [
+                      "transfer"
+                    ],
+                    "resource": {
+                      "type": "payment"
+                    },
+                    "obligations": [
+                      {
+                        "type": "require_mfa",
+                        "severity": "required"
+                      },
+                      {
+                        "type": "audit_log",
+                        "severity": "required",
+                        "metadata": {
+                          "category": "high_value"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "output_example": {
+              "decision": "allow",
+              "reason": "Matched rule high-value-transfer",
+              "reason_code": "matched_allow_rule",
+              "matched_rules": [
+                {
+                  "rule_id": "high-value-transfer",
+                  "effect": "allow",
+                  "priority": 100
+                }
+              ],
+              "obligations": [
+                {
+                  "type": "require_mfa",
+                  "severity": "required"
+                },
+                {
+                  "type": "audit_log",
+                  "severity": "required",
+                  "metadata": {
+                    "category": "high_value"
+                  }
+                }
+              ],
+              "evaluation_trace": [
+                "rule high-value-transfer matched → allow + 2 obligations"
+              ],
+              "policy_hash": "fnv1a64:4f2c...",
+              "confidence": "high",
+              "break_glass_used": false
+            },
+            "happy": true,
+            "persona_ref": "compliance-officer"
+          },
+          {
+            "scenario": "As a developer, I want any request that matches no rule to be denied when default_effect is deny, so that the system fails closed.",
+            "input_example": {
+              "principal": {
+                "id": "user-1",
+                "roles": [
+                  "guest"
+                ]
+              },
+              "action": "delete",
+              "resource": {
+                "type": "document",
+                "id": "doc-1"
+              },
+              "context": {},
+              "policy": {
+                "version": "1.0",
+                "mode": "rbac",
+                "default_effect": "deny",
+                "rules": [
+                  {
+                    "id": "member-read",
+                    "effect": "allow",
+                    "priority": 50,
+                    "principal": {
+                      "roles": [
+                        "member"
+                      ]
+                    },
+                    "action": [
+                      "read"
+                    ]
+                  }
+                ]
+              }
+            },
+            "output_example": {
+              "decision": "deny",
+              "reason": "No matching rule; default_effect=deny",
+              "reason_code": "no_matching_rule",
+              "matched_rules": [],
+              "obligations": [],
+              "evaluation_trace": [
+                "evaluated 1 rule(s), none matched",
+                "falling back to default_effect=deny"
+              ],
+              "policy_hash": "fnv1a64:0a1b...",
+              "confidence": "high",
+              "break_glass_used": false
+            },
+            "happy": false,
+            "persona_ref": "platform-developer"
+          },
+          {
+            "scenario": "As a runtime, I want an empty or malformed policy to always produce a deny with a clear reason_code so that invalid configurations cannot open the system.",
+            "input_example": {
+              "principal": {
+                "id": "user-1"
+              },
+              "action": "read",
+              "resource": {
+                "type": "document"
+              },
+              "context": {},
+              "policy": {
+                "version": "1.0",
+                "mode": "rbac",
+                "default_effect": "deny",
+                "rules": []
+              }
+            },
+            "output_example": {
+              "decision": "deny",
+              "reason": "Policy contains no rules and default_effect=deny",
+              "reason_code": "empty_or_invalid_policy",
+              "matched_rules": [],
+              "obligations": [],
+              "evaluation_trace": [
+                "policy.rules length = 0",
+                "default_effect=deny applied"
+              ],
+              "policy_hash": "fnv1a64:empty",
+              "confidence": "high",
+              "break_glass_used": false
+            },
+            "happy": false,
+            "persona_ref": "runtime-engineer"
+          },
+          {
+            "scenario": "As an incident responder, I want a break-glass flag to allow a temporary override while still recording that the override was used, so that emergency access is possible but fully auditable.",
+            "input_example": {
+              "principal": {
+                "id": "user-ops",
+                "roles": [
+                  "sre"
+                ],
+                "attributes": {
+                  "break_glass": true
+                }
+              },
+              "action": "read",
+              "resource": {
+                "type": "secret",
+                "id": "sec-1"
+              },
+              "context": {
+                "incident_id": "INC-2048"
+              },
+              "policy": {
+                "version": "1.0",
+                "mode": "hybrid",
+                "default_effect": "deny",
+                "break_glass": {
+                  "enabled": true,
+                  "required_attribute": "break_glass",
+                  "max_priority": 999
+                },
+                "rules": [
+                  {
+                    "id": "break-glass-allow",
+                    "effect": "allow",
+                    "priority": 999,
+                    "principal": {
+                      "attributes": {
+                        "break_glass": true
+                      }
+                    },
+                    "obligations": [
+                      {
+                        "type": "audit_log",
+                        "severity": "required",
+                        "metadata": {
+                          "break_glass": true
+                        }
+                      },
+                      {
+                        "type": "notify_security",
+                        "severity": "required"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "output_example": {
+              "decision": "allow",
+              "reason": "Break-glass override matched",
+              "reason_code": "break_glass_override",
+              "matched_rules": [
+                {
+                  "rule_id": "break-glass-allow",
+                  "effect": "allow",
+                  "priority": 999
+                }
+              ],
+              "obligations": [
+                {
+                  "type": "audit_log",
+                  "severity": "required",
+                  "metadata": {
+                    "break_glass": true
+                  }
+                },
+                {
+                  "type": "notify_security",
+                  "severity": "required"
+                }
+              ],
+              "evaluation_trace": [
+                "break_glass attribute present and enabled in policy",
+                "rule break-glass-allow matched → allow + obligations"
+              ],
+              "policy_hash": "fnv1a64:bg01...",
+              "confidence": "high",
+              "break_glass_used": true
+            },
+            "happy": true,
+            "persona_ref": "incident-responder"
+          },
+          {
+            "scenario": "As a client developer, I want a clear structured denial when the principal object is missing required fields so that I can surface a precise error instead of a generic failure.",
+            "input_example": {
+              "principal": {
+                "roles": [
+                  "admin"
+                ]
+              },
+              "action": "read",
+              "resource": {
+                "type": "document"
+              },
+              "context": {},
+              "policy": {
+                "version": "1.0",
+                "mode": "rbac",
+                "default_effect": "deny",
+                "rules": []
+              }
+            },
+            "output_example": {
+              "decision": "deny",
+              "reason": "principal.id is required but missing",
+              "reason_code": "invalid_principal",
+              "matched_rules": [],
+              "obligations": [],
+              "evaluation_trace": [
+                "precondition failed: principal.id missing"
+              ],
+              "policy_hash": null,
+              "confidence": "high",
+              "break_glass_used": false
+            },
+            "happy": false,
+            "persona_ref": "client-developer"
+          },
+          {
+            "scenario": "As a client developer, I want missing action rejected with invalid_action, so that callers can fix request shape without guessing.",
+            "input_example": {
+              "principal": {
+                "id": "user-1",
+                "roles": [
+                  "admin"
+                ]
+              },
+              "action": "",
+              "resource": {
+                "type": "document",
+                "id": "doc-1"
+              },
+              "context": {},
+              "policy": {
+                "version": "1.0",
+                "mode": "rbac",
+                "default_effect": "deny",
+                "rules": [
+                  {
+                    "id": "r1",
+                    "effect": "allow",
+                    "priority": 1,
+                    "principal": {
+                      "roles": [
+                        "admin"
+                      ]
+                    },
+                    "action": [
+                      "read"
+                    ]
+                  }
+                ]
+              }
+            },
+            "output_example": {
+              "decision": "deny",
+              "reason": "action is required but missing",
+              "reason_code": "invalid_action",
+              "matched_rules": [],
+              "obligations": [],
+              "evaluation_trace": [
+                "precondition failed: action missing"
+              ],
+              "policy_hash": null,
+              "confidence": "high",
+              "break_glass_used": false
+            },
+            "happy": false,
+            "persona_ref": "runtime-engineer"
+          },
+          {
+            "scenario": "As a client developer, I want missing resource.type rejected with invalid_resource, so that incomplete resource descriptors fail closed.",
+            "input_example": {
+              "principal": {
+                "id": "user-1",
+                "roles": [
+                  "admin"
+                ]
+              },
+              "action": "read",
+              "resource": {
+                "type": "",
+                "id": "doc-1"
+              },
+              "context": {},
+              "policy": {
+                "version": "1.0",
+                "mode": "rbac",
+                "default_effect": "deny",
+                "rules": [
+                  {
+                    "id": "r1",
+                    "effect": "allow",
+                    "priority": 1,
+                    "principal": {
+                      "roles": [
+                        "admin"
+                      ]
+                    },
+                    "action": [
+                      "read"
+                    ]
+                  }
+                ]
+              }
+            },
+            "output_example": {
+              "decision": "deny",
+              "reason": "resource.type is required but missing",
+              "reason_code": "invalid_resource",
+              "matched_rules": [],
+              "obligations": [],
+              "evaluation_trace": [
+                "precondition failed: resource.type missing"
+              ],
+              "policy_hash": null,
+              "confidence": "high",
+              "break_glass_used": false
+            },
+            "happy": false,
+            "persona_ref": "runtime-engineer"
+          }
+        ],
+        "inputs": {
+          "schema": {
+            "type": "object",
+            "required": [
+              "principal",
+              "action",
+              "resource",
+              "policy"
+            ],
+            "properties": {
+              "principal": {
+                "type": "object",
+                "description": "Caller identity. principal.id is guest-enforced (schema-optional) so UC-09 can return reason_code invalid_principal; see docs/capability-contract-authoring-guide.md Guest-enforced fields.",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Guest-enforced non-empty principal id. Omitted from principal.required so missing/empty id reaches the guest (UC-09 → invalid_principal)."
+                  },
+                  "roles": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "default": []
+                  },
+                  "groups": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "default": []
+                  },
+                  "attributes": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "description": "Arbitrary key-value attributes (tenant_id, status, department, clearance, etc.)"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "action": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The action being requested (read, write, delete, approve, transfer, invite, ...)"
+              },
+              "resource": {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "owner_id": {
+                    "type": "string"
+                  },
+                  "attributes": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "relationships": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "relation",
+                        "target_id"
+                      ],
+                      "properties": {
+                        "relation": {
+                          "type": "string"
+                        },
+                        "target_id": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "additionalProperties": false
+              },
+              "context": {
+                "type": "object",
+                "description": "Request-time attributes (time, ip_risk, device_trust, location, incident_id, ...)",
+                "additionalProperties": true,
+                "default": {}
+              },
+              "policy": {
+                "type": "object",
+                "required": [
+                  "version",
+                  "mode",
+                  "default_effect",
+                  "rules"
+                ],
+                "properties": {
+                  "version": {
+                    "type": "string"
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "rbac",
+                      "hybrid"
+                    ]
+                  },
+                  "default_effect": {
+                    "type": "string",
+                    "enum": [
+                      "deny"
+                    ],
+                    "default": "deny"
+                  },
+                  "break_glass": {
+                    "type": "object",
+                    "properties": {
+                      "enabled": {
+                        "type": "boolean"
+                      },
+                      "required_attribute": {
+                        "type": "string"
+                      },
+                      "max_priority": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "rules": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "effect",
+                        "priority"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "effect": {
+                          "type": "string",
+                          "enum": [
+                            "allow",
+                            "deny"
+                          ]
+                        },
+                        "priority": {
+                          "type": "integer"
+                        },
+                        "principal": {
+                          "type": "object"
+                        },
+                        "action": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "resource": {
+                          "type": "object"
+                        },
+                        "condition": {
+                          "type": "object",
+                          "description": "Simple safe DSL: {op, left, right} where op is eq|neq|gt|lt|in|contains"
+                        },
+                        "obligations": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "type",
+                              "severity"
+                            ],
+                            "properties": {
+                              "type": {
+                                "type": "string"
+                              },
+                              "severity": {
+                                "type": "string",
+                                "enum": [
+                                  "required"
+                                ]
+                              },
+                              "metadata": {
+                                "type": "object"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "outputs": {
+          "schema": {
+            "type": "object",
+            "required": [
+              "decision",
+              "reason",
+              "reason_code",
+              "matched_rules",
+              "obligations",
+              "evaluation_trace",
+              "confidence",
+              "break_glass_used"
+            ],
+            "properties": {
+              "decision": {
+                "type": "string",
+                "enum": [
+                  "allow",
+                  "deny"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "description": "Human-readable explanation"
+              },
+              "reason_code": {
+                "type": "string",
+                "enum": [
+                  "matched_allow_rule",
+                  "matched_deny_rule",
+                  "no_matching_rule",
+                  "empty_or_invalid_policy",
+                  "invalid_principal",
+                  "invalid_resource",
+                  "invalid_action",
+                  "break_glass_override"
+                ]
+              },
+              "matched_rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "rule_id",
+                    "effect",
+                    "priority"
+                  ],
+                  "properties": {
+                    "rule_id": {
+                      "type": "string"
+                    },
+                    "effect": {
+                      "type": "string"
+                    },
+                    "priority": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              },
+              "obligations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "severity"
+                  ],
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "severity": {
+                      "type": "string",
+                      "enum": [
+                        "required"
+                      ]
+                    },
+                    "metadata": {
+                      "type": "object"
+                    }
+                  }
+                }
+              },
+              "evaluation_trace": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "policy_hash": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Deterministic hash of the evaluated policy for audit correlation"
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              "break_glass_used": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "preconditions": [
+          {
+            "id": "principal-id-present",
+            "description": "principal.id must be a non-empty string"
+          },
+          {
+            "id": "action-present",
+            "description": "action must be a non-empty string"
+          },
+          {
+            "id": "resource-type-present",
+            "description": "resource.type must be a non-empty string"
+          },
+          {
+            "id": "policy-structure-valid",
+            "description": "policy must contain version, mode, default_effect and a rules array"
+          }
+        ],
+        "postconditions": [
+          {
+            "id": "decision-is-binary",
+            "description": "Exactly one of allow or deny is returned"
+          },
+          {
+            "id": "deterministic",
+            "description": "Identical inputs always produce identical outputs"
+          },
+          {
+            "id": "trace-always-present",
+            "description": "evaluation_trace is always populated, even on early precondition failure"
+          },
+          {
+            "id": "reason-code-always-present",
+            "description": "A machine-readable reason_code is always present"
+          }
+        ],
+        "side_effects": [
+          {
+            "kind": "memory_only",
+            "description": "Pure computation. No network, filesystem, or host state is accessed or mutated."
+          }
+        ],
+        "emits": [],
+        "consumes": [],
+        "permissions": [
+          {
+            "id": "core.authorize"
+          }
+        ],
+        "execution": {
+          "binary_format": "wasm",
+          "entrypoint": {
+            "kind": "wasi-command",
+            "command": "run"
+          },
+          "preferred_targets": [
+            "local",
+            "edge",
+            "browser"
+          ],
+          "constraints": {
+            "host_api_access": "none",
+            "network_access": "forbidden",
+            "filesystem_access": "none"
+          }
+        },
+        "policies": [
+          {
+            "id": "fail-closed-default"
+          },
+          {
+            "id": "pure-computation-only"
+          }
+        ],
+        "dependencies": [],
+        "provenance": {
+          "source": "ai-assisted",
+          "author": "loop-founders + traverse-capability-author",
+          "created_at": "2026-08-08T05:36:00Z",
+          "spec_ref": "core.authorize@1.2.0",
+          "adr_refs": [
+            "0001-rust-wasm-foundation",
+            "persona-council-review-2026-08-08"
+          ],
+          "exception_refs": []
+        },
+        "evidence": [
+          {
+            "evidence_id": "core-authorize-1.2.0-contract-validation",
+            "type": "contract_validation",
+            "status": "passed"
+          }
+        ],
+        "service_type": "stateless",
+        "permitted_targets": [
+          "local",
+          "edge",
+          "browser",
+          "cloud"
+        ],
+        "artifact_type": "native",
+        "licensing": {
+          "spdx_expression": "Apache-2.0",
+          "commercial_use": "allowed",
+          "redistribution": "allowed",
+          "attribution_required": true,
+          "verification": {
+            "status": "maintainer-declared"
+          },
+          "license_files": [
+            "LICENSE"
+          ],
+          "source_url": "https://github.com/traverse-framework/registry/blob/main/LICENSE"
+        },
+        "artifact": {
+          "digest": "sha256:0c318fff56a74eddfbc1ab850c25c1ba191744309984a07bd503b8cd9cb92e40",
+          "url": "https://github.com/traverse-framework/registry/releases/download/artifacts/core.authorize-1.2.0/core-authorize.wasm"
+        }
+      },
+      "test_coverage": {
+        "lines_percent": 95.8,
+        "functions_percent": 100,
+        "regions_percent": 96.3,
+        "test_count": 24
+      },
+      "risk": {
+        "data_flow": {
+          "accepted_data_classifications": [],
+          "egress_policy": "denied",
+          "produced_data_classifications": []
+        },
+        "determinism_class": "model_derived",
+        "effect_class": "irreversible_effect",
+        "reliability": {
+          "compensation_available": false,
+          "idempotency_required": true,
+          "retryable": false
+        }
+      },
+      "is_automatic_eligible": false,
+      "risk_source": "conservative_default",
+      "contract_url": "https://registry.traverse-framework.com/artifacts/core.authorize-1.2.0/contract.json",
+      "contract_digest": "sha256:8c55aca07de78e0a9fdf61c02448a1339122186133f0a8b2a3eb5d1f05a23428"
+    },
+    {
+      "reference": "formatting/formatting.format-currency@1.2.0",
+      "deprecated": false,
+      "revoked": false,
+      "revocation": null,
+      "contract": {
+        "kind": "capability_contract",
+        "schema_version": "1.0.0",
+        "id": "formatting.format-currency",
+        "namespace": "formatting",
+        "name": "format-currency",
+        "version": "1.2.0",
+        "lifecycle": "active",
+        "owner": {
+          "team": "traverse-core",
+          "contact": "enrico.piovesan10@gmail.com"
+        },
+        "summary": "Format a numeric amount as a currency display string, with correct decimal places and symbol placement for a disclosed, finite set of currency/locale combinations.",
+        "description": "Formats amount as a currency string using currency_code's standard minor-unit decimal places and locale's symbol-placement convention, both drawn from a small fixed, disclosed table covering exactly 8 currencies (USD, EUR, GBP, JPY, CAD, AUD, INR, BHD) and 5 locales (en-US, en-GB, de-DE, fr-FR, ja-JP) -- not a live ISO 4217 registry and not full ICU/CLDR data; see SPEC.md for the exact table. An unrecognized currency_code or locale falls back to a generic '<CODE> <amount>' format rather than guessing, and supported: false is returned so the caller can detect the fallback rather than silently trusting an unstyled result. Negative amounts are formatted with a leading minus sign before the symbol (e.g. '-$12.50'), not locale-specific parenthetical negative notation, in this version.",
+        "use_cases": [
+          {
+            "scenario": "As a checkout flow developer, I want a USD amount formatted with standard en-US grouping and symbol placement, so that US customers see prices in the format they expect.",
+            "input_example": {
+              "amount": 1234.5,
+              "currency_code": "USD",
+              "locale": "en-US"
+            },
+            "output_example": {
+              "formatted": "$1,234.50",
+              "supported": true
+            },
+            "happy": true,
+            "persona_ref": "checkout-flow-developer"
+          },
+          {
+            "scenario": "As a checkout flow developer, I want the same currency amount to format differently for a different locale's separator conventions, so that customers in different regions each see a price formatted the way they're used to.",
+            "input_example": {
+              "amount": 1234.5,
+              "currency_code": "EUR",
+              "locale": "de-DE"
+            },
+            "output_example": {
+              "formatted": "1.234,50 €",
+              "supported": true
+            },
+            "happy": true,
+            "persona_ref": "checkout-flow-developer"
+          },
+          {
+            "scenario": "As a checkout flow developer, I want an unrecognized currency code to fall back to a plain, honestly-unsupported format instead of guessing at a locale style, so that I can detect and handle unsupported currencies rather than silently showing a misleading price.",
+            "input_example": {
+              "amount": 99.99,
+              "currency_code": "XYZ",
+              "locale": "en-US"
+            },
+            "output_example": {
+              "formatted": "XYZ 99.99",
+              "supported": false
+            },
+            "happy": false,
+            "persona_ref": "checkout-flow-developer"
+          }
+        ],
+        "inputs": {
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "amount": {
+                "type": "number"
+              },
+              "currency_code": {
+                "type": "string"
+              },
+              "locale": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "amount",
+              "currency_code"
+            ],
+            "type": "object"
+          }
+        },
+        "outputs": {
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "formatted": {
+                "type": "string"
+              },
+              "supported": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "formatted",
+              "supported"
+            ],
+            "type": "object"
+          }
+        },
+        "preconditions": [
+          {
+            "id": "amount-and-currency-provided",
+            "description": "The caller provides a finite numeric amount and an ISO 4217 currency_code string."
+          }
+        ],
+        "postconditions": [
+          {
+            "id": "formatted-always-produced",
+            "description": "formatted is always a non-empty string, even for an unsupported currency_code/locale (generic '<CODE> <amount>' fallback rather than an error)."
+          },
+          {
+            "id": "supported-flag-accurate",
+            "description": "supported: false whenever either currency_code or locale fell outside this version's disclosed lookup tables and the generic fallback format was used."
+          }
+        ],
+        "side_effects": [
+          {
+            "kind": "memory_only",
+            "description": "Produces one formatted string derived from the provided amount/currency_code/locale."
+          }
+        ],
+        "emits": [],
+        "consumes": [],
+        "permissions": [
+          {
+            "id": "formatting.format-currency"
+          }
+        ],
+        "execution": {
+          "binary_format": "wasm",
+          "entrypoint": {
+            "kind": "wasi-command",
+            "command": "run"
+          },
+          "preferred_targets": [
+            "local"
+          ],
+          "constraints": {
+            "host_api_access": "none",
+            "network_access": "forbidden",
+            "filesystem_access": "none"
+          }
+        },
+        "policies": [],
+        "dependencies": [],
+        "provenance": {
+          "source": "greenfield",
+          "author": "enricopiovesan",
+          "created_at": "2026-07-28T00:00:00Z",
+          "spec_ref": null,
+          "adr_refs": [],
+          "exception_refs": []
+        },
+        "evidence": [],
+        "service_type": "stateless",
+        "permitted_targets": [
+          "local"
+        ],
+        "event_trigger": null,
+        "connector_requirements": [],
+        "state_schema": null,
+        "artifact_type": "native",
+        "licensing": {
+          "spdx_expression": "Apache-2.0",
+          "commercial_use": "allowed",
+          "redistribution": "allowed",
+          "attribution_required": true,
+          "verification": {
+            "status": "maintainer-declared"
+          },
+          "license_files": [
+            "LICENSE"
+          ],
+          "source_url": "https://github.com/traverse-framework/registry/blob/main/LICENSE"
+        },
+        "artifact": {
+          "digest": "sha256:e6bcb6bd6052ad65472b19dd52d464641279666179b8ac724bec11c7e56089fd",
+          "url": "https://github.com/traverse-framework/registry/releases/download/artifacts/formatting.format-currency-1.0.0/format-currency-agent.wasm"
+        },
+        "authoring": {
+          "method": "llm-assisted",
+          "source_revision": "ops/420-legacy-crate-rename",
+          "test_evidence": "Metadata-only successor to formatting.format-currency@1.1.2: adds spec-024 risk classification (pure_read/deterministic). Execution logic and WASM artifact byte-identical to 1.1.2; capability-src/formatting-format-currency (renamed to canonical, registry#420) cargo llvm-cov functions=100%, lines/regions>=95%.",
+          "review": {
+            "decision": "pending-qualified-review",
+            "reviewer": "traverse-registry-maintainer"
+          }
+        },
+        "risk": {
+          "effect_class": "pure_read",
+          "determinism_class": "deterministic",
+          "data_flow": {
+            "accepted_data_classifications": [],
+            "produced_data_classifications": [],
+            "egress_policy": "denied"
+          },
+          "reliability": {
+            "idempotency_required": false,
+            "retryable": true,
+            "compensation_available": true
+          }
+        },
+        "artifact_reuse": {
+          "kind": "metadata_only_successor",
+          "of": "formatting.format-currency@1.0.0",
+          "justification": "Metadata-only successor of formatting.format-currency@1.0.0: contract version 1.2.0 reuses the byte-identical WASM artifact hosted under artifacts/formatting.format-currency-1.0.0 (digest sha256:e6bcb6bd6052ad65472b19dd52d464641279666179b8ac724bec11c7e56089fd). Authoring/risk/lifecycle/catalog metadata may differ; artifact bytes do not."
+        }
+      },
+      "test_coverage": {
+        "lines_percent": 97.5,
+        "functions_percent": 100,
+        "regions_percent": 96.2,
+        "test_count": 6
+      },
+      "risk": {
+        "data_flow": {
+          "accepted_data_classifications": [],
+          "egress_policy": "denied",
+          "produced_data_classifications": []
+        },
+        "determinism_class": "deterministic",
+        "effect_class": "pure_read",
+        "reliability": {
+          "compensation_available": true,
+          "idempotency_required": false,
+          "retryable": true
+        }
+      },
+      "is_automatic_eligible": true,
+      "risk_source": "declared",
+      "contract_url": "https://registry.traverse-framework.com/artifacts/formatting.format-currency-1.2.0/contract.json",
+      "contract_digest": "sha256:6484754654ec84ab81e898e1b7b14df3875b3f26aee5572d5a225940a46ae57e"
+    }
+  ]
+}

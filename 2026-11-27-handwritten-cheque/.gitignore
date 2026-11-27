@@ -1,0 +1,6 @@
+spin/demo-signing-key.json
+*signing-key*
+node_modules
+CEO-BRIEF.md
+hosts/authorize-probe.mjs
+proof/authorize-condition-probe.json

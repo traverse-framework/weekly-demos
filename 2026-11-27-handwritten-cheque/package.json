@@ -1,0 +1,19 @@
+{
+  "name": "2026-11-27-handwritten-cheque",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Handwritten cheque: signed digits model, confidence policy, authorization, and currency format, one governed chain on Node + Deno. Traverse v0.17.1",
+  "scripts": {
+    "demo": "bash run.sh",
+    "start": "PORT=8780 node server.mjs",
+    "fetch": "bash fetch.sh",
+    "bundle": "node hosts/make-bundle.mjs",
+    "node": "node hosts/node-run.mjs",
+    "compare": "node hosts/compare.mjs",
+    "report": "node hosts/report.mjs"
+  },
+  "dependencies": {
+    "traverse-embedder-web": "0.17.1"
+  }
+}

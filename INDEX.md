@@ -8,9 +8,14 @@ Links point into dated folders under this repo.
 
 ## By theme
 
+### Composition
+
+- [2026-11-27-handwritten-cheque](2026-11-27-handwritten-cheque/): four catalog capabilities run as one governed chain; a misread cheque is held for a human (Traverse v0.17.1). Blog: [handwritten-cheque](https://traverse-framework.com/blog/handwritten-cheque.html).
+
 ### Governed model execution (`model.execute`)
 
 
+- [2026-11-27-handwritten-cheque](2026-11-27-handwritten-cheque/): signed digits model plus confidence policy, `core.authorize`, and currency format; the $25 misread (model says $19) is held (Traverse v0.17.1).
 - [2026-11-06-product-path-model-execute](2026-11-06-product-path-model-execute/) — Oct 16 red badge closed: catalog `model/model.execute@1.0.0` runs on **published** `BundleEmbedder.activateMediatedConnector` + `submitAsync` (Browser UI + Node + HTTP loader); freestyle refusals identical; Traverse v0.16.2 / `runtime-wasm-v0.16.2`. Blog: [product-path-model-execute](https://traverse-framework.com/blog/product-path-model-execute.html).
 - [2026-10-16-catalog-model-execute](2026-10-16-catalog-model-execute/) — Catalog `model/model.execute@1.0.0` runs a signed ONNX package of `onnxmodelzoo/mnist-12` on **Browser, Node and Native**; 14 scenarios byte-identical; `usage_undeclared` / `key_untrusted` / `pin_mismatch` / `digest_mismatch` / `package_revoked` / `connector_unavailable` identical on every host. Honest gap: published `runtime.wasm` can't link `connector_invoke` (traverse#1719). Blog: [catalog-model-execute](https://traverse-framework.com/blog/catalog-model-execute.html).
 
@@ -21,6 +26,7 @@ Links point into dated folders under this repo.
 
 ### Agent guardrails / deny authority
 
+- [2026-11-27-handwritten-cheque](2026-11-27-handwritten-cheque/): override, fake deposit capability, swapped model, and cross-tenant agent all fail closed on Node, Deno, Chromium, and native traverse-mcp (v0.17.1).
 - [2026-10-30-hash-converges](2026-10-30-hash-converges/) — Agent on `traverse-mcp` built from traverse `main` 70f3ee7 (Mode A, cache from `traverse-mcp sync` against live `index-v412`, 232 records); five freestyle moves still → `not_found` / `registry_cache_entry_missing` / `invalid_request` / `not_found` / `registry_artifact_digest_mismatch`. Blog: [hash-converges](https://traverse-framework.com/blog/hash-converges.html).
 - [2026-10-23-agent-mcp](2026-10-23-agent-mcp/) — Agent talks to the **real published `traverse-mcp` 0.15.0** (built with `cargo install` from crates.io), Mode A stdio over a digest-verified registry cache (`index-v407`). $2.4M wire cheat → `deny` / `no_matching_rule`; five freestyle moves → `not_found` / `registry_cache_entry_missing` / `invalid_request` / `not_found` / `registry_artifact_digest_mismatch`. Blog: [agent-mcp-real-server](https://traverse-framework.com/blog/agent-mcp-real-server.html).
 - [2026-10-09-agent-mcp-exact-ref](2026-10-09-agent-mcp-exact-ref/) — MCP-shaped agent freestyle against a signed exact-ref model → fail-closed stable reasons. Façade over `ExactModelBrowserHost` under Node — not the Mode A `traverse-mcp` binary.
@@ -29,6 +35,7 @@ Links point into dated folders under this repo.
 
 ### Authorization (`core.authorize`)
 
+- [2026-11-27-handwritten-cheque](2026-11-27-handwritten-cheque/): `core.authorize@1.2.0` allows the confirmed $740 deposit and holds the $25 misread for a human (v0.17.1).
 - [2026-10-30-hash-converges](2026-10-30-hash-converges/) — Same `core.authorize@1.2.0` WASM (`0c318fff…`) now gives one `policy_hash` (`51a64653…`) on Browser, Node and `traverse-mcp`; before: `2a126b86…` with v0.15.0-era `runtime.wasm`. Fix: RFC 8785 canonical input (traverse#1739, closes #1722). Unreleased main.
 - [2026-10-23-agent-mcp](2026-10-23-agent-mcp/) — Same `core.authorize@1.2.0` WASM (`0c318fff…`) on Browser, Node and `traverse-mcp`; deny/allow, reason, obligations and trace match. Finding: `policy_hash` differs (`2a126b86…` vs `51a64653…`) because `traverse-mcp` re-serializes input with sorted keys (traverse#1722).
 - [2026-09-25-same-wasm-hosts](2026-09-25-same-wasm-hosts/) — Identical `authorize.wasm` bytes + matching deny/allow decisions across Browser and Node; digest fingerprint column for Swift/.NET/Kotlin.
@@ -56,6 +63,7 @@ Links point into dated folders under this repo.
 
 ### Multi-host / same-bytes
 
+- [2026-11-27-handwritten-cheque](2026-11-27-handwritten-cheque/): 4-capability chain identical step by step on Node, Deno, and headless Chromium; native traverse-mcp 0.17.1 matches all 9 policy-step digests.
 - [2026-10-30-hash-converges](2026-10-30-hash-converges/) — Before/after on four columns: Browser (v0.15.0-era) `2a126b86…` → Browser, Node and agent on main all `51a64653…`, full output byte-identical from unsorted caller input (RFC 8785, traverse#1739).
 - [2026-11-06-product-path-model-execute](2026-11-06-product-path-model-execute/) — Same catalog WASM + signed model on NodeFs and HTTP-loader paths under published 0.16.2 BundleEmbedder; Browser UI live.
 - [2026-10-23-agent-mcp](2026-10-23-agent-mcp/) — One `core.authorize` WASM on three hosts caught a determinism bug: decisions match, `policy_hash` splits on key order; sorted-key input is byte-identical everywhere (traverse#1722).
@@ -71,6 +79,7 @@ Links point into dated folders under this repo.
 ### `model/model.execute@1.0.0`
 
 
+- [2026-11-27-handwritten-cheque](2026-11-27-handwritten-cheque/): signed digits package, one run per digit, in a four-capability deposit chain. Blog: [handwritten-cheque](https://traverse-framework.com/blog/handwritten-cheque.html).
 - [2026-11-06-product-path-model-execute](2026-11-06-product-path-model-execute/) — Published product path (no Spec 104 glue). Blog: [product-path-model-execute](https://traverse-framework.com/blog/product-path-model-execute.html).
 - [2026-10-16-catalog-model-execute](2026-10-16-catalog-model-execute/) — First cross-host run of the catalog governed-model capability over a signed ONNX package. Blog: [catalog-model-execute](https://traverse-framework.com/blog/catalog-model-execute.html).
 
@@ -79,8 +88,17 @@ Links point into dated folders under this repo.
 - [2026-10-09-agent-mcp-exact-ref](2026-10-09-agent-mcp-exact-ref/) — Agent MCP tools + three fail-closed attacks. Blog: [agent-mcp-exact-ref](https://traverse-framework.com/blog/agent-mcp-exact-ref.html).
 - [2026-10-02-signed-exact-ref](2026-10-02-signed-exact-ref/) — Spec 138 signed pin; classify digit; fail-closed attack. Blog: [signed-exact-ref-digits](https://traverse-framework.com/blog/signed-exact-ref-digits.html).
 
+### `classification/classification.outcome-resolve@1.1.0`
+
+- [2026-11-27-handwritten-cheque](2026-11-27-handwritten-cheque/): marks each digit read confident or unsure under a 950 per mille floor. Blog: [handwritten-cheque](https://traverse-framework.com/blog/handwritten-cheque.html).
+
+### `formatting/formatting.format-currency@1.2.0`
+
+- [2026-11-27-handwritten-cheque](2026-11-27-handwritten-cheque/): formats the deposited or held amount the customer sees. Blog: [handwritten-cheque](https://traverse-framework.com/blog/handwritten-cheque.html).
+
 ### `core.authorize@1.2.0`
 
+- [2026-11-27-handwritten-cheque](2026-11-27-handwritten-cheque/): allows or holds a mobile deposit from the combined read state after the signed model and confidence policy. Blog: [handwritten-cheque](https://traverse-framework.com/blog/handwritten-cheque.html).
 - [2026-10-30-hash-converges](2026-10-30-hash-converges/) — One audit fingerprint on every host (traverse#1722 closed on main); `traverse-mcp sync`; five typed MCP refusals. Blog: [hash-converges](https://traverse-framework.com/blog/hash-converges.html).
 - [2026-10-23-agent-mcp](2026-10-23-agent-mcp/) — Real `traverse-mcp` 0.15.0 as the agent host; five typed MCP refusals; cross-host `policy_hash` finding. Blog: [agent-mcp-real-server](https://traverse-framework.com/blog/agent-mcp-real-server.html).
 - [2026-09-25-same-wasm-hosts](2026-09-25-same-wasm-hosts/) — Same WASM across hosts; agent treasury cheat blocked. Blog: [same-wasm-multi-host](https://traverse-framework.com/blog/same-wasm-multi-host.html).
@@ -89,6 +107,8 @@ Links point into dated folders under this repo.
 ---
 
 ## By date
+
+- **2026-11-27** [`2026-11-27-handwritten-cheque`](./2026-11-27-handwritten-cheque/): handwritten cheque, signed model plus policy chain, misread held (v0.17.1).
 
 - **2026-11-13** — [`2026-11-13-kill-switch`](./2026-11-13-kill-switch/) — Catalog `model.execute` runaway guest stopped mid-run by deadline and abort on Deno + Node; host ceilings refuse oversize packages (v0.17.0).
 
@@ -117,5 +137,6 @@ Links point into dated folders under this repo.
 | 2026-10-30 | [2026-10-30-hash-converges](2026-10-30-hash-converges/) | determinism, canonical-json, rfc8785, multi-host, agent-mcp, traverse-mcp, mode-a, registry-sync, core.authorize, browser-embedder, runtime.wasm, fail-closed |
 | 2026-11-06 | [2026-11-06-product-path-model-execute](2026-11-06-product-path-model-execute/) | model-execute, catalog, product-path, mediated-connector, same-bytes, multi-host, browser-embedder, runtime.wasm, fail-closed, onnx |
 | 2026-11-13 | [2026-11-13-kill-switch](2026-11-13-kill-switch/) | model-execute, kill-switch, mid-run-interruption, host-ceilings, worker, deadline, cancellation, catalog, multi-host, deno, node, model-resolver, fail-closed, onnx |
+| 2026-11-27 | [2026-11-27-handwritten-cheque](2026-11-27-handwritten-cheque/) | composition, model-execute, core.authorize, classification.outcome-resolve, format-currency, signed-exact-ref, multi-host, deno, node, browser-embedder, traverse-mcp, native, fail-closed, onnx |
 
 Full week table (with blog links): [README.md](README.md).

@@ -1,0 +1,61 @@
+{
+  "app_id": "weekly-handwritten-cheque",
+  "version": "0.17.1",
+  "schema_version": "1.0.0",
+  "workspace_defaults": {
+    "workspace_id": "local-default",
+    "registry_scope": "private"
+  },
+  "components": [
+    {
+      "component_id": "catalog.model.execute",
+      "version": "1.0.0",
+      "digest": "sha256:5ccfa3721db61b42a598d703c2a110c57beaf57cde26e1c5cb7f9c5fbc8b4275",
+      "manifest_path": "components/model.execute/component.manifest.json"
+    },
+    {
+      "component_id": "catalog.classification.outcome-resolve",
+      "version": "1.1.0",
+      "digest": "sha256:a3d2c6d6c203975ebee32bfd31f6353ba60dc1d2524df66caa87019fdbb54b42",
+      "manifest_path": "components/classification.outcome-resolve/component.manifest.json"
+    },
+    {
+      "component_id": "catalog.core.authorize",
+      "version": "1.2.0",
+      "digest": "sha256:0c318fff56a74eddfbc1ab850c25c1ba191744309984a07bd503b8cd9cb92e40",
+      "manifest_path": "components/core.authorize/component.manifest.json"
+    },
+    {
+      "component_id": "catalog.formatting.format-currency",
+      "version": "1.2.0",
+      "digest": "sha256:e6bcb6bd6052ad65472b19dd52d464641279666179b8ac724bec11c7e56089fd",
+      "manifest_path": "components/formatting.format-currency/component.manifest.json"
+    }
+  ],
+  "workflows": [],
+  "model_dependencies": [],
+  "config_schema": {
+    "type": "object",
+    "required": [
+      "workspace_id"
+    ],
+    "properties": {
+      "workspace_id": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  },
+  "default_config": {
+    "workspace_id": "local-default"
+  },
+  "placement_policy": {
+    "preferred_targets": [
+      "browser"
+    ],
+    "allow_fallback": false
+  },
+  "public_surfaces": [
+    "http_json"
+  ]
+}
