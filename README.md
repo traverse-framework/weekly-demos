@@ -2,9 +2,9 @@
 
 Runnable progress demos for [Traverse](https://traverse-framework.com) — one folder per week, shared in this repo (not a new repository each week).
 
-This repository stays **private**. The public story for a week is the blog post in the table (plus screenshots). The clone snippet below is for people who already have access — it is not a public invite. Unauthenticated clone fails until [`.github`#30](https://github.com/traverse-framework/.github/issues/30) says otherwise.
+This repository is **public**. Anyone can clone it and run a week locally. The story for each week is the blog post in the table (plus screenshots).
 
-Each week shows a concrete capability path you can clone, install, and run locally **if you can see this repo**. Prefer the [topic index](INDEX.md) when you are hunting for an *example* (guardrails, authorize, MFA, contract fail-closed, browser embedder, signed exact-ref, agent MCP, …) rather than a calendar date.
+Each week shows a concrete capability path you can clone, install, and run locally. Prefer the [topic index](INDEX.md) when you are hunting for an *example* (guardrails, authorize, MFA, contract fail-closed, browser embedder, signed exact-ref, agent MCP, …) rather than a calendar date.
 
 ## How to run a week
 
