@@ -1,0 +1,25 @@
+{
+  "component_id": "demo.ios-haptics-component",
+  "version": "1.0.0",
+  "schema_version": "1.0.0",
+  "capability_id": "demo.ios-haptics",
+  "capability_version": "1.0.0",
+  "execution_mode": "compatible",
+  "platforms": [
+    "ios"
+  ],
+  "wrapper_path": "wrapper.json",
+  "contract_path": "contract.json",
+  "runtime_constraints": {
+    "host_api_access": "none",
+    "network_access": "forbidden",
+    "filesystem_access": "none"
+  },
+  "permitted_targets": [
+    "local",
+    "browser"
+  ],
+  "dependencies": [],
+  "connector_requirements": [],
+  "validation_evidence": []
+}

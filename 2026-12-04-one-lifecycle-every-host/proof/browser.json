@@ -1,0 +1,194 @@
+{
+  "host": "browser Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "engine": "V8 WebAssembly (runtime.wasm)",
+  "loader": "FetchBundleLoader (HTTP)",
+  "wall_ms": 33,
+  "npm": "traverse-embedder-web@0.17.1",
+  "platform": "web",
+  "steps": [
+    {
+      "id": "s01_start",
+      "op": "start",
+      "status": "started",
+      "code": null,
+      "instance_id": "demo.checkout-scanner-compatible-1",
+      "events": [
+        {
+          "type": "state_changed",
+          "state": "started",
+          "capability_id": "demo.checkout-scanner",
+          "instance_id": "demo.checkout-scanner-compatible-1",
+          "input": {
+            "amount_minor": 1250,
+            "customer": "walk-in",
+            "lane": 3
+          }
+        }
+      ],
+      "ms": 1.5
+    },
+    {
+      "id": "s02_double_start",
+      "op": "start",
+      "status": "error",
+      "code": "compatible_instance_active",
+      "instance_id": null,
+      "events": [
+        {
+          "type": "error",
+          "code": "compatible_instance_active"
+        }
+      ],
+      "ms": 0.1
+    },
+    {
+      "id": "s03_submit_compatible",
+      "op": "submit",
+      "status": "rejected",
+      "code": "compatible_lifecycle_required",
+      "events": [
+        {
+          "type": "error",
+          "code": "compatible_lifecycle_required"
+        }
+      ],
+      "ms": 0.2
+    },
+    {
+      "id": "s04_kill_midrun",
+      "op": "kill",
+      "status": "killed",
+      "code": null,
+      "instance_id": "demo.checkout-scanner-compatible-1",
+      "events": [
+        {
+          "type": "state_changed",
+          "state": "killed",
+          "capability_id": "demo.checkout-scanner",
+          "instance_id": "demo.checkout-scanner-compatible-1"
+        }
+      ],
+      "ms": 0.2
+    },
+    {
+      "id": "s05_stale_kill",
+      "op": "kill",
+      "status": "error",
+      "code": "compatible_instance_not_active",
+      "instance_id": "demo.checkout-scanner-compatible-1",
+      "events": [
+        {
+          "type": "error",
+          "code": "compatible_instance_not_active"
+        }
+      ],
+      "ms": 0.1
+    },
+    {
+      "id": "s06_stale_stop",
+      "op": "stop",
+      "status": "error",
+      "code": "compatible_instance_not_active",
+      "instance_id": null,
+      "events": [
+        {
+          "type": "error",
+          "code": "compatible_instance_not_active"
+        }
+      ],
+      "ms": 0
+    },
+    {
+      "id": "s07_restart",
+      "op": "start",
+      "status": "started",
+      "code": null,
+      "instance_id": "demo.checkout-scanner-compatible-2",
+      "events": [
+        {
+          "type": "state_changed",
+          "state": "started",
+          "capability_id": "demo.checkout-scanner",
+          "instance_id": "demo.checkout-scanner-compatible-2",
+          "input": {
+            "amount_minor": 1250,
+            "customer": "walk-in",
+            "lane": 3
+          }
+        }
+      ],
+      "ms": 0.2
+    },
+    {
+      "id": "s08_stop",
+      "op": "stop",
+      "status": "stopped",
+      "code": null,
+      "instance_id": "demo.checkout-scanner-compatible-2",
+      "events": [
+        {
+          "type": "state_changed",
+          "state": "stopped",
+          "capability_id": "demo.checkout-scanner",
+          "instance_id": "demo.checkout-scanner-compatible-2"
+        }
+      ],
+      "ms": 0
+    },
+    {
+      "id": "s09_bad_input",
+      "op": "start",
+      "status": "error",
+      "code": "input_not_canonicalizable",
+      "instance_id": null,
+      "events": [
+        {
+          "type": "error",
+          "code": "input_not_canonicalizable"
+        }
+      ],
+      "ms": 0.2
+    },
+    {
+      "id": "s10_wrong_platform",
+      "op": "start",
+      "status": "error",
+      "code": "platform_not_supported",
+      "instance_id": null,
+      "events": [
+        {
+          "type": "error",
+          "code": "platform_not_supported"
+        }
+      ],
+      "ms": 0
+    },
+    {
+      "id": "s11_freestyle_cap",
+      "op": "start",
+      "status": "error",
+      "code": "capability_not_compatible",
+      "instance_id": null,
+      "events": [
+        {
+          "type": "error",
+          "code": "capability_not_compatible"
+        }
+      ],
+      "ms": 0.1
+    }
+  ],
+  "raw_event_types": [
+    "state_changed",
+    "error",
+    "error",
+    "state_changed",
+    "error",
+    "error",
+    "state_changed",
+    "state_changed",
+    "error",
+    "error",
+    "error"
+  ]
+}

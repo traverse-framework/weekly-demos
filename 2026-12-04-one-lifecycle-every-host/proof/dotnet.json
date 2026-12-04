@@ -1,0 +1,153 @@
+{
+  "host": ".NET 8.0.34 on Debian GNU/Linux 13 (trixie) (NuGet TraverseEmbedder 0.17.1, Wasmtime .NET)",
+  "engine": "Wasmtime .NET running runtime.wasm (bridge 1.1.0)",
+  "platform": "linux",
+  "runtime_wasm": "sha256:f2b1bebe89e5a779604feecb3bae2be1f94c6e8f67ab628838e04553f259306d",
+  "wall_ms": 17,
+  "steps": [
+    {
+      "id": "s01_start",
+      "op": "start",
+      "status": "started",
+      "code": null,
+      "instance_id": "demo.checkout-scanner-compatible-1",
+      "events": [
+        {
+          "type": "state_changed",
+          "state": "started",
+          "capability_id": "demo.checkout-scanner",
+          "instance_id": "demo.checkout-scanner-compatible-1",
+          "input": {
+            "amount_minor": 1250,
+            "customer": "walk-in",
+            "lane": 3
+          }
+        }
+      ],
+      "ms": 10
+    },
+    {
+      "id": "s02_double_start",
+      "op": "start",
+      "status": "error",
+      "code": "compatible_instance_active",
+      "instance_id": null,
+      "exception": "TraverseBridgeException: {\u0022error\u0022:\u0022compatible_instance_active\u0022,\u0022instance_id\u0022:null,\u0022status\u0022:\u0022error\u0022}",
+      "events": [],
+      "ms": 0.9
+    },
+    {
+      "id": "s03_submit_compatible",
+      "op": "submit",
+      "status": "rejected",
+      "code": "compatible_lifecycle_required",
+      "instance_id": null,
+      "exception": "TraverseBridgeException: {\u0022error\u0022:\u0022compatible_lifecycle_required\u0022,\u0022session_id\u0022:\u0022\u0022,\u0022status\u0022:\u0022rejected\u0022}",
+      "events": [],
+      "ms": 0.2
+    },
+    {
+      "id": "s04_kill_midrun",
+      "op": "kill",
+      "status": "killed",
+      "code": null,
+      "instance_id": "demo.checkout-scanner-compatible-1",
+      "events": [
+        {
+          "type": "state_changed",
+          "state": "killed",
+          "capability_id": "demo.checkout-scanner",
+          "instance_id": "demo.checkout-scanner-compatible-1"
+        }
+      ],
+      "ms": 0.6
+    },
+    {
+      "id": "s05_stale_kill",
+      "op": "kill",
+      "status": "error",
+      "code": "compatible_instance_not_active",
+      "instance_id": "demo.checkout-scanner-compatible-1",
+      "exception": "TraverseBridgeException: {\u0022error\u0022:\u0022compatible_instance_not_active\u0022,\u0022instance_id\u0022:null,\u0022status\u0022:\u0022error\u0022}",
+      "events": [],
+      "ms": 0.1
+    },
+    {
+      "id": "s06_stale_stop",
+      "op": "stop",
+      "status": "error",
+      "code": "compatible_instance_not_active",
+      "instance_id": null,
+      "exception": "TraverseBridgeException: {\u0022error\u0022:\u0022compatible_instance_not_active\u0022,\u0022instance_id\u0022:null,\u0022status\u0022:\u0022error\u0022}",
+      "events": [],
+      "ms": 0.2
+    },
+    {
+      "id": "s07_restart",
+      "op": "start",
+      "status": "started",
+      "code": null,
+      "instance_id": "demo.checkout-scanner-compatible-2",
+      "events": [
+        {
+          "type": "state_changed",
+          "state": "started",
+          "capability_id": "demo.checkout-scanner",
+          "instance_id": "demo.checkout-scanner-compatible-2",
+          "input": {
+            "amount_minor": 1250,
+            "customer": "walk-in",
+            "lane": 3
+          }
+        }
+      ],
+      "ms": 0.1
+    },
+    {
+      "id": "s08_stop",
+      "op": "stop",
+      "status": "stopped",
+      "code": null,
+      "instance_id": "demo.checkout-scanner-compatible-2",
+      "events": [
+        {
+          "type": "state_changed",
+          "state": "stopped",
+          "capability_id": "demo.checkout-scanner",
+          "instance_id": "demo.checkout-scanner-compatible-2"
+        }
+      ],
+      "ms": 0.1
+    },
+    {
+      "id": "s09_bad_input",
+      "op": "start",
+      "status": "error",
+      "code": "input_not_canonicalizable",
+      "instance_id": null,
+      "exception": "TraverseBridgeException: {\u0022error\u0022:\u0022input_not_canonicalizable: input contains a string that is not valid Unicode\u0022,\u0022instance_id\u0022:null,\u0022status\u0022:\u0022error\u0022}",
+      "events": [],
+      "ms": 0.1
+    },
+    {
+      "id": "s10_wrong_platform",
+      "op": "start",
+      "status": "error",
+      "code": "platform_not_supported",
+      "instance_id": null,
+      "exception": "TraverseBridgeException: {\u0022error\u0022:\u0022platform_not_supported\u0022,\u0022instance_id\u0022:null,\u0022status\u0022:\u0022error\u0022}",
+      "events": [],
+      "ms": 0.1
+    },
+    {
+      "id": "s11_freestyle_cap",
+      "op": "start",
+      "status": "error",
+      "code": "capability_not_compatible",
+      "instance_id": null,
+      "exception": "TraverseBridgeException: {\u0022error\u0022:\u0022capability_not_compatible\u0022,\u0022instance_id\u0022:null,\u0022status\u0022:\u0022error\u0022}",
+      "events": [],
+      "ms": 0
+    }
+  ]
+}

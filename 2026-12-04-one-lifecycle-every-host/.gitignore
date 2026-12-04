@@ -1,0 +1,4 @@
+spin/demo-signing-key.json
+*signing-key*
+node_modules
+native/target

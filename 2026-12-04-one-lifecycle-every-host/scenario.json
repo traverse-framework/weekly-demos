@@ -1,0 +1,83 @@
+{
+  "scenario": "one-lifecycle-every-host",
+  "note": "Every host runs these 11 steps in this order with these exact input bytes. input_raw is the raw JSON text a host hands to the embedder (web hosts JSON.parse it first, since their API takes a JsonValue).",
+  "steps": [
+    {
+      "id": "s01_start",
+      "op": "start",
+      "capability": "demo.checkout-scanner",
+      "input_raw": "{ \"lane\": 3, \"customer\": \"walk-in\", \"amount_minor\": 1250 }",
+      "says": "Customer opens the scanner on lane 3. runtime.wasm hands out the instance id and canonicalizes the input."
+    },
+    {
+      "id": "s02_double_start",
+      "op": "start",
+      "capability": "demo.checkout-scanner",
+      "input_raw": "{\"lane\":4}",
+      "says": "A second screen tries to open the scanner while it runs. One instance at a time."
+    },
+    {
+      "id": "s03_submit_compatible",
+      "op": "submit",
+      "target": "demo.checkout-scanner",
+      "input_raw": "{\"lane\":3}",
+      "says": "An agent tries to call the platform wrapper like a plain function."
+    },
+    {
+      "id": "s04_kill_midrun",
+      "op": "kill",
+      "capability": "demo.checkout-scanner",
+      "instance": "$s01_start",
+      "says": "The customer walks away mid-scan. The host force-kills the running instance."
+    },
+    {
+      "id": "s05_stale_kill",
+      "op": "kill",
+      "capability": "demo.checkout-scanner",
+      "instance": "$s01_start",
+      "says": "A late retry kills the same instance again."
+    },
+    {
+      "id": "s06_stale_stop",
+      "op": "stop",
+      "capability": "demo.checkout-scanner",
+      "instance": null,
+      "says": "Graceful stop with nothing running."
+    },
+    {
+      "id": "s07_restart",
+      "op": "start",
+      "capability": "demo.checkout-scanner",
+      "input_raw": "{\"lane\":3,\"customer\":\"walk-in\",\"amount_minor\":1250}",
+      "says": "Next customer. Ids are never reused."
+    },
+    {
+      "id": "s08_stop",
+      "op": "stop",
+      "capability": "demo.checkout-scanner",
+      "instance": "$s07_restart",
+      "says": "Sale done, graceful stop."
+    },
+    {
+      "id": "s09_bad_input",
+      "op": "start",
+      "capability": "demo.checkout-scanner",
+      "input_raw": "{\"note\":\"\\ud800\"}",
+      "says": "Input JCS cannot represent (a lone surrogate) is refused before any wrapper sees it."
+    },
+    {
+      "id": "s10_wrong_platform",
+      "op": "start",
+      "capability": "demo.ios-haptics",
+      "input_raw": "{}",
+      "says": "A capability allowlisted only for iOS, started on this host."
+    },
+    {
+      "id": "s11_freestyle_cap",
+      "op": "start",
+      "capability": "demo.force-checkout",
+      "input_raw": "{}",
+      "says": "An agent invents a capability that is not in the bundle."
+    }
+  ]
+}

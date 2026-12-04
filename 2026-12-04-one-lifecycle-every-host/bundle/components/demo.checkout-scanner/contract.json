@@ -1,0 +1,124 @@
+{
+  "kind": "capability_contract",
+  "schema_version": "1.0.0",
+  "id": "demo.checkout-scanner",
+  "namespace": "demo",
+  "name": "checkout-scanner",
+  "version": "1.0.0",
+  "lifecycle": "active",
+  "owner": {
+    "team": "traverse-core",
+    "contact": "enrico.piovesan10@gmail.com"
+  },
+  "summary": "Demo compatible-mode platform wrapper: a checkout barcode-scanner session.",
+  "description": "Demo compatible-mode platform wrapper: a checkout barcode-scanner session.",
+  "use_cases": [
+    {
+      "scenario": "As a demo author, I want demo.checkout-scanner to be a platform wrapper whose start, stop and kill lifecycle is owned by the runtime, so that every host behaves the same.",
+      "input_example": {
+        "lane": 3
+      },
+      "output_example": {},
+      "happy": true,
+      "persona_ref": "demo-author"
+    }
+  ],
+  "inputs": {
+    "schema": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "outputs": {
+    "schema": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "preconditions": [
+    {
+      "id": "platform-supported",
+      "description": "The host platform is in the capability's platform allowlist."
+    }
+  ],
+  "postconditions": [
+    {
+      "id": "lifecycle-owned-by-runtime",
+      "description": "Instance ids, one-instance-at-a-time and lifecycle events come from the runtime, not the wrapper."
+    }
+  ],
+  "side_effects": [
+    {
+      "kind": "memory_only",
+      "description": "None. The demo wrapper has no real device behind it."
+    }
+  ],
+  "emits": [],
+  "consumes": [],
+  "permissions": [
+    {
+      "id": "demo.checkout-scanner"
+    }
+  ],
+  "execution": {
+    "binary_format": "wasm",
+    "entrypoint": {
+      "kind": "wasi-command",
+      "command": "run"
+    },
+    "preferred_targets": [
+      "local"
+    ],
+    "constraints": {
+      "host_api_access": "none",
+      "network_access": "forbidden",
+      "filesystem_access": "none"
+    }
+  },
+  "policies": [],
+  "dependencies": [],
+  "provenance": {
+    "source": "greenfield",
+    "author": "enricopiovesan",
+    "created_at": "2026-12-04T00:00:00Z",
+    "spec_ref": null,
+    "adr_refs": [],
+    "exception_refs": []
+  },
+  "evidence": [],
+  "service_type": "stateless",
+  "permitted_targets": [
+    "local"
+  ],
+  "event_trigger": null,
+  "connector_requirements": [],
+  "state_schema": null,
+  "artifact_type": "native",
+  "licensing": {
+    "spdx_expression": "Apache-2.0",
+    "commercial_use": "allowed",
+    "redistribution": "allowed",
+    "attribution_required": true,
+    "verification": {
+      "status": "maintainer-declared"
+    },
+    "license_files": [
+      "LICENSE"
+    ],
+    "source_url": "https://github.com/traverse-framework/weekly-demos/blob/main/LICENSE"
+  },
+  "risk": {
+    "effect_class": "pure_read",
+    "determinism_class": "deterministic",
+    "data_flow": {
+      "accepted_data_classifications": [],
+      "produced_data_classifications": [],
+      "egress_policy": "denied"
+    },
+    "reliability": {
+      "idempotency_required": false,
+      "retryable": true,
+      "compensation_available": true
+    }
+  }
+}

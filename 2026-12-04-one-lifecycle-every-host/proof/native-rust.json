@@ -1,0 +1,228 @@
+{
+  "engine": "native: traverse-runtime + wasmtime linked in-process; lifecycle from traverse-contracts compatible_lifecycle",
+  "evidence": {
+    "bundle": {
+      "app_id": "weekly-one-lifecycle-every-host",
+      "app_version": "0.17.1",
+      "wasm_components": []
+    },
+    "companion_apis": {
+      "embedded-trace-api": "1.0.0"
+    },
+    "conformance_version": "1.0.0",
+    "embedder_api_version": "1.1.0",
+    "kind": "embedder_release_evidence",
+    "package": {
+      "name": "traverse-embedder",
+      "version": "0.17.1"
+    },
+    "platform": "linux",
+    "runtime": {
+      "implementation": "traverse-runtime",
+      "linkage": "native-static",
+      "version": "0.17.1"
+    },
+    "schema_version": "1.0.0",
+    "supported_bundle_schema_versions": [
+      "1.0.0"
+    ],
+    "workspace_id": "local-default"
+  },
+  "host": "native rust linux (crates.io traverse-embedder 0.17.1, wasmtime), SecurityPosture::production",
+  "platform": "linux",
+  "raw_event_types": [
+    "state_changed",
+    "error",
+    "error",
+    "state_changed",
+    "error",
+    "error",
+    "state_changed",
+    "state_changed",
+    "error",
+    "error",
+    "error"
+  ],
+  "security_posture": "production",
+  "steps": [
+    {
+      "code": null,
+      "events": [
+        {
+          "capability_id": "demo.checkout-scanner",
+          "input": {
+            "amount_minor": 1250,
+            "customer": "walk-in",
+            "lane": 3
+          },
+          "instance_id": "demo.checkout-scanner-compatible-1",
+          "state": "started",
+          "type": "state_changed"
+        }
+      ],
+      "id": "s01_start",
+      "instance_id": "demo.checkout-scanner-compatible-1",
+      "ms": 0.1,
+      "op": "start",
+      "status": "started"
+    },
+    {
+      "code": "compatible_instance_active",
+      "events": [
+        {
+          "code": "compatible_instance_active",
+          "message": "capability 'demo.checkout-scanner' already has a running instance",
+          "type": "error"
+        }
+      ],
+      "id": "s02_double_start",
+      "instance_id": null,
+      "ms": 0.0,
+      "op": "start",
+      "status": "error"
+    },
+    {
+      "code": "compatible_lifecycle_required",
+      "events": [
+        {
+          "code": "compatible_lifecycle_required",
+          "message": "capability 'demo.checkout-scanner' is a compatible-mode capability; use compatible.start/stop/kill",
+          "type": "error"
+        }
+      ],
+      "id": "s03_submit_compatible",
+      "ms": 0.0,
+      "op": "submit",
+      "status": "rejected"
+    },
+    {
+      "code": null,
+      "events": [
+        {
+          "capability_id": "demo.checkout-scanner",
+          "instance_id": "demo.checkout-scanner-compatible-1",
+          "state": "killed",
+          "type": "state_changed"
+        }
+      ],
+      "id": "s04_kill_midrun",
+      "instance_id": "demo.checkout-scanner-compatible-1",
+      "ms": 0.0,
+      "op": "kill",
+      "status": "killed"
+    },
+    {
+      "code": "compatible_instance_not_active",
+      "events": [
+        {
+          "code": "compatible_instance_not_active",
+          "message": "no matching running instance of capability 'demo.checkout-scanner'",
+          "type": "error"
+        }
+      ],
+      "id": "s05_stale_kill",
+      "instance_id": "demo.checkout-scanner-compatible-1",
+      "ms": 0.0,
+      "op": "kill",
+      "status": "error"
+    },
+    {
+      "code": "compatible_instance_not_active",
+      "events": [
+        {
+          "code": "compatible_instance_not_active",
+          "message": "no matching running instance of capability 'demo.checkout-scanner'",
+          "type": "error"
+        }
+      ],
+      "id": "s06_stale_stop",
+      "instance_id": null,
+      "ms": 0.0,
+      "op": "stop",
+      "status": "error"
+    },
+    {
+      "code": null,
+      "events": [
+        {
+          "capability_id": "demo.checkout-scanner",
+          "input": {
+            "amount_minor": 1250,
+            "customer": "walk-in",
+            "lane": 3
+          },
+          "instance_id": "demo.checkout-scanner-compatible-2",
+          "state": "started",
+          "type": "state_changed"
+        }
+      ],
+      "id": "s07_restart",
+      "instance_id": "demo.checkout-scanner-compatible-2",
+      "ms": 0.0,
+      "op": "start",
+      "status": "started"
+    },
+    {
+      "code": null,
+      "events": [
+        {
+          "capability_id": "demo.checkout-scanner",
+          "instance_id": "demo.checkout-scanner-compatible-2",
+          "state": "stopped",
+          "type": "state_changed"
+        }
+      ],
+      "id": "s08_stop",
+      "instance_id": "demo.checkout-scanner-compatible-2",
+      "ms": 0.0,
+      "op": "stop",
+      "status": "stopped"
+    },
+    {
+      "code": "input_not_canonicalizable",
+      "events": [
+        {
+          "code": "input_not_canonicalizable",
+          "message": "input_not_canonicalizable: input contains a string that is not valid Unicode",
+          "type": "error"
+        }
+      ],
+      "id": "s09_bad_input",
+      "instance_id": null,
+      "ms": 0.0,
+      "op": "start",
+      "status": "error"
+    },
+    {
+      "code": "platform_not_supported",
+      "events": [
+        {
+          "code": "platform_not_supported",
+          "message": "capability 'demo.ios-haptics' permits platforms [ios] but this embedder runs on 'linux'",
+          "type": "error"
+        }
+      ],
+      "id": "s10_wrong_platform",
+      "instance_id": null,
+      "ms": 0.0,
+      "op": "start",
+      "status": "error"
+    },
+    {
+      "code": "capability_not_compatible",
+      "events": [
+        {
+          "code": "capability_not_compatible",
+          "message": "capability 'demo.force-checkout' is not a compatible-mode capability in this bundle",
+          "type": "error"
+        }
+      ],
+      "id": "s11_freestyle_cap",
+      "instance_id": null,
+      "ms": 0.0,
+      "op": "start",
+      "status": "error"
+    }
+  ],
+  "wall_ms": 0
+}

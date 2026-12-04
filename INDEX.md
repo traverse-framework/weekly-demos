@@ -63,6 +63,7 @@ Links point into dated folders under this repo.
 
 ### Multi-host / same-bytes
 
+- [2026-12-04-one-lifecycle-every-host](2026-12-04-one-lifecycle-every-host/): 11 compatible-lifecycle steps identical on Node, Deno, headless Chromium, native Rust (two postures) and .NET 8; first .NET and native-embedder week (v0.17.1).
 - [2026-11-27-handwritten-cheque](2026-11-27-handwritten-cheque/): 4-capability chain identical step by step on Node, Deno, and headless Chromium; native traverse-mcp 0.17.1 matches all 9 policy-step digests.
 - [2026-10-30-hash-converges](2026-10-30-hash-converges/) — Before/after on four columns: Browser (v0.15.0-era) `2a126b86…` → Browser, Node and agent on main all `51a64653…`, full output byte-identical from unsorted caller input (RFC 8785, traverse#1739).
 - [2026-11-06-product-path-model-execute](2026-11-06-product-path-model-execute/) — Same catalog WASM + signed model on NodeFs and HTTP-loader paths under published 0.16.2 BundleEmbedder; Browser UI live.
@@ -108,6 +109,7 @@ Links point into dated folders under this repo.
 
 ## By date
 
+- **2026-12-04** [`2026-12-04-one-lifecycle-every-host`](./2026-12-04-one-lifecycle-every-host/): one compatible lifecycle, same ids, events and codes on Node, Deno, Chromium, native Rust and .NET (v0.17.1).
 - **2026-11-27** [`2026-11-27-handwritten-cheque`](./2026-11-27-handwritten-cheque/): handwritten cheque, signed model plus policy chain, misread held (v0.17.1).
 
 - **2026-11-13** — [`2026-11-13-kill-switch`](./2026-11-13-kill-switch/) — Catalog `model.execute` runaway guest stopped mid-run by deadline and abort on Deno + Node; host ceilings refuse oversize packages (v0.17.0).
@@ -138,5 +140,6 @@ Links point into dated folders under this repo.
 | 2026-11-06 | [2026-11-06-product-path-model-execute](2026-11-06-product-path-model-execute/) | model-execute, catalog, product-path, mediated-connector, same-bytes, multi-host, browser-embedder, runtime.wasm, fail-closed, onnx |
 | 2026-11-13 | [2026-11-13-kill-switch](2026-11-13-kill-switch/) | model-execute, kill-switch, mid-run-interruption, host-ceilings, worker, deadline, cancellation, catalog, multi-host, deno, node, model-resolver, fail-closed, onnx |
 | 2026-11-27 | [2026-11-27-handwritten-cheque](2026-11-27-handwritten-cheque/) | composition, model-execute, core.authorize, classification.outcome-resolve, format-currency, signed-exact-ref, multi-host, deno, node, browser-embedder, traverse-mcp, native, fail-closed, onnx |
+| 2026-12-04 | [2026-12-04-one-lifecycle-every-host](2026-12-04-one-lifecycle-every-host/) | compatible-lifecycle, kill, cancellation, multi-host, same-bytes, runtime.wasm, browser-embedder, deno, node, native, rust-embedder, dotnet, canonical-json, fail-closed |
 
 Full week table (with blog links): [README.md](README.md).

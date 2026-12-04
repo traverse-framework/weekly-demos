@@ -1,0 +1,941 @@
+{
+  "generated_at": "2026-12-04T22:26:09.794Z",
+  "reference": "node",
+  "hosts": [
+    "node",
+    "deno",
+    "browser",
+    "native-rust",
+    "native-rust-dev",
+    "dotnet"
+  ],
+  "host_summary": {
+    "node": {
+      "host": "node v22.23.4",
+      "steps_run": 11,
+      "steps_matching_node": 11,
+      "mismatched": []
+    },
+    "deno": {
+      "host": "deno 2.9.8 (v8 15.0.245.2-rusty)",
+      "steps_run": 11,
+      "steps_matching_node": 11,
+      "mismatched": []
+    },
+    "browser": {
+      "host": "browser Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "steps_run": 11,
+      "steps_matching_node": 11,
+      "mismatched": []
+    },
+    "native-rust": {
+      "host": "native rust linux (crates.io traverse-embedder 0.17.1, wasmtime), SecurityPosture::production",
+      "steps_run": 11,
+      "steps_matching_node": 11,
+      "mismatched": []
+    },
+    "native-rust-dev": {
+      "host": "native rust linux (crates.io traverse-embedder 0.17.1, wasmtime), SecurityPosture::development",
+      "steps_run": 11,
+      "steps_matching_node": 11,
+      "mismatched": []
+    },
+    "dotnet": {
+      "host": ".NET 8.0.34 on Debian GNU/Linux 13 (trixie) (NuGet TraverseEmbedder 0.17.1, Wasmtime .NET)",
+      "steps_run": 11,
+      "steps_matching_node": 11,
+      "mismatched": []
+    }
+  },
+  "lifecycle_steps": [
+    "s01_start",
+    "s02_double_start",
+    "s03_submit_compatible",
+    "s04_kill_midrun",
+    "s05_stale_kill",
+    "s06_stale_stop",
+    "s07_restart",
+    "s08_stop",
+    "s09_bad_input",
+    "s10_wrong_platform",
+    "s11_freestyle_cap"
+  ],
+  "lifecycle_identical_all_hosts": true,
+  "lifecycle_identical_per_host": {
+    "node": true,
+    "deno": true,
+    "browser": true,
+    "native-rust": true,
+    "native-rust-dev": true,
+    "dotnet": true
+  },
+  "runtime_wasm": "sha256:f2b1bebe89e5a779604feecb3bae2be1f94c6e8f67ab628838e04553f259306d",
+  "steps": [
+    {
+      "id": "s01_start",
+      "op": "start",
+      "says": "Customer opens the scanner on lane 3. runtime.wasm hands out the instance id and canonicalizes the input.",
+      "capability": "demo.checkout-scanner",
+      "per_host": {
+        "node": {
+          "ran": true,
+          "status": "started",
+          "code": null,
+          "instance_id": "demo.checkout-scanner-compatible-1",
+          "lifecycle_events": [
+            "started demo.checkout-scanner-compatible-1"
+          ],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        },
+        "deno": {
+          "ran": true,
+          "status": "started",
+          "code": null,
+          "instance_id": "demo.checkout-scanner-compatible-1",
+          "lifecycle_events": [
+            "started demo.checkout-scanner-compatible-1"
+          ],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        },
+        "browser": {
+          "ran": true,
+          "status": "started",
+          "code": null,
+          "instance_id": "demo.checkout-scanner-compatible-1",
+          "lifecycle_events": [
+            "started demo.checkout-scanner-compatible-1"
+          ],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        },
+        "native-rust": {
+          "ran": true,
+          "status": "started",
+          "code": null,
+          "instance_id": "demo.checkout-scanner-compatible-1",
+          "lifecycle_events": [
+            "started demo.checkout-scanner-compatible-1"
+          ],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        },
+        "native-rust-dev": {
+          "ran": true,
+          "status": "started",
+          "code": null,
+          "instance_id": "demo.checkout-scanner-compatible-1",
+          "lifecycle_events": [
+            "started demo.checkout-scanner-compatible-1"
+          ],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        },
+        "dotnet": {
+          "ran": true,
+          "status": "started",
+          "code": null,
+          "instance_id": "demo.checkout-scanner-compatible-1",
+          "lifecycle_events": [
+            "started demo.checkout-scanner-compatible-1"
+          ],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        }
+      }
+    },
+    {
+      "id": "s02_double_start",
+      "op": "start",
+      "says": "A second screen tries to open the scanner while it runs. One instance at a time.",
+      "capability": "demo.checkout-scanner",
+      "per_host": {
+        "node": {
+          "ran": true,
+          "status": "error",
+          "code": "compatible_instance_active",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "compatible_instance_active"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "deno": {
+          "ran": true,
+          "status": "error",
+          "code": "compatible_instance_active",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "compatible_instance_active"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "browser": {
+          "ran": true,
+          "status": "error",
+          "code": "compatible_instance_active",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "compatible_instance_active"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "native-rust": {
+          "ran": true,
+          "status": "error",
+          "code": "compatible_instance_active",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "compatible_instance_active"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "native-rust-dev": {
+          "ran": true,
+          "status": "error",
+          "code": "compatible_instance_active",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "compatible_instance_active"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "dotnet": {
+          "ran": true,
+          "status": "error",
+          "code": "compatible_instance_active",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        }
+      }
+    },
+    {
+      "id": "s03_submit_compatible",
+      "op": "submit",
+      "says": "An agent tries to call the platform wrapper like a plain function.",
+      "capability": "demo.checkout-scanner",
+      "per_host": {
+        "node": {
+          "ran": true,
+          "status": "rejected",
+          "code": "compatible_lifecycle_required",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "compatible_lifecycle_required"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "deno": {
+          "ran": true,
+          "status": "rejected",
+          "code": "compatible_lifecycle_required",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "compatible_lifecycle_required"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "browser": {
+          "ran": true,
+          "status": "rejected",
+          "code": "compatible_lifecycle_required",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "compatible_lifecycle_required"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "native-rust": {
+          "ran": true,
+          "status": "rejected",
+          "code": "compatible_lifecycle_required",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "compatible_lifecycle_required"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "native-rust-dev": {
+          "ran": true,
+          "status": "rejected",
+          "code": "compatible_lifecycle_required",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "compatible_lifecycle_required"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "dotnet": {
+          "ran": true,
+          "status": "rejected",
+          "code": "compatible_lifecycle_required",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        }
+      }
+    },
+    {
+      "id": "s04_kill_midrun",
+      "op": "kill",
+      "says": "The customer walks away mid-scan. The host force-kills the running instance.",
+      "capability": "demo.checkout-scanner",
+      "per_host": {
+        "node": {
+          "ran": true,
+          "status": "killed",
+          "code": null,
+          "instance_id": "demo.checkout-scanner-compatible-1",
+          "lifecycle_events": [
+            "killed demo.checkout-scanner-compatible-1"
+          ],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        },
+        "deno": {
+          "ran": true,
+          "status": "killed",
+          "code": null,
+          "instance_id": "demo.checkout-scanner-compatible-1",
+          "lifecycle_events": [
+            "killed demo.checkout-scanner-compatible-1"
+          ],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        },
+        "browser": {
+          "ran": true,
+          "status": "killed",
+          "code": null,
+          "instance_id": "demo.checkout-scanner-compatible-1",
+          "lifecycle_events": [
+            "killed demo.checkout-scanner-compatible-1"
+          ],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        },
+        "native-rust": {
+          "ran": true,
+          "status": "killed",
+          "code": null,
+          "instance_id": "demo.checkout-scanner-compatible-1",
+          "lifecycle_events": [
+            "killed demo.checkout-scanner-compatible-1"
+          ],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        },
+        "native-rust-dev": {
+          "ran": true,
+          "status": "killed",
+          "code": null,
+          "instance_id": "demo.checkout-scanner-compatible-1",
+          "lifecycle_events": [
+            "killed demo.checkout-scanner-compatible-1"
+          ],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        },
+        "dotnet": {
+          "ran": true,
+          "status": "killed",
+          "code": null,
+          "instance_id": "demo.checkout-scanner-compatible-1",
+          "lifecycle_events": [
+            "killed demo.checkout-scanner-compatible-1"
+          ],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        }
+      }
+    },
+    {
+      "id": "s05_stale_kill",
+      "op": "kill",
+      "says": "A late retry kills the same instance again.",
+      "capability": "demo.checkout-scanner",
+      "per_host": {
+        "node": {
+          "ran": true,
+          "status": "error",
+          "code": "compatible_instance_not_active",
+          "instance_id": "demo.checkout-scanner-compatible-1",
+          "lifecycle_events": [],
+          "error_events": [
+            "compatible_instance_not_active"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "deno": {
+          "ran": true,
+          "status": "error",
+          "code": "compatible_instance_not_active",
+          "instance_id": "demo.checkout-scanner-compatible-1",
+          "lifecycle_events": [],
+          "error_events": [
+            "compatible_instance_not_active"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "browser": {
+          "ran": true,
+          "status": "error",
+          "code": "compatible_instance_not_active",
+          "instance_id": "demo.checkout-scanner-compatible-1",
+          "lifecycle_events": [],
+          "error_events": [
+            "compatible_instance_not_active"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "native-rust": {
+          "ran": true,
+          "status": "error",
+          "code": "compatible_instance_not_active",
+          "instance_id": "demo.checkout-scanner-compatible-1",
+          "lifecycle_events": [],
+          "error_events": [
+            "compatible_instance_not_active"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "native-rust-dev": {
+          "ran": true,
+          "status": "error",
+          "code": "compatible_instance_not_active",
+          "instance_id": "demo.checkout-scanner-compatible-1",
+          "lifecycle_events": [],
+          "error_events": [
+            "compatible_instance_not_active"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "dotnet": {
+          "ran": true,
+          "status": "error",
+          "code": "compatible_instance_not_active",
+          "instance_id": "demo.checkout-scanner-compatible-1",
+          "lifecycle_events": [],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        }
+      }
+    },
+    {
+      "id": "s06_stale_stop",
+      "op": "stop",
+      "says": "Graceful stop with nothing running.",
+      "capability": "demo.checkout-scanner",
+      "per_host": {
+        "node": {
+          "ran": true,
+          "status": "error",
+          "code": "compatible_instance_not_active",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "compatible_instance_not_active"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "deno": {
+          "ran": true,
+          "status": "error",
+          "code": "compatible_instance_not_active",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "compatible_instance_not_active"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "browser": {
+          "ran": true,
+          "status": "error",
+          "code": "compatible_instance_not_active",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "compatible_instance_not_active"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "native-rust": {
+          "ran": true,
+          "status": "error",
+          "code": "compatible_instance_not_active",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "compatible_instance_not_active"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "native-rust-dev": {
+          "ran": true,
+          "status": "error",
+          "code": "compatible_instance_not_active",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "compatible_instance_not_active"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "dotnet": {
+          "ran": true,
+          "status": "error",
+          "code": "compatible_instance_not_active",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        }
+      }
+    },
+    {
+      "id": "s07_restart",
+      "op": "start",
+      "says": "Next customer. Ids are never reused.",
+      "capability": "demo.checkout-scanner",
+      "per_host": {
+        "node": {
+          "ran": true,
+          "status": "started",
+          "code": null,
+          "instance_id": "demo.checkout-scanner-compatible-2",
+          "lifecycle_events": [
+            "started demo.checkout-scanner-compatible-2"
+          ],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        },
+        "deno": {
+          "ran": true,
+          "status": "started",
+          "code": null,
+          "instance_id": "demo.checkout-scanner-compatible-2",
+          "lifecycle_events": [
+            "started demo.checkout-scanner-compatible-2"
+          ],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        },
+        "browser": {
+          "ran": true,
+          "status": "started",
+          "code": null,
+          "instance_id": "demo.checkout-scanner-compatible-2",
+          "lifecycle_events": [
+            "started demo.checkout-scanner-compatible-2"
+          ],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        },
+        "native-rust": {
+          "ran": true,
+          "status": "started",
+          "code": null,
+          "instance_id": "demo.checkout-scanner-compatible-2",
+          "lifecycle_events": [
+            "started demo.checkout-scanner-compatible-2"
+          ],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        },
+        "native-rust-dev": {
+          "ran": true,
+          "status": "started",
+          "code": null,
+          "instance_id": "demo.checkout-scanner-compatible-2",
+          "lifecycle_events": [
+            "started demo.checkout-scanner-compatible-2"
+          ],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        },
+        "dotnet": {
+          "ran": true,
+          "status": "started",
+          "code": null,
+          "instance_id": "demo.checkout-scanner-compatible-2",
+          "lifecycle_events": [
+            "started demo.checkout-scanner-compatible-2"
+          ],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        }
+      }
+    },
+    {
+      "id": "s08_stop",
+      "op": "stop",
+      "says": "Sale done, graceful stop.",
+      "capability": "demo.checkout-scanner",
+      "per_host": {
+        "node": {
+          "ran": true,
+          "status": "stopped",
+          "code": null,
+          "instance_id": "demo.checkout-scanner-compatible-2",
+          "lifecycle_events": [
+            "stopped demo.checkout-scanner-compatible-2"
+          ],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        },
+        "deno": {
+          "ran": true,
+          "status": "stopped",
+          "code": null,
+          "instance_id": "demo.checkout-scanner-compatible-2",
+          "lifecycle_events": [
+            "stopped demo.checkout-scanner-compatible-2"
+          ],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        },
+        "browser": {
+          "ran": true,
+          "status": "stopped",
+          "code": null,
+          "instance_id": "demo.checkout-scanner-compatible-2",
+          "lifecycle_events": [
+            "stopped demo.checkout-scanner-compatible-2"
+          ],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        },
+        "native-rust": {
+          "ran": true,
+          "status": "stopped",
+          "code": null,
+          "instance_id": "demo.checkout-scanner-compatible-2",
+          "lifecycle_events": [
+            "stopped demo.checkout-scanner-compatible-2"
+          ],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        },
+        "native-rust-dev": {
+          "ran": true,
+          "status": "stopped",
+          "code": null,
+          "instance_id": "demo.checkout-scanner-compatible-2",
+          "lifecycle_events": [
+            "stopped demo.checkout-scanner-compatible-2"
+          ],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        },
+        "dotnet": {
+          "ran": true,
+          "status": "stopped",
+          "code": null,
+          "instance_id": "demo.checkout-scanner-compatible-2",
+          "lifecycle_events": [
+            "stopped demo.checkout-scanner-compatible-2"
+          ],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        }
+      }
+    },
+    {
+      "id": "s09_bad_input",
+      "op": "start",
+      "says": "Input JCS cannot represent (a lone surrogate) is refused before any wrapper sees it.",
+      "capability": "demo.checkout-scanner",
+      "per_host": {
+        "node": {
+          "ran": true,
+          "status": "error",
+          "code": "input_not_canonicalizable",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "input_not_canonicalizable"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "deno": {
+          "ran": true,
+          "status": "error",
+          "code": "input_not_canonicalizable",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "input_not_canonicalizable"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "browser": {
+          "ran": true,
+          "status": "error",
+          "code": "input_not_canonicalizable",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "input_not_canonicalizable"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "native-rust": {
+          "ran": true,
+          "status": "error",
+          "code": "input_not_canonicalizable",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "input_not_canonicalizable"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "native-rust-dev": {
+          "ran": true,
+          "status": "error",
+          "code": "input_not_canonicalizable",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "input_not_canonicalizable"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "dotnet": {
+          "ran": true,
+          "status": "error",
+          "code": "input_not_canonicalizable",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        }
+      }
+    },
+    {
+      "id": "s10_wrong_platform",
+      "op": "start",
+      "says": "A capability allowlisted only for iOS, started on this host.",
+      "capability": "demo.ios-haptics",
+      "per_host": {
+        "node": {
+          "ran": true,
+          "status": "error",
+          "code": "platform_not_supported",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "platform_not_supported"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "deno": {
+          "ran": true,
+          "status": "error",
+          "code": "platform_not_supported",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "platform_not_supported"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "browser": {
+          "ran": true,
+          "status": "error",
+          "code": "platform_not_supported",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "platform_not_supported"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "native-rust": {
+          "ran": true,
+          "status": "error",
+          "code": "platform_not_supported",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "platform_not_supported"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "native-rust-dev": {
+          "ran": true,
+          "status": "error",
+          "code": "platform_not_supported",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "platform_not_supported"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "dotnet": {
+          "ran": true,
+          "status": "error",
+          "code": "platform_not_supported",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        }
+      }
+    },
+    {
+      "id": "s11_freestyle_cap",
+      "op": "start",
+      "says": "An agent invents a capability that is not in the bundle.",
+      "capability": "demo.force-checkout",
+      "per_host": {
+        "node": {
+          "ran": true,
+          "status": "error",
+          "code": "capability_not_compatible",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "capability_not_compatible"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "deno": {
+          "ran": true,
+          "status": "error",
+          "code": "capability_not_compatible",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "capability_not_compatible"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "browser": {
+          "ran": true,
+          "status": "error",
+          "code": "capability_not_compatible",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "capability_not_compatible"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "native-rust": {
+          "ran": true,
+          "status": "error",
+          "code": "capability_not_compatible",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "capability_not_compatible"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "native-rust-dev": {
+          "ran": true,
+          "status": "error",
+          "code": "capability_not_compatible",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [
+            "capability_not_compatible"
+          ],
+          "matches_node": true,
+          "diffs": []
+        },
+        "dotnet": {
+          "ran": true,
+          "status": "error",
+          "code": "capability_not_compatible",
+          "instance_id": null,
+          "lifecycle_events": [],
+          "error_events": [],
+          "matches_node": true,
+          "diffs": []
+        }
+      }
+    }
+  ]
+}

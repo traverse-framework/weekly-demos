@@ -1,0 +1,10 @@
+import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { NodeFsBundleLoader } from "traverse-embedder-web";
+import { runScenario } from "./web-core.mjs";
+await mkdir("proof", { recursive: true });
+const scenario = JSON.parse(await readFile("scenario.json", "utf8"));
+const t0 = Date.now();
+const r = await runScenario({ scenario, loader: new NodeFsBundleLoader(), manifestPath: "bundle/app.manifest.json", platform: "web" });
+const proof = { host: `node ${process.version}`, engine: "V8 WebAssembly (runtime.wasm)", loader: "NodeFsBundleLoader (files)", wall_ms: Date.now() - t0, ...r };
+await writeFile("proof/node.json", JSON.stringify(proof, null, 2) + "\n");
+for (const s of r.steps) console.log(s.id.padEnd(26), s.status, s.code ?? "", s.instance_id ?? "", s.events.map((e) => e.state ?? e.code ?? e.type).join(","));

@@ -1,0 +1,7 @@
+<Project>
+  <!-- Build output stays outside the demo tree so it never ships. -->
+  <PropertyGroup>
+    <BaseOutputPath>/tmp/lifecycle-dotnet/bin/</BaseOutputPath>
+    <BaseIntermediateOutputPath>/tmp/lifecycle-dotnet/obj/</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>

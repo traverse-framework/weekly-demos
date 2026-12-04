@@ -1,0 +1,14 @@
+{
+  "name": "2026-12-04-one-lifecycle-every-host",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "One compatible lifecycle on every host: the same runtime.wasm-owned start, kill, stale-kill and refusal rules on Node, Deno, Chromium, native Rust and .NET. Traverse v0.17.1",
+  "scripts": {
+    "demo": "bash run.sh",
+    "start": "PORT=8781 node server.mjs"
+  },
+  "dependencies": {
+    "traverse-embedder-web": "0.17.1"
+  }
+}
