@@ -36,10 +36,10 @@ The registry's brand-new catalog capability [`model/model.execute@1.0.0`](https:
 
 The sync/async mismatch is real: Spec 104 `connector_invoke` is synchronous, but `ExactModelBrowserHost.execute` is async. The JS glue therefore runs the pure guest twice. Pass 1 records the exact request, the host executes it, and pass 2 replays the guest with the response ready. The requests are asserted byte-identical.
 
-## Findings (filed as tickets, see CEO-BRIEF)
-1. Published `runtime.wasm` and `BundleEmbedder` cannot instantiate any guest that imports `traverse_host.connector_invoke`, and the JS embedder has no API to activate a mediated connector. So the catalog's `model.execute@1.0.0` runs on **no** published Browser, Node or Swift host. As of `main` b3c0796c, code search finds `connector_invoke` only in the native `wasmtime` executor.
-2. No shipped `traverse.model-runtime` binding connects Spec 104 guest calls to Spec 138 `ExactModelHostConnector`. Every native host must hand-write that bridge, including the `&self` vs `&mut self` mutex.
-3. Evidence shape: the catalog `output_example.model_evidence` is flat (`{license_id, commercial_use}`), but the hosts return `ModelRightsRecord` with nested `rights` and `source_url` fields. The Spec 104 host-private filter rejects any string containing `://`, so passing the host's real evidence through verbatim fails with `unauthorized_output`. Each bridge has to pick fields by hand.
+## Findings (filed as tickets)
+1. Published `runtime.wasm` and `BundleEmbedder` cannot instantiate any guest that imports `traverse_host.connector_invoke`, and the JS embedder has no API to activate a mediated connector. So the catalog's `model.execute@1.0.0` runs on **no** published Browser, Node or Swift host. As of `main` b3c0796c, code search finds `connector_invoke` only in the native `wasmtime` executor. Filed as [traverse#1719](https://github.com/traverse-framework/traverse/issues/1719).
+2. No shipped `traverse.model-runtime` binding connects Spec 104 guest calls to Spec 138 `ExactModelHostConnector`. Every native host must hand-write that bridge, including the `&self` vs `&mut self` mutex. Filed as [traverse#1719](https://github.com/traverse-framework/traverse/issues/1719).
+3. Evidence shape: the catalog `output_example.model_evidence` is flat (`{license_id, commercial_use}`), but the hosts return `ModelRightsRecord` with nested `rights` and `source_url` fields. The Spec 104 host-private filter rejects any string containing `://`, so passing the host's real evidence through verbatim fails with `unauthorized_output`. Each bridge has to pick fields by hand. Filed as [registry#641](https://github.com/traverse-framework/registry/issues/641).
 4. The contract declares `additionalProperties: false`, but the WASM accepts extra fields. Enforcement is runtime-side (#1671, on `main` but not in v0.15.0).
 
 ## Run

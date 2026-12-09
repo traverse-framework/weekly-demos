@@ -53,7 +53,7 @@ npm run smoke
 - **`releaseEvidence().package.version`** inside the published 0.13.0 tarball still hardcodes **`0.9.0`** (`dist/types.js` `PACKAGE_VERSION`). npm `package.json` is correctly `0.13.0`; UI/README pin the npm version, not the skew.
 - **HF is not first-class** in the catalog. Spec 138 `model.execute` / model-runtime connector exists from 0.12+, but there is no Hugging Face catalog capability.
 - **Swift / .NET / Kotlin** embedders ship in the 0.13.0 product cut (embedder-api 1.1.0 parity) but this demo **does not run them**. Column 3 is digest + decision fingerprint, labeled honestly.
-- Node smoke is the **published web embedder under Node** (same product bytes/ABI), not a separate native `traverse-cli` invoke. `traverse-cli-rs@0.13.0` exists on crates.io; compiling it was out of scope for this Friday ship.
+- Node smoke is the **published web embedder under Node** (same product bytes/ABI), not a separate native `traverse-cli` invoke. `traverse-cli-rs@0.13.0` exists on crates.io; this demo does not compile it.
 
 ## Layout
 
