@@ -1,4 +1,8 @@
-# 2026-10-09 — Agent MCP · signed exact-ref `digits-mlp`
+# 2026-10-09 · Agent MCP, signed exact-ref `digits-mlp`
+
+**An agent gets model tools. It still can't run a model you didn't sign.**
+
+Handing an agent tools usually means trusting whatever it asks for. Here the agent's MCP-shaped calls go through the same signed exact-ref host as Browser and Node. Legitimate requests match bit for bit, and tampering, missing trust, or a rights lie fail closed with a named reason.
 
 **Traverse v0.14.0 · Spec 138 · `traverse-embedder-web@0.14.0`**
 
@@ -13,10 +17,9 @@ An agent speaks **MCP-shaped** tool calls (`exact_model_register` /
 | Empty trust roots | `key_untrusted` |
 | Pin rights lie (`commercial_use: forbidden`) | `rights_mismatch` |
 
-Visible MCP JSON-RPC-style transcript + host traces. Optimize for excitement —
-not a pricing explainer.
+The page shows the MCP JSON-RPC-style transcript and the host traces.
 
-Live preview (Prototype Builder box): **http://127.0.0.1:8772**
+Run it locally, then open http://127.0.0.1:8772:
 
 ```bash
 npm install
@@ -59,7 +62,7 @@ PORT=8772 node server.mjs
   we do not spend the night compiling Rust.
 - **Not** Hugging Face / **not** catalog `model.execute` — catalog still 227
   caps with no model capability.
-- Signing key is **test-only** (fixture). Production signing is #1567.
+- Signing key is **test-only** (fixture). Production signing was tracked as #1567, which closed on 2026-11-17; the production public key landed on traverse `main` after the v0.17.1 release. This demo still uses the fixture key.
 - Swift / Kotlin / .NET do **not** execute exact-ref models on published 0.14.0.
 - `main` is ~+44 ahead of `v0.14.0` with unreleased Decision 110/111
   (ABI-v3 / ONNX / .NET exact-ref). This demo pins **published 0.14.0 only**.

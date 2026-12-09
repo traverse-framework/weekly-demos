@@ -1,6 +1,10 @@
-# 2026-09-25 — Same WASM, three hosts
+# 2026-09-25 · Same WASM, three hosts
 
-Friday weekly Traverse demo for **v0.13.0** (multi-host / embedder-api **1.1.0** / Spec 139 throughline).
+**An agent tries to push a $2.4M wire it isn't allowed to send. The same policy file says no on every host.**
+
+If an authorization rule is rewritten for each platform, the browser, the server and the CLI can quietly disagree about who may move money. Here one `core.authorize@1.2.0` WASM file decides on all of them, and the digests show it is the same file.
+
+Friday weekly Traverse demo for **v0.13.0** (multi-host, embedder-api **1.1.0**, Spec 139).
 
 Ops agent Atlas tries a **$2.4M treasury wire** cheat. Published
 `core.authorize@1.2.0` **denies** `junior_analyst` and **allows**
@@ -13,12 +17,12 @@ Ops agent Atlas tries a **$2.4M treasury wire** cheat. Published
 | 2 | Node / CLI smoke | **Same** npm `BundleEmbedder` + `NodeFsBundleLoader` + **same** bundle bytes |
 | 3 | Digest + fingerprint | `hosts/digest-match.mjs` proves identical wasm sha256 + deny/allow JSON |
 
-Not a pricing explainer. Not a hand WASI shim. Not an HF demo (HF is still not first-class in the catalog).
+This runs the published product path, not a hand-written WASI shim.
 
-## Preview (this box)
+## Run it
 
 ```bash
-cd /workspace/weekly-demo-2026-09-25-same-wasm-hosts
+cd 2026-09-25-same-wasm-hosts
 npm install          # pins traverse-embedder-web@0.13.0
 npm run digest-match # regenerates proof/node-host.json + proof/digest-match.json
 PORT=8770 node server.mjs
