@@ -6,7 +6,7 @@ If an agent or a bad deploy can quietly replace the model behind a decision, nob
 
 **Traverse v0.14.0 · Spec 138 · `traverse-embedder-web@0.14.0`**
 
-An agent tries to freestyle / swap a model. Traverse only admits the **exact signed package** pinned by SHA-256 of the manifest bytes. The same `digits-mlp-1.0.0` package classifies a handwritten digit **bit-identically** on Browser and Node (same npm `ExactModelBrowserHost`). Tamper one WASM byte → fail closed (`digest_mismatch`). Empty trust roots → `key_untrusted`.
+An agent tries to freestyle / swap a model. Traverse only admits the **exact signed package** pinned by SHA-256 of the manifest bytes. The same `digits-mlp-1.0.0` package classifies a handwritten digit **bit-identically** on Browser and Node (same npm `ExactModelBrowserHost`). Tampering with one WASM byte fails closed (`digest_mismatch`). Empty trust roots give `key_untrusted`.
 
 Run it locally, then open http://127.0.0.1:8771:
 
@@ -16,13 +16,13 @@ npm run smoke    # Node host + proof/
 PORT=8771 node server.mjs
 ```
 
-## Runtime pins (measured on this box)
+## Runtime pins (measured)
 
 | Artifact | Value |
 | --- | --- |
 | Product tag | `v0.14.0` (+ `web-v0.14.0`) @ `4dac877c2fe0b28491848016747850ae31327ebc` |
 | npm | `traverse-embedder-web@0.14.0` |
-| Model | `traverse.digits-mlp@1.0.0` (64→32→10 MLP, UCI optdigits, 96.10%) |
+| Model | `traverse.digits-mlp@1.0.0` (64 to 32 to 10 MLP, UCI optdigits, 96.10%) |
 | Manifest digest (pin) | `3068f3ae464fbbb43b45b089ab225a1371060a94a214c10629b4d8e402e8eadf` |
 | WASM digest | `6eeea06029ce4210842edfe70d7e0d8d7e926953ead5f18a0dca3c351ad5dc88` |
 | Signature digest | `7d13ee6aa15f5d0704bf717494321b9235e45d3fc52cde15df528832e7a583b7` |
@@ -31,7 +31,7 @@ PORT=8771 node server.mjs
 | Manifest schema | `2.0.0` |
 | Governing spec | `138-governed-exact-model-execution` |
 
-Smoke results (Node): conformance cases **0 → 0**, **7 → 7**, **4 → 4** with byte-identical `output_frame_hex` vs fixture; tamper → `model_incompatible` / `digest_mismatch`; empty trust → `key_untrusted`.
+Smoke results (Node): conformance labels **0**, **7** and **4** were predicted as **0**, **7** and **4**, with byte-identical `output_frame_hex` vs fixture; tampering gives `model_incompatible` / `digest_mismatch`; empty trust gives `key_untrusted`.
 
 ## Product path
 
@@ -43,7 +43,7 @@ Smoke results (Node): conformance cases **0 → 0**, **7 → 7**, **4 → 4** wi
 
 ## Honesty / gaps
 
-- **Not** Hugging Face / **not** catalog `model.execute` — catalog still 227 caps with no model capability. This is Spec 138 exact-ref only.
+- **Not** Hugging Face / **not** catalog `model.execute`; the catalog still has 227 caps with no model capability. This is Spec 138 exact-ref only.
 - Signing key is **test-only** (fixture). Production signing was tracked as #1567, which closed on 2026-11-17; the production public key landed on traverse `main` after the v0.17.1 release. This demo still uses the fixture key.
 - Swift / Kotlin / .NET do **not** execute exact-ref models on published 0.14.0.
 - Node column is the published **web embedder under Node**, not a separate native Rust CLI invoke.
@@ -70,4 +70,4 @@ docs/screenshots/
 
 ## License
 
-Apache-2.0. Model weights/data attribution: CC BY 4.0 (UCI optdigits) — see package rights JSON.
+Apache-2.0. Model weights/data attribution: CC BY 4.0 (UCI optdigits); see package rights JSON.

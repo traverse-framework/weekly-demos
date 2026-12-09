@@ -28,7 +28,7 @@ npm run smoke:mcp    # Agent MCP façade → proof/mcp-agent.json
 PORT=8772 node server.mjs
 ```
 
-## Runtime pins (measured on this box)
+## Runtime pins (measured)
 
 | Artifact | Value |
 | --- | --- |
@@ -36,8 +36,8 @@ PORT=8772 node server.mjs
 | npm | `traverse-embedder-web@0.14.0` |
 | crates (lockstep) | runtime / embedder / contracts / mcp **0.14.0** |
 | crates.io `traverse-registry` | **0.27.0** (published Oct 8; not required by this demo) |
-| Catalog | 227 caps, fingerprint `d8e3f165…` — **no** `model.execute` |
-| Model | `traverse.digits-mlp@1.0.0` (64→32→10 MLP, UCI optdigits, 96.10%) |
+| Catalog | 227 caps, fingerprint `d8e3f165…`, **no** `model.execute` |
+| Model | `traverse.digits-mlp@1.0.0` (64 to 32 to 10 MLP, UCI optdigits, 96.10%) |
 | Manifest digest (pin) | `3068f3ae464fbbb43b45b089ab225a1371060a94a214c10629b4d8e402e8eadf` |
 | WASM digest | `6eeea06029ce4210842edfe70d7e0d8d7e926953ead5f18a0dca3c351ad5dc88` |
 | Signature digest | `7d13ee6aa15f5d0704bf717494321b9235e45d3fc52cde15df528832e7a583b7` |
@@ -58,9 +58,9 @@ PORT=8772 node server.mjs
 
 - **Agent / MCP column is a façade**, not a checksum-pinned Mode A
   `traverse-mcp` binary (Spec 119). Mode A pin-and-verify is the longer-term
-  product story; this week ships the published web exact-ref host under Node so
-  we do not spend the night compiling Rust.
-- **Not** Hugging Face / **not** catalog `model.execute` — catalog still 227
+  product story; this demo uses the published web exact-ref host under Node
+  to avoid a long Rust build.
+- **Not** Hugging Face / **not** catalog `model.execute`; the catalog still has 227
   caps with no model capability.
 - Signing key is **test-only** (fixture). Production signing was tracked as #1567, which closed on 2026-11-17; the production public key landed on traverse `main` after the v0.17.1 release. This demo still uses the fixture key.
 - Swift / Kotlin / .NET do **not** execute exact-ref models on published 0.14.0.
@@ -88,4 +88,4 @@ docs/screenshots/
 
 ## License
 
-Apache-2.0. Model weights/data attribution: CC BY 4.0 (UCI optdigits) — see package rights JSON.
+Apache-2.0. Model weights/data attribution: CC BY 4.0 (UCI optdigits); see package rights JSON.
