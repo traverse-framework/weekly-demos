@@ -1,0 +1,16 @@
+{
+  "name": "2026-12-18-same-model-same-refusal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Same model, same refusal: 12 governance/supply-chain/contract mistakes + 2 valid controls sent to the exact same signed ONNX model package (traverse.digits-onnx@1.0.0) and catalog WASM capability (model/model.execute@1.0.0) across Node, Deno, Chromium, native Rust, .NET 8, and traverse-mcp on Traverse v0.17.1.",
+  "scripts": {
+    "demo": "bash run.sh",
+    "start": "PORT=8783 node server.mjs",
+    "fetch": "bash fetch.sh",
+    "bundle": "node hosts/make-bundle.mjs"
+  },
+  "dependencies": {
+    "traverse-embedder-web": "0.17.1"
+  }
+}

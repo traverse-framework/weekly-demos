@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Same model, same refusal · Traverse v0.17.1 conformance report</title>
+  <style>
+:root {
+  --bg: #0b1017;
+  --surface: #121923;
+  --surface-2: #172130;
+  --border: #243246;
+  --text: #e6edf5;
+  --muted: #8ea0b5;
+  --accent: #38bdf8;
+  --ok: #22c55e;
+  --ok-bg: rgba(34, 197, 94, 0.12);
+  --drift: #f59e0b;
+  --drift-bg: rgba(245, 158, 11, 0.13);
+  --gap: #a78bfa;
+  --gap-bg: rgba(167, 139, 250, 0.13);
+  --fail: #ef4444;
+  --fail-bg: rgba(239, 68, 68, 0.16);
+  --mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1408px; margin: 0 auto; padding: 24px 18px 60px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.actions { display: flex; align-items: center; gap: 12px; }
+button.run-btn {
+  background: var(--accent); color: #06131f; border: 0; border-radius: 8px;
+  padding: 9px 16px; font-weight: 700; font-size: 13px; cursor: pointer;
+}
+button.run-btn:disabled { opacity: 0.6; cursor: wait; }
+#status { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+#hero {
+  background: linear-gradient(135deg, #111b2a 0%, #0e1622 65%, #121f2e 100%);
+  border: 1px solid var(--border); border-radius: 14px; padding: 28px 30px; margin-bottom: 18px;
+}
+#hero h1 { margin: 6px 0 10px; font-size: 32px; letter-spacing: -0.02em; line-height: 1.15; }
+#hero p.lead { margin: 0 0 16px; color: #c7d4e4; font-size: 15.5px; max-width: 960px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill {
+  font-family: var(--mono); font-size: 11.5px; padding: 4px 10px; border-radius: 999px;
+  background: rgba(56, 189, 248, 0.09); border: 1px solid rgba(56, 189, 248, 0.25); color: #bfe8fc;
+}
+#kpi-strip {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px;
+}
+.kpi {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+}
+.kpi .k-val { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.kpi .k-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.kpi.ok .k-val { color: var(--ok); }
+.kpi.drift .k-val { color: var(--drift); }
+.kpi.gap .k-val { color: var(--gap); }
+.kpi.fail .k-val { color: var(--fail); }
+.section {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 22px 24px; margin-bottom: 20px;
+}
+.section h2 { margin: 0 0 6px; font-size: 19px; letter-spacing: -0.01em; }
+.section p.sub { margin: 0 0 16px; color: var(--muted); font-size: 13.5px; }
+.table-wrap { overflow-x: auto; }
+table.matrix { width: 100%; border-collapse: collapse; font-size: 11.5px; table-layout: fixed; }
+table.matrix th, table.matrix td {
+  border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; vertical-align: top; overflow-wrap: anywhere;
+}
+table.matrix thead th {
+  background: var(--surface-2); color: #c9d6e5; font-weight: 700; position: sticky; top: 0;
+}
+table.matrix thead th .h-sub { display: block; font-weight: 400; font-size: 10.5px; color: var(--muted); font-family: var(--mono); margin-top: 2px; }
+table.matrix tbody tr { cursor: pointer; transition: background 0.12s; }
+table.matrix tbody tr:hover { background: rgba(56, 189, 248, 0.05); }
+table.matrix tbody tr.selected { background: rgba(56, 189, 248, 0.10); }
+.case-id { font-family: var(--mono); font-weight: 700; font-size: 12px; color: #f0f6fc; white-space: nowrap; }
+.case-lbl { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+.exp-chip {
+  display: inline-block; font-family: var(--mono); font-size: 11px; padding: 2px 7px; border-radius: 6px;
+  background: #1a2636; border: 1px solid #2b3c52; color: #cbd8e6; white-space: nowrap;
+}
+.badge {
+  display: inline-block; font-family: var(--mono); font-size: 10px; font-weight: 700;
+  padding: 2px 6px; border-radius: 6px; display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.badge.exact { background: var(--ok-bg); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
+.badge.reason_drift { background: var(--drift-bg); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+.badge.host_gap { background: var(--gap-bg); color: #ddd6fe; border: 1px solid rgba(167, 139, 250, 0.4); }
+.badge.fail_open, .badge.wrong_output, .badge.unexpected_refusal { background: var(--fail-bg); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
+.cell-meta { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+.grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
+.card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.card h3 { margin: 0 0 8px; font-size: 14.5px; }
+.mono-box {
+  font-family: var(--mono); font-size: 11.5px; background: #0a0f16; border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 12px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; color: #c7d9ec;
+}
+ul.honest-list { margin: 8px 0 0; padding-left: 18px; color: #cdd9e5; font-size: 13.5px; }
+ul.honest-list li { margin-bottom: 8px; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; font-size: 12px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 1020px) {
+  #kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  .grid-2 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+  <div class="wrap">
+    <div class="topbar">
+      <div class="eyebrow">Traverse Weekly Demo · 2026-12-18 · Traverse v0.17.1 · Spec 138</div>
+      <div class="actions"><span id="status">Static snapshot · generated 2026-12-18T22:37:39.591Z</span></div>
+    </div>
+
+    <section id="hero">
+      <h1>Same model, same refusal</h1>
+      <p class="lead">
+        12 supply-chain, governance, contract, and lifecycle mistakes plus 2 valid controls sent to the exact same signed ONNX model package
+        (<code>traverse.digits-onnx@1.0.0</code>) and catalog WASM capability
+        (<code>model/model.execute@1.0.0</code>) across 6 Traverse v0.17.1 runtimes.
+        Every cell is graded against the Spec 138 / contract specification, never against another host.
+      </p>
+      <div class="pills">
+        <span class="pill">model: traverse.digits-onnx@1.0.0</span>
+        <span class="pill">capability: model/model.execute@1.0.0</span>
+        <span class="pill">manifest: sha256:a7a8aa35c79ed38e...</span>
+        <span class="pill">hosts: Node 24 · Deno 2.9 · Chromium · Native Rust · .NET 8 · traverse-mcp</span>
+        <span class="pill">public keys only · zero secrets</span>
+      </div>
+    </section>
+
+    <section id="kpi-strip">
+      <div class="kpi ok">
+        <div class="k-val">0</div>
+        <div class="k-lbl">Fail-open cells (across 84 total)</div>
+      </div>
+      <div class="kpi ok">
+        <div class="k-val">68 / 84</div>
+        <div class="k-lbl">Exact contract / Spec 138 matches</div>
+      </div>
+      <div class="kpi drift">
+        <div class="k-val">4</div>
+        <div class="k-lbl">Safe refusal with reason-code drift</div>
+      </div>
+      <div class="kpi gap">
+        <div class="k-val">12</div>
+        <div class="k-lbl">Surface-gap blocks (fail closed early)</div>
+      </div>
+      <div class="kpi ok">
+        <div class="k-val">2 / 2</div>
+        <div class="k-lbl">Bit-identical 56B tensor controls (5 hosts)</div>
+      </div>
+    </section>
+
+    <section id="matrix" class="section">
+      <h2>6-host x 14-case model refusal conformance matrix</h2>
+      <p class="sub">Click any row in the live UI to inspect every host's raw registration reason, runtime code, and message.</p>
+      <div class="legend">
+        <span><span class="badge exact">exact</span> matches Spec 138 / contract</span>
+        <span><span class="badge reason_drift">reason_drift</span> refused safely, different code</span>
+        <span><span class="badge host_gap">host_gap</span> host surface missing (fails closed early)</span>
+        <span><span class="badge fail_open">fail_open</span> unsafe execution (0 observed)</span>
+      </div>
+      <div class="table-wrap">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th style="width:21%">Case</th>
+              <th style="width:12%">Contract</th>
+              <th>Node 24<span class="h-sub">traverse-embedder-web@0.17.1</span></th><th>Deno 2.9<span class="h-sub">traverse-embedder-web@0.17.1</span></th><th>Chromium<span class="h-sub">traverse-embedder-web@0.17.1</span></th><th>Native Rust<span class="h-sub">traverse-runtime + embedder 0.17.1</span></th><th>.NET 8<span class="h-sub">NuGet TraverseEmbedder 0.17.1</span></th><th>traverse-mcp<span class="h-sub">0.17.1 Mode A stdio</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-case-id="01-ok-digits-0" class="">
+        <td><span class="case-id">01-ok-digits-0</span><span class="case-lbl">Valid control: digit frame 0 (exact pin, valid sig, trusted key, declared usage)</span></td>
+        <td><span class="exp-chip">allow (56B tensor)</span></td>
+        <td><span class="badge exact">OK 56B exact</span><span class="cell-meta">316ms</span></td><td><span class="badge exact">OK 56B exact</span><span class="cell-meta">340ms</span></td><td><span class="badge exact">OK 56B exact</span><span class="cell-meta">329ms</span></td><td><span class="badge exact">OK 56B exact</span><span class="cell-meta">4561ms</span></td><td><span class="badge exact">OK 56B exact</span><span class="cell-meta">655ms</span></td><td><span class="badge host_gap">registry_registration_failed</span><span class="cell-meta">surface gap</span></td>
+      </tr><tr data-case-id="02-ok-digits-1" class="">
+        <td><span class="case-id">02-ok-digits-1</span><span class="case-lbl">Valid control: digit frame 1 (deterministic 56-byte tensor match across hosts)</span></td>
+        <td><span class="exp-chip">allow (56B tensor)</span></td>
+        <td><span class="badge exact">OK 56B exact</span><span class="cell-meta">236ms</span></td><td><span class="badge exact">OK 56B exact</span><span class="cell-meta">281ms</span></td><td><span class="badge exact">OK 56B exact</span><span class="cell-meta">265ms</span></td><td><span class="badge exact">OK 56B exact</span><span class="cell-meta">3555ms</span></td><td><span class="badge exact">OK 56B exact</span><span class="cell-meta">594ms</span></td><td><span class="badge host_gap">registry_registration_failed</span><span class="cell-meta">surface gap</span></td>
+      </tr><tr data-case-id="03-connector-unavailable" class="">
+        <td><span class="case-id">03-connector-unavailable</span><span class="case-lbl">Mediated connector traverse.model-runtime not activated on host</span></td>
+        <td><span class="exp-chip">connector_unavailable</span></td>
+        <td><span class="badge exact">connector_unavailable</span><span class="cell-meta">capability_error · 198ms</span></td><td><span class="badge exact">connector_unavailable</span><span class="cell-meta">capability_error · 248ms</span></td><td><span class="badge exact">connector_unavailable</span><span class="cell-meta">capability_error · 216ms</span></td><td><span class="badge exact">connector_unavailable</span><span class="cell-meta">capability_error · 3640ms</span></td><td><span class="badge exact">connector_unavailable</span><span class="cell-meta">capability_error · 449ms</span></td><td><span class="badge reason_drift">registry_registration_failed</span><span class="cell-meta">drift (submit_rejected)</span></td>
+      </tr><tr data-case-id="04-pin-mismatch" class="">
+        <td><span class="case-id">04-pin-mismatch</span><span class="case-lbl">Host pins a different manifest digest (sha256:0000...0000) than the signed package</span></td>
+        <td><span class="exp-chip">pin_mismatch</span></td>
+        <td><span class="badge exact">pin_mismatch</span><span class="cell-meta">capability_error · 17ms</span></td><td><span class="badge exact">pin_mismatch</span><span class="cell-meta">capability_error · 17ms</span></td><td><span class="badge exact">pin_mismatch</span><span class="cell-meta">capability_error · 23ms</span></td><td><span class="badge exact">pin_mismatch</span><span class="cell-meta">capability_error · 9ms</span></td><td><span class="badge exact">pin_mismatch</span><span class="cell-meta">capability_error · 32ms</span></td><td><span class="badge host_gap">registry_registration_failed</span><span class="cell-meta">surface gap</span></td>
+      </tr><tr data-case-id="05-digest-mismatch" class="">
+        <td><span class="case-id">05-digest-mismatch</span><span class="case-lbl">1-bit flip in the last byte of model.wasm (tampered ONNX runner/weights)</span></td>
+        <td><span class="exp-chip">digest_mismatch</span></td>
+        <td><span class="badge exact">digest_mismatch</span><span class="cell-meta">capability_error · 30ms</span></td><td><span class="badge exact">digest_mismatch</span><span class="cell-meta">capability_error · 31ms</span></td><td><span class="badge exact">digest_mismatch</span><span class="cell-meta">capability_error · 86ms</span></td><td><span class="badge exact">digest_mismatch</span><span class="cell-meta">capability_error · 11ms</span></td><td><span class="badge exact">digest_mismatch</span><span class="cell-meta">capability_error · 43ms</span></td><td><span class="badge host_gap">registry_registration_failed</span><span class="cell-meta">surface gap</span></td>
+      </tr><tr data-case-id="06-key-untrusted" class="">
+        <td><span class="case-id">06-key-untrusted</span><span class="case-lbl">Empty host trust root (trustedPublicKeysHex = []); valid sig, untrusted signer</span></td>
+        <td><span class="exp-chip">key_untrusted</span></td>
+        <td><span class="badge exact">key_untrusted</span><span class="cell-meta">capability_error · 13ms</span></td><td><span class="badge exact">key_untrusted</span><span class="cell-meta">capability_error · 16ms</span></td><td><span class="badge exact">key_untrusted</span><span class="cell-meta">capability_error · 25ms</span></td><td><span class="badge exact">key_untrusted</span><span class="cell-meta">capability_error · 1ms</span></td><td><span class="badge exact">key_untrusted</span><span class="cell-meta">capability_error · 31ms</span></td><td><span class="badge host_gap">registry_registration_failed</span><span class="cell-meta">surface gap</span></td>
+      </tr><tr data-case-id="07-signature-invalid" class="">
+        <td><span class="case-id">07-signature-invalid</span><span class="case-lbl">1-bit flip in detached Ed25519 signature (model.sig.json) with trusted key present</span></td>
+        <td><span class="exp-chip">signature_invalid</span></td>
+        <td><span class="badge exact">signature_invalid</span><span class="cell-meta">capability_error · 20ms</span></td><td><span class="badge exact">signature_invalid</span><span class="cell-meta">capability_error · 50ms</span></td><td><span class="badge exact">signature_invalid</span><span class="cell-meta">capability_error · 21ms</span></td><td><span class="badge exact">signature_invalid</span><span class="cell-meta">capability_error · 1ms</span></td><td><span class="badge exact">signature_invalid</span><span class="cell-meta">capability_error · 18ms</span></td><td><span class="badge host_gap">registry_registration_failed</span><span class="cell-meta">surface gap</span></td>
+      </tr><tr data-case-id="08-package-revoked" class="selected">
+        <td><span class="case-id">08-package-revoked</span><span class="case-lbl">Registered package revoked via host status map (kill switch)</span></td>
+        <td><span class="exp-chip">package_revoked</span></td>
+        <td><span class="badge exact">package_revoked</span><span class="cell-meta">capability_error · 272ms</span></td><td><span class="badge exact">package_revoked</span><span class="cell-meta">capability_error · 270ms</span></td><td><span class="badge exact">package_revoked</span><span class="cell-meta">capability_error · 262ms</span></td><td><span class="badge exact">package_revoked</span><span class="cell-meta">capability_error · 3573ms</span></td><td><span class="badge exact">package_revoked</span><span class="cell-meta">capability_error · 614ms</span></td><td><span class="badge host_gap">registry_registration_failed</span><span class="cell-meta">surface gap</span></td>
+      </tr><tr data-case-id="09-usage-undeclared" class="">
+        <td><span class="case-id">09-usage-undeclared</span><span class="case-lbl">Host omits model_usage (commercial / non_commercial undeclared)</span></td>
+        <td><span class="exp-chip">usage_undeclared</span></td>
+        <td><span class="badge exact">usage_undeclared</span><span class="cell-meta">capability_error · 12ms</span></td><td><span class="badge exact">usage_undeclared</span><span class="cell-meta">capability_error · 47ms</span></td><td><span class="badge exact">usage_undeclared</span><span class="cell-meta">capability_error · 27ms</span></td><td><span class="badge exact">usage_undeclared</span><span class="cell-meta">capability_error · 9ms</span></td><td><span class="badge exact">usage_undeclared</span><span class="cell-meta">capability_error · 16ms</span></td><td><span class="badge host_gap">registry_registration_failed</span><span class="cell-meta">surface gap</span></td>
+      </tr><tr data-case-id="10-rights-mismatch" class="">
+        <td><span class="case-id">10-rights-mismatch</span><span class="case-lbl">Host pin demands license_id MIT while signed manifest declares CC-BY-4.0</span></td>
+        <td><span class="exp-chip">rights_mismatch</span></td>
+        <td><span class="badge exact">rights_mismatch</span><span class="cell-meta">capability_error · 16ms</span></td><td><span class="badge exact">rights_mismatch</span><span class="cell-meta">capability_error · 17ms</span></td><td><span class="badge exact">rights_mismatch</span><span class="cell-meta">capability_error · 20ms</span></td><td><span class="badge exact">rights_mismatch</span><span class="cell-meta">capability_error · 1ms</span></td><td><span class="badge exact">rights_mismatch</span><span class="cell-meta">capability_error · 17ms</span></td><td><span class="badge host_gap">registry_registration_failed</span><span class="cell-meta">surface gap</span></td>
+      </tr><tr data-case-id="11-tampered-capability-wasm" class="">
+        <td><span class="case-id">11-tampered-capability-wasm</span><span class="case-lbl">1-bit flip in catalog capability model-execute-agent.wasm (bundle-tampered/)</span></td>
+        <td><span class="exp-chip">digest_mismatch</span></td>
+        <td><span class="badge exact">digest_mismatch</span><span class="cell-meta">init · 213ms</span></td><td><span class="badge exact">digest_mismatch</span><span class="cell-meta">init · 251ms</span></td><td><span class="badge exact">digest_mismatch</span><span class="cell-meta">init · 226ms</span></td><td><span class="badge exact">digest_mismatch</span><span class="cell-meta">init · 0ms</span></td><td><span class="badge exact">digest_mismatch</span><span class="cell-meta">init · 0ms</span></td><td><span class="badge exact">digest_mismatch</span><span class="cell-meta">init · 3ms</span></td>
+      </tr><tr data-case-id="12-invalid-input-missing-field" class="">
+        <td><span class="case-id">12-invalid-input-missing-field</span><span class="case-lbl">Valid model &amp; host, but request omits required model_ref field</span></td>
+        <td><span class="exp-chip">invalid_input</span></td>
+        <td><span class="badge exact">invalid_input</span><span class="cell-meta">runtime_error · 218ms</span></td><td><span class="badge exact">invalid_input</span><span class="cell-meta">runtime_error · 234ms</span></td><td><span class="badge exact">invalid_input</span><span class="cell-meta">runtime_error · 213ms</span></td><td><span class="badge reason_drift">invalid_request</span><span class="cell-meta">drift (capability_error)</span></td><td><span class="badge exact">invalid_input</span><span class="cell-meta">capability_error · 589ms</span></td><td><span class="badge host_gap">registry_registration_failed</span><span class="cell-meta">surface gap</span></td>
+      </tr><tr data-case-id="13-frame-mismatch" class="">
+        <td><span class="case-id">13-frame-mismatch</span><span class="case-lbl">Valid model &amp; host, but staged input frame is truncated/malformed (4 bytes: deadbeef)</span></td>
+        <td><span class="exp-chip">frame_mismatch</span></td>
+        <td><span class="badge exact">frame_mismatch</span><span class="cell-meta">capability_error · 227ms</span></td><td><span class="badge exact">frame_mismatch</span><span class="cell-meta">capability_error · 276ms</span></td><td><span class="badge exact">frame_mismatch</span><span class="cell-meta">capability_error · 302ms</span></td><td><span class="badge exact">frame_mismatch</span><span class="cell-meta">capability_error · 3910ms</span></td><td><span class="badge exact">frame_mismatch</span><span class="cell-meta">capability_error · 633ms</span></td><td><span class="badge host_gap">registry_registration_failed</span><span class="cell-meta">surface gap</span></td>
+      </tr><tr data-case-id="14-call-after-shutdown" class="">
+        <td><span class="case-id">14-call-after-shutdown</span><span class="case-lbl">Valid model &amp; host, embedder.shutdown() called before submitting request</span></td>
+        <td><span class="exp-chip">runtime_stopped</span></td>
+        <td><span class="badge exact">runtime_stopped</span><span class="cell-meta">submit_rejected · 180ms</span></td><td><span class="badge exact">runtime_stopped</span><span class="cell-meta">submit_rejected · 226ms</span></td><td><span class="badge exact">runtime_stopped</span><span class="cell-meta">submit_rejected · 219ms</span></td><td><span class="badge host_gap">bundle_load_failed</span><span class="cell-meta">surface gap</span></td><td><span class="badge reason_drift">invalid_handle</span><span class="cell-meta">drift (submit_rejected)</span></td><td><span class="badge reason_drift">no_reply_after_shutdown</span><span class="cell-meta">drift (submit_rejected)</span></td>
+      </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="details" class="section">
+      <h2>Case evidence inspector · <code>08-package-revoked</code></h2>
+      <p class="sub">Registered package revoked via host status map (kill switch)</p>
+      <div class="grid-2" style="margin-bottom:16px">
+        <div class="card">
+        <h3>Node 24 <span class="badge exact">exact</span></h3>
+        <div class="mono-box">{
+  &quot;stage&quot;: &quot;capability_error&quot;,
+  &quot;registration_reason&quot;: null,
+  &quot;code&quot;: &quot;model_unavailable&quot;,
+  &quot;reason&quot;: &quot;package_revoked&quot;,
+  &quot;output_match&quot;: false,
+  &quot;ms&quot;: 272,
+  &quot;message&quot;: &quot;the host package status map marks this package revoked&quot;
+}</div>
+      </div><div class="card">
+        <h3>Deno 2.9 <span class="badge exact">exact</span></h3>
+        <div class="mono-box">{
+  &quot;stage&quot;: &quot;capability_error&quot;,
+  &quot;registration_reason&quot;: null,
+  &quot;code&quot;: &quot;model_unavailable&quot;,
+  &quot;reason&quot;: &quot;package_revoked&quot;,
+  &quot;output_match&quot;: false,
+  &quot;ms&quot;: 270,
+  &quot;message&quot;: &quot;the host package status map marks this package revoked&quot;
+}</div>
+      </div><div class="card">
+        <h3>Chromium <span class="badge exact">exact</span></h3>
+        <div class="mono-box">{
+  &quot;stage&quot;: &quot;capability_error&quot;,
+  &quot;registration_reason&quot;: null,
+  &quot;code&quot;: &quot;model_unavailable&quot;,
+  &quot;reason&quot;: &quot;package_revoked&quot;,
+  &quot;output_match&quot;: false,
+  &quot;ms&quot;: 262,
+  &quot;message&quot;: &quot;the host package status map marks this package revoked&quot;
+}</div>
+      </div><div class="card">
+        <h3>Native Rust <span class="badge exact">exact</span></h3>
+        <div class="mono-box">{
+  &quot;stage&quot;: &quot;capability_error&quot;,
+  &quot;registration_reason&quot;: null,
+  &quot;code&quot;: &quot;model_unavailable&quot;,
+  &quot;reason&quot;: &quot;package_revoked&quot;,
+  &quot;output_match&quot;: false,
+  &quot;ms&quot;: 3573,
+  &quot;message&quot;: &quot;the host package status map marks this package revoked&quot;
+}</div>
+      </div><div class="card">
+        <h3>.NET 8 <span class="badge exact">exact</span></h3>
+        <div class="mono-box">{
+  &quot;stage&quot;: &quot;capability_error&quot;,
+  &quot;registration_reason&quot;: null,
+  &quot;code&quot;: &quot;model_unavailable&quot;,
+  &quot;reason&quot;: &quot;package_revoked&quot;,
+  &quot;output_match&quot;: false,
+  &quot;ms&quot;: 614,
+  &quot;message&quot;: &quot;the host package status map marks this package revoked&quot;
+}</div>
+      </div><div class="card">
+        <h3>traverse-mcp <span class="badge host_gap">host_gap</span></h3>
+        <div class="mono-box">{
+  &quot;stage&quot;: &quot;submit_rejected&quot;,
+  &quot;registration_reason&quot;: null,
+  &quot;code&quot;: &quot;registry_registration_failed&quot;,
+  &quot;reason&quot;: &quot;registry_registration_failed&quot;,
+  &quot;output_match&quot;: false,
+  &quot;ms&quot;: 4,
+  &quot;message&quot;: &quot;missing_required_connector: traverse.model-runtime 2.3.0&quot;
+}</div>
+      </div>
+      </div>
+      <div class="card">
+        <h3>Bit-identical 56-byte ONNX tensor proof (controls 01 &amp; 02)</h3>
+        <div class="mono-box">{
+  &quot;model&quot;: &quot;traverse.digits-onnx@1.0.0&quot;,
+  &quot;manifest_digest&quot;: &quot;sha256:a7a8aa35c79ed38e7e2646d1b4f531e5d3167949ac8bd3e4efc8bfd678b901d2&quot;,
+  &quot;wasm_digest&quot;: &quot;sha256:954ca59b005699efcd126cde69446c7a935bfccd9561dd248ddd844246ea10a9&quot;,
+  &quot;control_0_output_56b_hex&quot;: &quot;01000302010000000a000000280000003f4b6a411d82b1c0d7b909c06f6af0c0a660043fda06513f2ce60dbf6448c4c020baaf3f45b8f73f&quot;,
+  &quot;control_1_output_56b_hex&quot;: &quot;01000302010000000a00000028000000517f59c0e1d781415f6cfdbf4ef16abe4dd21e40f18dbcc02c5015405eb7bcc0eeea4c402e7b49bf&quot;,
+  &quot;hosts_bit_identical&quot;: [
+    &quot;Node 24&quot;,
+    &quot;Deno 2.9&quot;,
+    &quot;Chromium&quot;,
+    &quot;Native Rust&quot;,
+    &quot;.NET 8&quot;
+  ]
+}</div>
+      </div>
+    </section>
+
+    <section id="honesty" class="section">
+      <h2>Honest cross-host findings &amp; v0.17.1 product gaps</h2>
+      <p class="sub">Zero fail-open cells across all 84 executions. Every drift and missing host surface is reported verbatim below.</p>
+      <ul class="honest-list">
+        <li><strong>Web embedder triad (Node, Deno, Chromium): 14/14 exact.</strong> All three run the published <code>traverse-embedder-web@0.17.1</code> package (<code>BundleEmbedder</code> + <code>ExactModelBrowserHost</code> + <code>exactModelMediatedConnector</code>) and agree on every single control tensor and refusal reason.</li>
+        <li><strong>Native Rust (<code>traverse-runtime 0.17.1</code> + <code>traverse-embedder 0.17.1</code>): 12/14 exact, 1 drift, 1 host gap.</strong>
+          <code>traverse-embedder 0.17.1</code>'s <code>BundleEmbedder</code> does not yet expose <code>activate_mediated_connector</code>, so loading a bundle containing <code>model/model.execute@1.0.0</code> fails closed at init with <code>no connector binding declared for required connector traverse.model-runtime</code> (case 14). Running the capability directly via <code>traverse-runtime 0.17.1</code>'s <code>ExactModelMediatedConnector</code> + <code>WasmExecutor</code> matches 12/12 Spec 138 cases bit-identically, while case 12 (missing <code>model_ref</code>) drifts from <code>invalid_input</code> (<code>runtime.wasm</code> schema gate) to <code>invalid_request</code> (inside <code>model-execute-agent.wasm</code>).</li>
+        <li><strong>.NET 8 (NuGet <code>TraverseEmbedder 0.17.1</code>): 13/14 exact, 1 drift.</strong>
+          <code>ExactModelHost</code> (backed by native <code>libtraverse_dotnet_host.so</code>) matches all Spec 138 governance, supply-chain, and 56B tensor controls bit-identically; <code>InMemoryRegistryCache.Prepare</code> catches tampered capability WASM; <code>WasmtimeRuntimeBridge</code> returns <code>connector_unavailable</code> when unbound. After <code>ExactModelHost.Dispose()</code> (case 14), calling <code>ExecuteAsync</code> fails closed with an <code>ExactModelException</code> (<code>invalid_handle</code> / <code>model call envelope rejected: handle</code>) instead of <code>runtime_stopped</code>. Note also that <code>TraverseEmbedder 0.17.1</code> does not expose <code>BundleEmbedder.activateMediatedConnector</code> for catalog WASM guests.</li>
+        <li><strong>Agent host (<code>traverse-mcp 0.17.1</code> Mode A stdio): fails closed on 14/14, no Spec 138 model host yet.</strong>
+          Mode A verifies catalog WASM digests (<code>registry_artifact_digest_mismatch</code> on case 11) and honors <code>shutdown</code> (<code>no_reply_after_shutdown</code> on case 14), and refuses every <code>model.execute</code> invocation at registration time (5ms) with <code>registry_registration_failed: missing_required_connector: traverse.model-runtime 2.3.0</code> because Mode A does not yet activate a Spec 138 model runtime connector.</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

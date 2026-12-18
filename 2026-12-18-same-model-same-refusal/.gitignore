@@ -1,0 +1,13 @@
+node_modules/
+spin/demo-signing-key.json
+*signing-key*
+*.pem
+*.key
+id_ed25519*
+.npm-cache/
+.cargo-home/
+.cargo-target/
+native/target/
+dotnet/bin/
+dotnet/obj/
+*.log

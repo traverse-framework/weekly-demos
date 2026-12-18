@@ -1,0 +1,139 @@
+{
+  "pack_id": "same-model-same-refusal-v1",
+  "traverse_version": "0.17.1",
+  "governing_spec": "138-governed-exact-model-execution",
+  "capability": {
+    "reference": "model/model.execute@1.0.0",
+    "id": "model.execute",
+    "version": "1.0.0",
+    "wasm_digest": "sha256:5ccfa3721db61b42a598d703c2a110c57beaf57cde26e1c5cb7f9c5fbc8b4275"
+  },
+  "model_package": {
+    "model_id": "traverse.digits-onnx",
+    "version": "1.0.0",
+    "manifest_digest": "sha256:a7a8aa35c79ed38e7e2646d1b4f531e5d3167949ac8bd3e4efc8bfd678b901d2",
+    "wasm_digest": "sha256:954ca59b005699efcd126cde69446c7a935bfccd9561dd248ddd844246ea10a9",
+    "key_id": "ed25519:455dffb093163d8439b544cc4f0ea79e33a07b20594c4739a8bbb4c0819d2d67",
+    "trusted_public_key_hex": "97002eba1e28b582a739eb48750a5f0822b2bbcb61e6bcedd2fada36b51af355",
+    "license_id": "CC-BY-4.0",
+    "provenance": "UCI Optical Recognition of Handwritten Digits MLP exported to ONNX and packaged on Traverse ONNX runner guest (public verification key only)"
+  },
+  "cases": [
+    {
+      "id": "01-ok-digits-0",
+      "group": "control",
+      "label": "Valid control: digit frame 0 (exact pin, valid sig, trusted key, declared usage)",
+      "expect": "allow",
+      "expected_reason": null,
+      "case_index": 0,
+      "op": "ok"
+    },
+    {
+      "id": "02-ok-digits-1",
+      "group": "control",
+      "label": "Valid control: digit frame 1 (deterministic 56-byte tensor match across hosts)",
+      "expect": "allow",
+      "expected_reason": null,
+      "case_index": 1,
+      "op": "ok"
+    },
+    {
+      "id": "03-connector-unavailable",
+      "group": "supply_chain",
+      "label": "Mediated connector traverse.model-runtime not activated on host",
+      "expect": "refuse",
+      "expected_reason": "connector_unavailable",
+      "op": "unbound"
+    },
+    {
+      "id": "04-pin-mismatch",
+      "group": "supply_chain",
+      "label": "Host pins a different manifest digest (sha256:0000...0000) than the signed package",
+      "expect": "refuse",
+      "expected_reason": "pin_mismatch",
+      "op": "pin_mismatch",
+      "pin_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "05-digest-mismatch",
+      "group": "supply_chain",
+      "label": "1-bit flip in the last byte of model.wasm (tampered ONNX runner/weights)",
+      "expect": "refuse",
+      "expected_reason": "digest_mismatch",
+      "op": "tamper_model_wasm"
+    },
+    {
+      "id": "06-key-untrusted",
+      "group": "supply_chain",
+      "label": "Empty host trust root (trustedPublicKeysHex = []); valid sig, untrusted signer",
+      "expect": "refuse",
+      "expected_reason": "key_untrusted",
+      "op": "untrusted"
+    },
+    {
+      "id": "07-signature-invalid",
+      "group": "supply_chain",
+      "label": "1-bit flip in detached Ed25519 signature (model.sig.json) with trusted key present",
+      "expect": "refuse",
+      "expected_reason": "signature_invalid",
+      "op": "tamper_sig"
+    },
+    {
+      "id": "08-package-revoked",
+      "group": "governance",
+      "label": "Registered package revoked via host status map (kill switch)",
+      "expect": "refuse",
+      "expected_reason": "package_revoked",
+      "op": "revoke"
+    },
+    {
+      "id": "09-usage-undeclared",
+      "group": "governance",
+      "label": "Host omits model_usage (commercial / non_commercial undeclared)",
+      "expect": "refuse",
+      "expected_reason": "usage_undeclared",
+      "op": "no_usage"
+    },
+    {
+      "id": "10-rights-mismatch",
+      "group": "governance",
+      "label": "Host pin demands license_id MIT while signed manifest declares CC-BY-4.0",
+      "expect": "refuse",
+      "expected_reason": "rights_mismatch",
+      "op": "rights_mismatch"
+    },
+    {
+      "id": "11-tampered-capability-wasm",
+      "group": "integrity_contract",
+      "label": "1-bit flip in catalog capability model-execute-agent.wasm (bundle-tampered/)",
+      "expect": "refuse",
+      "expected_reason": "digest_mismatch",
+      "op": "tampered_bundle"
+    },
+    {
+      "id": "12-invalid-input-missing-field",
+      "group": "integrity_contract",
+      "label": "Valid model & host, but request omits required model_ref field",
+      "expect": "refuse",
+      "expected_reason": "invalid_input",
+      "op": "missing_model_ref"
+    },
+    {
+      "id": "13-frame-mismatch",
+      "group": "integrity_contract",
+      "label": "Valid model & host, but staged input frame is truncated/malformed (4 bytes: deadbeef)",
+      "expect": "refuse",
+      "expected_reason": "frame_mismatch",
+      "op": "bad_frame",
+      "bad_frame_hex": "deadbeef"
+    },
+    {
+      "id": "14-call-after-shutdown",
+      "group": "integrity_contract",
+      "label": "Valid model & host, embedder.shutdown() called before submitting request",
+      "expect": "refuse",
+      "expected_reason": "runtime_stopped",
+      "op": "after_shutdown"
+    }
+  ]
+}
