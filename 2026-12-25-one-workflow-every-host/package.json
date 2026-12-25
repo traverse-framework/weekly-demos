@@ -1,0 +1,17 @@
+{
+  "name": "2026-12-25-one-workflow-every-host",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "One workflow, every host: composed 4-step multi-capability pipeline with a live model kill switch across Node, Deno, Chromium, Native Rust, .NET 8, and traverse-mcp on Traverse v0.17.1.",
+  "scripts": {
+    "demo": "bash run.sh",
+    "start": "PORT=8784 node server.mjs",
+    "fetch": "bash fetch.sh",
+    "bundle": "node hosts/make-bundle.mjs",
+    "report": "node tools/build-report.mjs"
+  },
+  "dependencies": {
+    "traverse-embedder-web": "0.17.1"
+  }
+}

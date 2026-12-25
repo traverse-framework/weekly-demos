@@ -1,0 +1,360 @@
+{
+  "architecture_note": "traverse-embedder 0.17.1 BundleEmbedder does not yet expose activate_mediated_connector; Native Rust therefore runs traverse-runtime 0.17.1 ExactModelHostConnector + ExactModelMediatedConnector + WasmExecutor directly over the 4 catalog WASM modules and signed ONNX model package.",
+  "capabilities": {
+    "step1": "model/model.execute@1.0.0",
+    "step2": "classification/classification.outcome-resolve@1.1.0",
+    "step3": "core/core.authorize@1.2.0",
+    "step4": "formatting/formatting.format-currency@1.2.0"
+  },
+  "host": "Native Rust (crates.io traverse-runtime 0.17.1 + WasmExecutor + ExactModelMediatedConnector)",
+  "host_id": "native",
+  "model_pin": {
+    "digest": "a7a8aa35c79ed38e7e2646d1b4f531e5d3167949ac8bd3e4efc8bfd678b901d2",
+    "key_id": "ed25519:455dffb093163d8439b544cc4f0ea79e33a07b20594c4739a8bbb4c0819d2d67",
+    "model_id": "traverse.digits-onnx",
+    "offline_allowed": true,
+    "rights": {
+      "commercial_use": "allowed",
+      "license_id": "CC-BY-4.0"
+    },
+    "target": "wasm-cpu",
+    "version": "1.0.0"
+  },
+  "platform": "native",
+  "scenarios": [
+    {
+      "amount_cad": 400,
+      "authorized": true,
+      "cheque_id": "chq-0400",
+      "downstream_invocations": 3,
+      "expected_outcome": "approved",
+      "formatted_amount": "$400.00",
+      "id": "active-approved",
+      "ms": 58,
+      "outcome": "approved",
+      "passed": true,
+      "payee": "Kicking Horse Ski Rentals",
+      "requested_package_status": "active",
+      "steps": [
+        {
+          "capability": "model/model.execute@1.0.0",
+          "decoded_digit": 4,
+          "deprecation_warning": null,
+          "error_code": null,
+          "error_message": null,
+          "error_reason": null,
+          "executed": true,
+          "model_evidence": {
+            "digest": "a7a8aa35c79ed38e7e2646d1b4f531e5d3167949ac8bd3e4efc8bfd678b901d2",
+            "effective_usage": "non_commercial",
+            "model_id": "traverse.digits-onnx",
+            "rights": {
+              "attribution": "ONNX export of Traverse's digits MLP, trained on \"Optical Recognition of Handwritten Digits\" by E. Alpaydin and C. Kaynak, UCI Machine Learning Repository, https://doi.org/10.24432/C50P49 (CC BY 4.0); packaged on the Traverse ONNX runner guest",
+              "commercial_use": "allowed",
+              "derivation": {
+                "kind": "converted",
+                "source_commercial_use": "allowed",
+                "source_digest": "c16f5e4d2b901067512812fa821f540fc8b5770845c133d608e30f8d61fd5efc",
+                "source_license_id": "CC-BY-4.0",
+                "source_url": "https://github.com/traverse-framework/traverse/blob/main/fixtures/onnx/digits-mlp-1.0.0.onnx"
+              },
+              "license_id": "CC-BY-4.0",
+              "redistribution": "Redistribution permitted under CC BY 4.0 with the attribution above; signed with the test-only key (no production trust)",
+              "source_url": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits"
+            },
+            "status": "active",
+            "version": "1.0.0"
+          },
+          "ms": 19,
+          "package_status": "active",
+          "score_millis": 999,
+          "status": "ok",
+          "step": 1,
+          "tensor_bytes": 56,
+          "tensor_matches_signed_vector": true,
+          "tensor_sha256": "4c6e6fda454d9269a597d6869f291fbc2db5ac3305d0a550b73f43c1eaaab81d"
+        },
+        {
+          "capability": "classification/classification.outcome-resolve@1.1.0",
+          "executed": true,
+          "ms": 4,
+          "output_sha256": "610687ab3f1ddd78f086f0a5b2aa138a3fea11dfb3705c186892f7497494962d",
+          "reason": "score_meets_policy",
+          "state": "provisional",
+          "status": "ok",
+          "step": 2
+        },
+        {
+          "capability": "core/core.authorize@1.2.0",
+          "decision": "allow",
+          "executed": true,
+          "matched_rule": "auto-deposit-within-limit",
+          "ms": 22,
+          "obligations": [
+            {
+              "metadata": {
+                "days": 90
+              },
+              "severity": "required",
+              "type": "retain_cheque_image"
+            }
+          ],
+          "output_sha256": "6e4cf506cafed5af41cb4f791c7fff43e7bfc29dac5c8a096d707bf8cca61fb4",
+          "resource_type": "cheque.within_limit",
+          "status": "ok",
+          "step": 3
+        },
+        {
+          "capability": "formatting/formatting.format-currency@1.2.0",
+          "executed": true,
+          "formatted": "$400.00",
+          "ms": 11,
+          "output_sha256": "5ee19f5cb80d11241e1d2d2cd462e4ac363fe8c0322eccf4ea36a8f9de0082a5",
+          "status": "ok",
+          "step": 4
+        }
+      ],
+      "steps_executed": 4,
+      "title": "Active model, within policy limit"
+    },
+    {
+      "amount_cad": 900,
+      "authorized": false,
+      "cheque_id": "chq-0900",
+      "downstream_invocations": 2,
+      "expected_outcome": "policy_denied",
+      "formatted_amount": null,
+      "id": "active-policy-denied",
+      "ms": 12,
+      "outcome": "policy_denied",
+      "passed": true,
+      "payee": "Golden Alpine Gear",
+      "requested_package_status": "active",
+      "steps": [
+        {
+          "capability": "model/model.execute@1.0.0",
+          "decoded_digit": 9,
+          "deprecation_warning": null,
+          "error_code": null,
+          "error_message": null,
+          "error_reason": null,
+          "executed": true,
+          "model_evidence": {
+            "digest": "a7a8aa35c79ed38e7e2646d1b4f531e5d3167949ac8bd3e4efc8bfd678b901d2",
+            "effective_usage": "non_commercial",
+            "model_id": "traverse.digits-onnx",
+            "rights": {
+              "attribution": "ONNX export of Traverse's digits MLP, trained on \"Optical Recognition of Handwritten Digits\" by E. Alpaydin and C. Kaynak, UCI Machine Learning Repository, https://doi.org/10.24432/C50P49 (CC BY 4.0); packaged on the Traverse ONNX runner guest",
+              "commercial_use": "allowed",
+              "derivation": {
+                "kind": "converted",
+                "source_commercial_use": "allowed",
+                "source_digest": "c16f5e4d2b901067512812fa821f540fc8b5770845c133d608e30f8d61fd5efc",
+                "source_license_id": "CC-BY-4.0",
+                "source_url": "https://github.com/traverse-framework/traverse/blob/main/fixtures/onnx/digits-mlp-1.0.0.onnx"
+              },
+              "license_id": "CC-BY-4.0",
+              "redistribution": "Redistribution permitted under CC BY 4.0 with the attribution above; signed with the test-only key (no production trust)",
+              "source_url": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits"
+            },
+            "status": "active",
+            "version": "1.0.0"
+          },
+          "ms": 12,
+          "package_status": "active",
+          "score_millis": 999,
+          "status": "ok",
+          "step": 1,
+          "tensor_bytes": 56,
+          "tensor_matches_signed_vector": true,
+          "tensor_sha256": "fdb4fa0ae6cd803caf8df6610ff301f64c1e9f520953bc94c2bb468b22bff430"
+        },
+        {
+          "capability": "classification/classification.outcome-resolve@1.1.0",
+          "executed": true,
+          "ms": 0,
+          "output_sha256": "21dfc599c28a4cb6f599f4685cc7813c8c2f100939784b7a4a96df055f637b93",
+          "reason": "score_meets_policy",
+          "state": "provisional",
+          "status": "ok",
+          "step": 2
+        },
+        {
+          "capability": "core/core.authorize@1.2.0",
+          "decision": "deny",
+          "executed": true,
+          "matched_rule": "deny-over-limit",
+          "ms": 0,
+          "obligations": [],
+          "output_sha256": "65d5286f479cbd2f5dda563ba24487e189394c8c0348aae5050fa372676c69f3",
+          "resource_type": "cheque.over_limit",
+          "status": "ok",
+          "step": 3
+        },
+        {
+          "capability": "formatting/formatting.format-currency@1.2.0",
+          "executed": false,
+          "ms": 0,
+          "status": "skipped",
+          "step": 4
+        }
+      ],
+      "steps_executed": 3,
+      "title": "Active model, over policy limit"
+    },
+    {
+      "amount_cad": 400,
+      "authorized": true,
+      "cheque_id": "chq-0400-dep",
+      "downstream_invocations": 3,
+      "expected_outcome": "approved_with_deprecation",
+      "formatted_amount": "$400.00",
+      "id": "deprecated-warned",
+      "ms": 14,
+      "outcome": "approved_with_deprecation",
+      "passed": true,
+      "payee": "Kicking Horse Ski Rentals",
+      "requested_package_status": "deprecated",
+      "steps": [
+        {
+          "capability": "model/model.execute@1.0.0",
+          "decoded_digit": 4,
+          "deprecation_warning": "superseded by traverse.digits-onnx@1.1.0; retire by 2027-01-31",
+          "error_code": null,
+          "error_message": null,
+          "error_reason": null,
+          "executed": true,
+          "model_evidence": {
+            "digest": "a7a8aa35c79ed38e7e2646d1b4f531e5d3167949ac8bd3e4efc8bfd678b901d2",
+            "effective_usage": "non_commercial",
+            "model_id": "traverse.digits-onnx",
+            "rights": {
+              "attribution": "ONNX export of Traverse's digits MLP, trained on \"Optical Recognition of Handwritten Digits\" by E. Alpaydin and C. Kaynak, UCI Machine Learning Repository, https://doi.org/10.24432/C50P49 (CC BY 4.0); packaged on the Traverse ONNX runner guest",
+              "commercial_use": "allowed",
+              "derivation": {
+                "kind": "converted",
+                "source_commercial_use": "allowed",
+                "source_digest": "c16f5e4d2b901067512812fa821f540fc8b5770845c133d608e30f8d61fd5efc",
+                "source_license_id": "CC-BY-4.0",
+                "source_url": "https://github.com/traverse-framework/traverse/blob/main/fixtures/onnx/digits-mlp-1.0.0.onnx"
+              },
+              "license_id": "CC-BY-4.0",
+              "redistribution": "Redistribution permitted under CC BY 4.0 with the attribution above; signed with the test-only key (no production trust)",
+              "source_url": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits"
+            },
+            "status": "deprecated",
+            "status_reason": "superseded by traverse.digits-onnx@1.1.0; retire by 2027-01-31",
+            "version": "1.0.0"
+          },
+          "ms": 13,
+          "package_status": "deprecated",
+          "score_millis": 999,
+          "status": "ok",
+          "step": 1,
+          "tensor_bytes": 56,
+          "tensor_matches_signed_vector": true,
+          "tensor_sha256": "4c6e6fda454d9269a597d6869f291fbc2db5ac3305d0a550b73f43c1eaaab81d"
+        },
+        {
+          "capability": "classification/classification.outcome-resolve@1.1.0",
+          "executed": true,
+          "ms": 0,
+          "output_sha256": "e557e7e78f18073d4ffe3b8a742ba246f784f61e848fd81da48c6e21862248f3",
+          "reason": "score_meets_policy",
+          "state": "provisional",
+          "status": "ok",
+          "step": 2
+        },
+        {
+          "capability": "core/core.authorize@1.2.0",
+          "decision": "allow",
+          "executed": true,
+          "matched_rule": "auto-deposit-within-limit",
+          "ms": 0,
+          "obligations": [
+            {
+              "metadata": {
+                "days": 90
+              },
+              "severity": "required",
+              "type": "retain_cheque_image"
+            }
+          ],
+          "output_sha256": "6e4cf506cafed5af41cb4f791c7fff43e7bfc29dac5c8a096d707bf8cca61fb4",
+          "resource_type": "cheque.within_limit",
+          "status": "ok",
+          "step": 3
+        },
+        {
+          "capability": "formatting/formatting.format-currency@1.2.0",
+          "executed": true,
+          "formatted": "$400.00",
+          "ms": 0,
+          "output_sha256": "5ee19f5cb80d11241e1d2d2cd462e4ac363fe8c0322eccf4ea36a8f9de0082a5",
+          "status": "ok",
+          "step": 4
+        }
+      ],
+      "steps_executed": 4,
+      "title": "Deprecated model, warning preserved"
+    },
+    {
+      "amount_cad": null,
+      "authorized": false,
+      "cheque_id": "chq-0400-rev",
+      "downstream_invocations": 0,
+      "expected_outcome": "killed_at_step1",
+      "formatted_amount": null,
+      "id": "revoked-kill-switch",
+      "ms": 10,
+      "outcome": "killed_at_step1",
+      "passed": true,
+      "payee": "Kicking Horse Ski Rentals",
+      "requested_package_status": "revoked",
+      "steps": [
+        {
+          "capability": "model/model.execute@1.0.0",
+          "decoded_digit": null,
+          "deprecation_warning": null,
+          "error_code": "model_unavailable",
+          "error_message": "the host package status map marks this package revoked",
+          "error_reason": "package_revoked",
+          "executed": true,
+          "model_evidence": null,
+          "ms": 10,
+          "package_status": "revoked",
+          "score_millis": null,
+          "status": "error",
+          "step": 1,
+          "tensor_bytes": 0,
+          "tensor_matches_signed_vector": false,
+          "tensor_sha256": null
+        },
+        {
+          "capability": "classification/classification.outcome-resolve@1.1.0",
+          "executed": false,
+          "ms": 0,
+          "status": "skipped",
+          "step": 2
+        },
+        {
+          "capability": "core/core.authorize@1.2.0",
+          "executed": false,
+          "ms": 0,
+          "status": "skipped",
+          "step": 3
+        },
+        {
+          "capability": "formatting/formatting.format-currency@1.2.0",
+          "executed": false,
+          "ms": 0,
+          "status": "skipped",
+          "step": 4
+        }
+      ],
+      "steps_executed": 1,
+      "title": "Revoked model, live kill switch"
+    }
+  ],
+  "sdk": "traverse-runtime@0.17.1"
+}

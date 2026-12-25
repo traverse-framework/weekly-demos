@@ -1,0 +1,14 @@
+[package]
+name = "one-workflow-native"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Native Rust host: published crates.io traverse-runtime 0.17.1 (ExactModelHostConnector +
+# ExactModelMediatedConnector + WasmExecutor) running the exact same 4 catalog WASM modules
+# and signed ONNX model package (traverse.digits-onnx@1.0.0).
+[dependencies]
+traverse-runtime = { version = "=0.17.1", features = ["wasmtime-executor"] }
+traverse-contracts = "=0.17.1"
+serde_json = "1"
+sha2 = "0.10"

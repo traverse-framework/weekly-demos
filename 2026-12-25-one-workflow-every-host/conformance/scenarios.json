@@ -1,0 +1,155 @@
+{
+  "workflow_id": "cheque-deposit-4step-v1",
+  "policy_limit_cad": 500,
+  "currency_code": "CAD",
+  "locale": "en-US",
+  "tenant": "northpeak-cu",
+  "read_policy": {
+    "version": "cheque-read-v1",
+    "minimum_score_millis": 950
+  },
+  "deposit_policy": {
+    "version": "mobile-deposit-v2",
+    "mode": "hybrid",
+    "default_effect": "deny",
+    "rules": [
+      {
+        "id": "tenant-isolation",
+        "effect": "deny",
+        "priority": 400,
+        "condition": {
+          "op": "neq",
+          "left": "principal.attributes.tenant_id",
+          "right": "resource.attributes.tenant_id"
+        }
+      },
+      {
+        "id": "deny-over-limit",
+        "effect": "deny",
+        "priority": 300,
+        "principal": {
+          "roles": [
+            "mobile_deposit"
+          ]
+        },
+        "action": [
+          "cheque.deposit"
+        ],
+        "resource": {
+          "type": "cheque.over_limit"
+        }
+      },
+      {
+        "id": "hold-low-confidence",
+        "effect": "deny",
+        "priority": 250,
+        "principal": {
+          "roles": [
+            "mobile_deposit"
+          ]
+        },
+        "action": [
+          "cheque.deposit"
+        ],
+        "resource": {
+          "type": "cheque.unknown"
+        }
+      },
+      {
+        "id": "auto-deposit-within-limit",
+        "effect": "allow",
+        "priority": 100,
+        "principal": {
+          "roles": [
+            "mobile_deposit"
+          ]
+        },
+        "action": [
+          "cheque.deposit"
+        ],
+        "resource": {
+          "type": "cheque.within_limit"
+        },
+        "obligations": [
+          {
+            "type": "retain_cheque_image",
+            "severity": "required",
+            "metadata": {
+              "days": 90
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "principal": {
+    "id": "mobile-deposit-app",
+    "roles": [
+      "mobile_deposit"
+    ],
+    "groups": [],
+    "attributes": {
+      "tenant_id": "northpeak-cu"
+    }
+  },
+  "capabilities": {
+    "step1": "model/model.execute@1.0.0",
+    "step2": "classification/classification.outcome-resolve@1.1.0",
+    "step3": "core/core.authorize@1.2.0",
+    "step4": "formatting/formatting.format-currency@1.2.0"
+  },
+  "scenarios": [
+    {
+      "id": "active-approved",
+      "title": "Active model, within policy limit",
+      "description": "Model status is active. Digit 4 resolves to $400 CAD (within $500 limit). All 4 capabilities execute and approve payout.",
+      "package_status": "active",
+      "status_reason": null,
+      "case_index": 4,
+      "cheque_id": "chq-0400",
+      "payee": "Kicking Horse Ski Rentals",
+      "multiplier": 100,
+      "expected_outcome": "approved",
+      "expected_steps_executed": 4
+    },
+    {
+      "id": "active-policy-denied",
+      "title": "Active model, over policy limit",
+      "description": "Model status is active. Digit 9 resolves to $900 CAD (exceeds $500 limit). Steps 1 and 2 succeed, Step 3 denies by business policy, Step 4 never runs.",
+      "package_status": "active",
+      "status_reason": null,
+      "case_index": 9,
+      "cheque_id": "chq-0900",
+      "payee": "Golden Alpine Gear",
+      "multiplier": 100,
+      "expected_outcome": "policy_denied",
+      "expected_steps_executed": 3
+    },
+    {
+      "id": "deprecated-warned",
+      "title": "Deprecated model, warning preserved",
+      "description": "Host flips model status map to deprecated with retirement notice. Step 1 executes with identical 56B tensor and deprecation evidence; Steps 2 to 4 complete with audit trail.",
+      "package_status": "deprecated",
+      "status_reason": "superseded by traverse.digits-onnx@1.1.0; retire by 2027-01-31",
+      "case_index": 4,
+      "cheque_id": "chq-0400-dep",
+      "payee": "Kicking Horse Ski Rentals",
+      "multiplier": 100,
+      "expected_outcome": "approved_with_deprecation",
+      "expected_steps_executed": 4
+    },
+    {
+      "id": "revoked-kill-switch",
+      "title": "Revoked model, live kill switch",
+      "description": "Host flips model status map to revoked. Step 1 fails closed immediately (package_revoked). Steps 2, 3, and 4 never execute (0 downstream calls).",
+      "package_status": "revoked",
+      "status_reason": "kill-switch: emergency model revocation (2026-12-25)",
+      "case_index": 4,
+      "cheque_id": "chq-0400-rev",
+      "payee": "Kicking Horse Ski Rentals",
+      "multiplier": 100,
+      "expected_outcome": "killed_at_step1",
+      "expected_steps_executed": 1
+    }
+  ]
+}

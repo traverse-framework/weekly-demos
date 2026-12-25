@@ -1,0 +1,92 @@
+{
+  "generated_at": "2026-12-25T22:30:13.430Z",
+  "traverse_version": "0.17.1",
+  "present_hosts": [
+    "node",
+    "deno",
+    "chromium",
+    "native",
+    "dotnet",
+    "mcp"
+  ],
+  "missing_hosts": [],
+  "capabilities": {
+    "step1": "model/model.execute@1.0.0",
+    "step2": "classification/classification.outcome-resolve@1.1.0",
+    "step3": "core/core.authorize@1.2.0",
+    "step4": "formatting/formatting.format-currency@1.2.0"
+  },
+  "scenarios": [
+    {
+      "id": "active-approved",
+      "title": "Active model, within policy limit",
+      "requested_package_status": "active",
+      "expected_outcome": "approved",
+      "tensor_sha256": "4c6e6fda454d9269a597d6869f291fbc2db5ac3305d0a550b73f43c1eaaab81d",
+      "tensor_match_across_model_hosts": true,
+      "step2_output_sha256": "610687ab3f1ddd78f086f0a5b2aa138a3fea11dfb3705c186892f7497494962d",
+      "step3_output_sha256": "6e4cf506cafed5af41cb4f791c7fff43e7bfc29dac5c8a096d707bf8cca61fb4",
+      "step4_output_sha256": "5ee19f5cb80d11241e1d2d2cd462e4ac363fe8c0322eccf4ea36a8f9de0082a5",
+      "downstream_hashes_match_all_hosts": true,
+      "observed_package_statuses": [
+        "active"
+      ],
+      "observed_error_reasons": [],
+      "full_model_hosts_passed": true
+    },
+    {
+      "id": "active-policy-denied",
+      "title": "Active model, over policy limit",
+      "requested_package_status": "active",
+      "expected_outcome": "policy_denied",
+      "tensor_sha256": "fdb4fa0ae6cd803caf8df6610ff301f64c1e9f520953bc94c2bb468b22bff430",
+      "tensor_match_across_model_hosts": true,
+      "step2_output_sha256": "21dfc599c28a4cb6f599f4685cc7813c8c2f100939784b7a4a96df055f637b93",
+      "step3_output_sha256": "65d5286f479cbd2f5dda563ba24487e189394c8c0348aae5050fa372676c69f3",
+      "step4_output_sha256": null,
+      "downstream_hashes_match_all_hosts": true,
+      "observed_package_statuses": [
+        "active"
+      ],
+      "observed_error_reasons": [],
+      "full_model_hosts_passed": true
+    },
+    {
+      "id": "deprecated-warned",
+      "title": "Deprecated model, warning preserved",
+      "requested_package_status": "deprecated",
+      "expected_outcome": "approved_with_deprecation",
+      "tensor_sha256": "4c6e6fda454d9269a597d6869f291fbc2db5ac3305d0a550b73f43c1eaaab81d",
+      "tensor_match_across_model_hosts": true,
+      "step2_output_sha256": "e557e7e78f18073d4ffe3b8a742ba246f784f61e848fd81da48c6e21862248f3",
+      "step3_output_sha256": "6e4cf506cafed5af41cb4f791c7fff43e7bfc29dac5c8a096d707bf8cca61fb4",
+      "step4_output_sha256": "5ee19f5cb80d11241e1d2d2cd462e4ac363fe8c0322eccf4ea36a8f9de0082a5",
+      "downstream_hashes_match_all_hosts": true,
+      "observed_package_statuses": [
+        "deprecated"
+      ],
+      "observed_error_reasons": [],
+      "full_model_hosts_passed": true
+    },
+    {
+      "id": "revoked-kill-switch",
+      "title": "Revoked model, live kill switch",
+      "requested_package_status": "revoked",
+      "expected_outcome": "killed_at_step1",
+      "tensor_sha256": null,
+      "tensor_match_across_model_hosts": true,
+      "step2_output_sha256": null,
+      "step3_output_sha256": null,
+      "step4_output_sha256": null,
+      "downstream_hashes_match_all_hosts": true,
+      "observed_package_statuses": [
+        "revoked"
+      ],
+      "observed_error_reasons": [
+        "package_revoked"
+      ],
+      "full_model_hosts_passed": true
+    }
+  ],
+  "all_full_model_hosts_conformant": true
+}

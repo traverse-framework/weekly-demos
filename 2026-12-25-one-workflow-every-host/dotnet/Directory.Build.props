@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <BaseOutputPath>/tmp/one-workflow-dotnet/bin/</BaseOutputPath>
+    <BaseIntermediateOutputPath>/tmp/one-workflow-dotnet/obj/</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>

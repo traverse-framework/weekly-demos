@@ -1,0 +1,307 @@
+{
+  "host_id": "mcp",
+  "host": "traverse-mcp 0.17.1 (Mode A JSON-RPC stdio)",
+  "sdk": "traverse-mcp@0.17.1",
+  "platform": "mcp-stdio",
+  "architecture_note": "traverse-mcp 0.17.1 Mode A executes stateless catalog capabilities (Steps 2, 3, 4) natively over JSON-RPC stdio with byte-identical outputs, and fails closed on Step 1 (model/model.execute@1.0.0) because it does not yet wire the mediated traverse.model-runtime@2.3.0 connector.",
+  "model_pin": {
+    "model_id": "traverse.digits-onnx",
+    "version": "1.0.0",
+    "digest": "a7a8aa35c79ed38e7e2646d1b4f531e5d3167949ac8bd3e4efc8bfd678b901d2",
+    "offline_allowed": true,
+    "target": "wasm-cpu",
+    "rights": {
+      "license_id": "CC-BY-4.0",
+      "commercial_use": "allowed"
+    },
+    "key_id": "ed25519:455dffb093163d8439b544cc4f0ea79e33a07b20594c4739a8bbb4c0819d2d67"
+  },
+  "capabilities": {
+    "step1": "model/model.execute@1.0.0",
+    "step2": "classification/classification.outcome-resolve@1.1.0",
+    "step3": "core/core.authorize@1.2.0",
+    "step4": "formatting/formatting.format-currency@1.2.0"
+  },
+  "scenarios": [
+    {
+      "id": "active-approved",
+      "title": "Active model, within policy limit",
+      "requested_package_status": "active",
+      "cheque_id": "chq-0400",
+      "payee": "Kicking Horse Ski Rentals",
+      "amount_cad": 400,
+      "authorized": true,
+      "formatted_amount": "$400.00",
+      "outcome": "step1_blocked_downstream_ok",
+      "expected_outcome": "approved",
+      "passed": false,
+      "step1_failed_closed": true,
+      "downstream_stateless_verified": true,
+      "steps_executed": 4,
+      "downstream_invocations": 3,
+      "ms": 75,
+      "steps": [
+        {
+          "step": 1,
+          "capability": "model/model.execute@1.0.0",
+          "executed": true,
+          "status": "error",
+          "ms": 6,
+          "tensor_bytes": 0,
+          "tensor_sha256": null,
+          "tensor_matches_signed_vector": false,
+          "decoded_digit": null,
+          "score_millis": null,
+          "model_evidence": null,
+          "package_status": "active",
+          "deprecation_warning": null,
+          "error_code": "registry_registration_failed",
+          "error_reason": "registry_registration_failed",
+          "error_message": "missing_required_connector: traverse.model-runtime 2.3.0"
+        },
+        {
+          "step": 2,
+          "capability": "classification/classification.outcome-resolve@1.1.0",
+          "executed": true,
+          "status": "ok",
+          "ms": 15,
+          "state": "provisional",
+          "reason": "score_meets_policy",
+          "output_sha256": "610687ab3f1ddd78f086f0a5b2aa138a3fea11dfb3705c186892f7497494962d"
+        },
+        {
+          "step": 3,
+          "capability": "core/core.authorize@1.2.0",
+          "executed": true,
+          "status": "ok",
+          "ms": 36,
+          "resource_type": "cheque.within_limit",
+          "decision": "allow",
+          "matched_rule": "auto-deposit-within-limit",
+          "obligations": [
+            {
+              "metadata": {
+                "days": 90
+              },
+              "severity": "required",
+              "type": "retain_cheque_image"
+            }
+          ],
+          "output_sha256": "6e4cf506cafed5af41cb4f791c7fff43e7bfc29dac5c8a096d707bf8cca61fb4"
+        },
+        {
+          "step": 4,
+          "capability": "formatting/formatting.format-currency@1.2.0",
+          "executed": true,
+          "status": "ok",
+          "ms": 22,
+          "formatted": "$400.00",
+          "output_sha256": "5ee19f5cb80d11241e1d2d2cd462e4ac363fe8c0322eccf4ea36a8f9de0082a5"
+        }
+      ]
+    },
+    {
+      "id": "active-policy-denied",
+      "title": "Active model, over policy limit",
+      "requested_package_status": "active",
+      "cheque_id": "chq-0900",
+      "payee": "Golden Alpine Gear",
+      "amount_cad": 900,
+      "authorized": false,
+      "formatted_amount": null,
+      "outcome": "step1_blocked_downstream_ok",
+      "expected_outcome": "policy_denied",
+      "passed": false,
+      "step1_failed_closed": true,
+      "downstream_stateless_verified": true,
+      "steps_executed": 3,
+      "downstream_invocations": 2,
+      "ms": 49,
+      "steps": [
+        {
+          "step": 1,
+          "capability": "model/model.execute@1.0.0",
+          "executed": true,
+          "status": "error",
+          "ms": 6,
+          "tensor_bytes": 0,
+          "tensor_sha256": null,
+          "tensor_matches_signed_vector": false,
+          "decoded_digit": null,
+          "score_millis": null,
+          "model_evidence": null,
+          "package_status": "active",
+          "deprecation_warning": null,
+          "error_code": "registry_registration_failed",
+          "error_reason": "registry_registration_failed",
+          "error_message": "missing_required_connector: traverse.model-runtime 2.3.0"
+        },
+        {
+          "step": 2,
+          "capability": "classification/classification.outcome-resolve@1.1.0",
+          "executed": true,
+          "status": "ok",
+          "ms": 13,
+          "state": "provisional",
+          "reason": "score_meets_policy",
+          "output_sha256": "21dfc599c28a4cb6f599f4685cc7813c8c2f100939784b7a4a96df055f637b93"
+        },
+        {
+          "step": 3,
+          "capability": "core/core.authorize@1.2.0",
+          "executed": true,
+          "status": "ok",
+          "ms": 35,
+          "resource_type": "cheque.over_limit",
+          "decision": "deny",
+          "matched_rule": "deny-over-limit",
+          "obligations": [],
+          "output_sha256": "65d5286f479cbd2f5dda563ba24487e189394c8c0348aae5050fa372676c69f3"
+        },
+        {
+          "step": 4,
+          "capability": "formatting/formatting.format-currency@1.2.0",
+          "executed": false,
+          "status": "skipped",
+          "ms": 0
+        }
+      ]
+    },
+    {
+      "id": "deprecated-warned",
+      "title": "Deprecated model, warning preserved",
+      "requested_package_status": "deprecated",
+      "cheque_id": "chq-0400-dep",
+      "payee": "Kicking Horse Ski Rentals",
+      "amount_cad": 400,
+      "authorized": true,
+      "formatted_amount": "$400.00",
+      "outcome": "step1_blocked_downstream_ok",
+      "expected_outcome": "approved_with_deprecation",
+      "passed": false,
+      "step1_failed_closed": true,
+      "downstream_stateless_verified": true,
+      "steps_executed": 4,
+      "downstream_invocations": 3,
+      "ms": 71,
+      "steps": [
+        {
+          "step": 1,
+          "capability": "model/model.execute@1.0.0",
+          "executed": true,
+          "status": "error",
+          "ms": 6,
+          "tensor_bytes": 0,
+          "tensor_sha256": null,
+          "tensor_matches_signed_vector": false,
+          "decoded_digit": null,
+          "score_millis": null,
+          "model_evidence": null,
+          "package_status": "deprecated",
+          "deprecation_warning": null,
+          "error_code": "registry_registration_failed",
+          "error_reason": "registry_registration_failed",
+          "error_message": "missing_required_connector: traverse.model-runtime 2.3.0"
+        },
+        {
+          "step": 2,
+          "capability": "classification/classification.outcome-resolve@1.1.0",
+          "executed": true,
+          "status": "ok",
+          "ms": 13,
+          "state": "provisional",
+          "reason": "score_meets_policy",
+          "output_sha256": "e557e7e78f18073d4ffe3b8a742ba246f784f61e848fd81da48c6e21862248f3"
+        },
+        {
+          "step": 3,
+          "capability": "core/core.authorize@1.2.0",
+          "executed": true,
+          "status": "ok",
+          "ms": 36,
+          "resource_type": "cheque.within_limit",
+          "decision": "allow",
+          "matched_rule": "auto-deposit-within-limit",
+          "obligations": [
+            {
+              "metadata": {
+                "days": 90
+              },
+              "severity": "required",
+              "type": "retain_cheque_image"
+            }
+          ],
+          "output_sha256": "6e4cf506cafed5af41cb4f791c7fff43e7bfc29dac5c8a096d707bf8cca61fb4"
+        },
+        {
+          "step": 4,
+          "capability": "formatting/formatting.format-currency@1.2.0",
+          "executed": true,
+          "status": "ok",
+          "ms": 22,
+          "formatted": "$400.00",
+          "output_sha256": "5ee19f5cb80d11241e1d2d2cd462e4ac363fe8c0322eccf4ea36a8f9de0082a5"
+        }
+      ]
+    },
+    {
+      "id": "revoked-kill-switch",
+      "title": "Revoked model, live kill switch",
+      "requested_package_status": "revoked",
+      "cheque_id": "chq-0400-rev",
+      "payee": "Kicking Horse Ski Rentals",
+      "amount_cad": null,
+      "authorized": false,
+      "formatted_amount": null,
+      "outcome": "failed_closed_no_model_connector",
+      "expected_outcome": "killed_at_step1",
+      "passed": false,
+      "step1_failed_closed": true,
+      "downstream_stateless_verified": false,
+      "steps_executed": 1,
+      "downstream_invocations": 0,
+      "ms": 0,
+      "steps": [
+        {
+          "step": 1,
+          "capability": "model/model.execute@1.0.0",
+          "executed": true,
+          "status": "error",
+          "ms": 6,
+          "tensor_bytes": 0,
+          "tensor_sha256": null,
+          "tensor_matches_signed_vector": false,
+          "decoded_digit": null,
+          "score_millis": null,
+          "model_evidence": null,
+          "package_status": "revoked",
+          "deprecation_warning": null,
+          "error_code": "registry_registration_failed",
+          "error_reason": "registry_registration_failed",
+          "error_message": "missing_required_connector: traverse.model-runtime 2.3.0"
+        },
+        {
+          "step": 2,
+          "capability": "classification/classification.outcome-resolve@1.1.0",
+          "executed": false,
+          "status": "skipped",
+          "ms": 0
+        },
+        {
+          "step": 3,
+          "capability": "core/core.authorize@1.2.0",
+          "executed": false,
+          "status": "skipped",
+          "ms": 0
+        },
+        {
+          "step": 4,
+          "capability": "formatting/formatting.format-currency@1.2.0",
+          "executed": false,
+          "status": "skipped",
+          "ms": 0
+        }
+      ]
+    }
+  ]
+}

@@ -10,11 +10,13 @@ Links point into dated folders under this repo.
 
 ### Composition
 
+- [2026-12-25-one-workflow-every-host](2026-12-25-one-workflow-every-host/): one 4-step cheque-deposit workflow (`model.execute`, confidence policy, `core.authorize`, currency format) run as the same 4 catalog WASM capabilities and signed `traverse.digits-onnx@1.0.0` model on Node 24, Deno 2.9, live Chromium, Native Rust, .NET 8 and `traverse-mcp`, with a live model kill switch. All 5 model-capable hosts return bit-identical 56-byte ONNX tensors, Steps 2 to 4 give identical `output_sha256` digests across all 6 hosts, and a revoked model stops at Step 1 with 0 downstream calls (Traverse v0.17.1). Static report: [`docs/report.html`](2026-12-25-one-workflow-every-host/docs/report.html).
 - [2026-11-27-handwritten-cheque](2026-11-27-handwritten-cheque/): four catalog capabilities run as one governed chain; a misread cheque is held for a human (Traverse v0.17.1). Blog: [handwritten-cheque](https://traverse-framework.com/blog/handwritten-cheque.html).
 
 ### Governed model execution (`model.execute`)
 
 
+- [2026-12-25-one-workflow-every-host](2026-12-25-one-workflow-every-host/): the host status map for the signed ONNX package flips from `active` to `deprecated` to `revoked` on a live host. Deprecated runs keep `model_evidence.status = "deprecated"` and the retirement reason; revoked runs fail closed at Step 1 with `model_unavailable` / `package_revoked` on all 5 model-capable hosts (v0.17.1, Spec 138).
 - [2026-12-18-same-model-same-refusal](2026-12-18-same-model-same-refusal/): 12 supply-chain, governance, contract and lifecycle mistakes plus 2 valid controls on catalog `model/model.execute@1.0.0` with the signed `traverse.digits-onnx@1.0.0` package, across Node 24, Deno 2.9, Chromium, Native Rust, .NET 8 and `traverse-mcp`. No host fails open (0 of 84 cells), 68 of 84 cells match Spec 138 exactly, and all 5 model-capable hosts return bit-identical 56-byte output tensors (Traverse v0.17.1, Spec 138). Static report: [`docs/report.html`](2026-12-18-same-model-same-refusal/docs/report.html).
 - [2026-11-27-handwritten-cheque](2026-11-27-handwritten-cheque/): signed digits model plus confidence policy, `core.authorize`, and currency format; the $25 misread (model says $19) is held (Traverse v0.17.1).
 - [2026-11-06-product-path-model-execute](2026-11-06-product-path-model-execute/) — Oct 16 red badge closed: catalog `model/model.execute@1.0.0` runs on **published** `BundleEmbedder.activateMediatedConnector` + `submitAsync` (Browser UI + Node + HTTP loader); freestyle refusals identical; Traverse v0.16.2 / `runtime-wasm-v0.16.2`. Blog: [product-path-model-execute](https://traverse-framework.com/blog/product-path-model-execute.html).
@@ -22,6 +24,7 @@ Links point into dated folders under this repo.
 
 ### Signed exact-ref models (Spec 138)
 
+- [2026-12-25-one-workflow-every-host](2026-12-25-one-workflow-every-host/): Spec 138 model lifecycle inside a composed workflow. Deprecation evidence is preserved and revocation stops the pipeline before any downstream capability runs (v0.17.1).
 - [2026-12-18-same-model-same-refusal](2026-12-18-same-model-same-refusal/): Spec 138 governed ONNX execution graded case by case against the contract on 6 hosts. Supply-chain mistakes (`pin_mismatch`, `digest_mismatch`, `key_untrusted`, `signature_invalid`) and governance mistakes (`package_revoked`, `usage_undeclared`, `rights_mismatch`) fail closed on every host (v0.17.1).
 - [2026-10-09-agent-mcp-exact-ref](2026-10-09-agent-mcp-exact-ref/) — Same `digits-mlp-1.0.0` via Browser + Node + MCP-shaped agent façade; tamper → `digest_mismatch`, empty trust → `key_untrusted`, rights lie → `rights_mismatch`. Blog: [agent-mcp-exact-ref](https://traverse-framework.com/blog/agent-mcp-exact-ref.html).
 - [2026-10-02-signed-exact-ref](2026-10-02-signed-exact-ref/) — `digits-mlp-1.0.0` signed package; Browser+Node bit-identical; tamper → `digest_mismatch`. Blog: [signed-exact-ref-digits](https://traverse-framework.com/blog/signed-exact-ref-digits.html).
@@ -65,6 +68,7 @@ Links point into dated folders under this repo.
 
 ### Multi-host / same-bytes
 
+- [2026-12-25-one-workflow-every-host](2026-12-25-one-workflow-every-host/): 4 workflow scenarios on 6 hosts (Node 24, Deno 2.9, live Chromium, Native Rust, .NET 8, `traverse-mcp`); bit-identical 56-byte tensors on the 5 model-capable hosts and identical Step 2 to 4 output digests on all 6 (v0.17.1).
 - [2026-12-18-same-model-same-refusal](2026-12-18-same-model-same-refusal/): 14 model cases on 6 hosts (Node 24, Deno 2.9, Chromium, Native Rust, .NET 8, `traverse-mcp`), 84 cells graded against Spec 138, never against another host; 0 fail open, and the 5 model-capable hosts agree bit for bit on both control outputs (v0.17.1).
 - [2026-12-04-one-lifecycle-every-host](2026-12-04-one-lifecycle-every-host/): 11 compatible-lifecycle steps identical on Node, Deno, headless Chromium, native Rust (two postures) and .NET 8; first .NET and native-embedder week (v0.17.1).
 - [2026-11-27-handwritten-cheque](2026-11-27-handwritten-cheque/): 4-capability chain identical step by step on Node, Deno, and headless Chromium; native traverse-mcp 0.17.1 matches all 9 policy-step digests.
@@ -83,6 +87,7 @@ Links point into dated folders under this repo.
 ### `model/model.execute@1.0.0`
 
 
+- [2026-12-25-one-workflow-every-host](2026-12-25-one-workflow-every-host/): first step of a 4-capability workflow, with deprecation evidence and a revoked kill switch across 6 hosts (v0.17.1).
 - [2026-12-18-same-model-same-refusal](2026-12-18-same-model-same-refusal/): governed ONNX model refusals across 6 hosts, 0 of 84 fail open (v0.17.1).
 - [2026-11-27-handwritten-cheque](2026-11-27-handwritten-cheque/): signed digits package, one run per digit, in a four-capability deposit chain. Blog: [handwritten-cheque](https://traverse-framework.com/blog/handwritten-cheque.html).
 - [2026-11-06-product-path-model-execute](2026-11-06-product-path-model-execute/) — Published product path (no Spec 104 glue). Blog: [product-path-model-execute](https://traverse-framework.com/blog/product-path-model-execute.html).
@@ -95,14 +100,17 @@ Links point into dated folders under this repo.
 
 ### `classification/classification.outcome-resolve@1.1.0`
 
+- [2026-12-25-one-workflow-every-host](2026-12-25-one-workflow-every-host/): Step 2 of the composed workflow, checking digit confidence against the 950 per mille floor (v0.17.1).
 - [2026-11-27-handwritten-cheque](2026-11-27-handwritten-cheque/): marks each digit read confident or unsure under a 950 per mille floor. Blog: [handwritten-cheque](https://traverse-framework.com/blog/handwritten-cheque.html).
 
 ### `formatting/formatting.format-currency@1.2.0`
 
+- [2026-12-25-one-workflow-every-host](2026-12-25-one-workflow-every-host/): Step 4 of the composed workflow, formatting the approved $400.00 CAD payout; skipped when policy denies or the model is revoked (v0.17.1).
 - [2026-11-27-handwritten-cheque](2026-11-27-handwritten-cheque/): formats the deposited or held amount the customer sees. Blog: [handwritten-cheque](https://traverse-framework.com/blog/handwritten-cheque.html).
 
 ### `core.authorize@1.2.0`
 
+- [2026-12-25-one-workflow-every-host](2026-12-25-one-workflow-every-host/): Step 3 of the composed workflow, allowing the $400 deposit and denying the $900 deposit over the $500 limit with `deny-over-limit` (v0.17.1).
 - [2026-11-27-handwritten-cheque](2026-11-27-handwritten-cheque/): allows or holds a mobile deposit from the combined read state after the signed model and confidence policy. Blog: [handwritten-cheque](https://traverse-framework.com/blog/handwritten-cheque.html).
 - [2026-10-30-hash-converges](2026-10-30-hash-converges/) — One audit fingerprint on every host (traverse#1722 closed on main); `traverse-mcp sync`; five typed MCP refusals. Blog: [hash-converges](https://traverse-framework.com/blog/hash-converges.html).
 - [2026-10-23-agent-mcp](2026-10-23-agent-mcp/) — Real `traverse-mcp` 0.15.0 as the agent host; five typed MCP refusals; cross-host `policy_hash` finding. Blog: [agent-mcp-real-server](https://traverse-framework.com/blog/agent-mcp-real-server.html).
@@ -113,6 +121,7 @@ Links point into dated folders under this repo.
 
 ## By date
 
+- **2026-12-25** [`2026-12-25-one-workflow-every-host`](./2026-12-25-one-workflow-every-host/): one 4-step composed workflow on 6 hosts with a live model kill switch; bit-identical 56-byte tensors on the 5 model-capable hosts, 0 downstream calls on revoke (v0.17.1).
 - **2026-12-18** [`2026-12-18-same-model-same-refusal`](./2026-12-18-same-model-same-refusal/): same signed model, same refusals across 6 hosts; 12 mistakes plus 2 controls, 0 of 84 fail open, 68 of 84 exact (v0.17.1).
 - **2026-12-04** [`2026-12-04-one-lifecycle-every-host`](./2026-12-04-one-lifecycle-every-host/): one compatible lifecycle, same ids, events and codes on Node, Deno, Chromium, native Rust and .NET (v0.17.1).
 - **2026-11-27** [`2026-11-27-handwritten-cheque`](./2026-11-27-handwritten-cheque/): handwritten cheque, signed model plus policy chain, misread held (v0.17.1).
@@ -147,5 +156,6 @@ Links point into dated folders under this repo.
 | 2026-11-27 | [2026-11-27-handwritten-cheque](2026-11-27-handwritten-cheque/) | composition, model-execute, core.authorize, classification.outcome-resolve, format-currency, signed-exact-ref, multi-host, deno, node, browser-embedder, traverse-mcp, native, fail-closed, onnx |
 | 2026-12-04 | [2026-12-04-one-lifecycle-every-host](2026-12-04-one-lifecycle-every-host/) | compatible-lifecycle, kill, cancellation, multi-host, same-bytes, runtime.wasm, browser-embedder, deno, node, native, rust-embedder, dotnet, canonical-json, fail-closed |
 | 2026-12-18 | [2026-12-18-same-model-same-refusal](2026-12-18-same-model-same-refusal/) | model-execute, catalog, signed-exact-ref, spec-138, onnx, fail-closed, multi-host, same-bytes, browser-embedder, deno, node, native, rust-embedder, dotnet, traverse-mcp, kill-switch |
+| 2026-12-25 | [2026-12-25-one-workflow-every-host](2026-12-25-one-workflow-every-host/) | composition, model-execute, kill-switch, model-lifecycle, deprecation, revocation, core.authorize, classification.outcome-resolve, format-currency, signed-exact-ref, spec-138, multi-host, same-bytes, browser-embedder, deno, node, native, rust-embedder, dotnet, traverse-mcp, fail-closed, onnx |
 
 Full week table (with blog links): [README.md](README.md).

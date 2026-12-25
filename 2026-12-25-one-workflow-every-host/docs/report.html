@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Traverse v0.17.1 Proof Report: One Workflow, Every Host</title>
+<style>
+  :root { --bg:#0b1020; --panel:#121a2e; --border:#243150; --text:#e8eefc; --muted:#9fb0d0; --ok:#22c55e; --warn:#f59e0b; --deny:#fb7185; --kill:#ef4444; --accent:#38bdf8; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:28px; font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); }
+  .wrap { max-width:1180px; margin:0 auto; }
+  h1 { margin:0 0 8px; font-size:28px; letter-spacing:-0.02em; }
+  h2 { margin:28px 0 12px; font-size:18px; color:var(--accent); }
+  .sub { color:var(--muted); margin:0 0 20px; }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:20px; }
+  .kpi { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:14px; }
+  .kpi-val { font-size:22px; font-weight:700; }
+  .kpi-lbl { font-size:12px; color:var(--muted); margin-top:4px; }
+  table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+  th, td { padding:10px 12px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+  thead th { background:#16203a; font-size:12px; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
+  .host-name { font-weight:700; }
+  .host-sdk { font-size:11px; color:var(--muted); font-weight:400; }
+  .cell-sub { font-size:11px; color:var(--muted); margin-top:4px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; font-weight:600; }
+  .pill.ok { background:rgba(34,197,94,0.16); color:#86efac; border:1px solid rgba(34,197,94,0.35); }
+  .pill.warn { background:rgba(245,158,11,0.16); color:#fde68a; border:1px solid rgba(245,158,11,0.35); }
+  .pill.deny { background:rgba(251,113,133,0.16); color:#fda4af; border:1px solid rgba(251,113,133,0.35); }
+  .pill.kill { background:rgba(239,68,68,0.2); color:#fca5a5; border:1px solid rgba(239,68,68,0.45); }
+  .pill.pending { background:rgba(159,176,208,0.12); color:var(--muted); border:1px solid var(--border); }
+  .trace-card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; }
+  .trace-head { display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap; }
+  .trace-meta { font-size:12px; color:var(--muted); }
+  .trace-desc { margin:6px 0 10px; color:var(--muted); font-size:13px; }
+  .step-row { display:grid; grid-template-columns:72px 320px 1fr; gap:10px; padding:6px 10px; border-radius:6px; margin-top:4px; font-size:12px; align-items:center; }
+  .step-ok { background:rgba(34,197,94,0.08); border-left:3px solid var(--ok); }
+  .step-err { background:rgba(239,68,68,0.12); border-left:3px solid var(--kill); }
+  .step-skipped { background:rgba(159,176,208,0.06); border-left:3px solid #475569; color:var(--muted); }
+  .step-num { font-weight:700; }
+  .step-cap { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .gaps { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:14px 18px; color:var(--muted); }
+  .gaps li { margin:6px 0; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>One Workflow, Every Host: Traverse v0.17.1 Conformance Report</h1>
+  <p class="sub">Same 4 published catalog WASM capabilities + same signed ONNX model (<code>traverse.digits-onnx@1.0.0</code>) with a live model kill switch. Generated 2026-12-25T22:30:13.430Z.</p>
+  <div class="kpis">
+    <div class="kpi"><div class="kpi-val">6/6</div><div class="kpi-lbl">Hosts with live proof JSON</div></div>
+    <div class="kpi"><div class="kpi-val">4/4</div><div class="kpi-lbl">Deterministic scenarios verified</div></div>
+    <div class="kpi"><div class="kpi-val">56 bytes</div><div class="kpi-lbl">Byte-identical ONNX output tensor</div></div>
+    <div class="kpi"><div class="kpi-val">0 calls</div><div class="kpi-lbl">Downstream invocations on revoked kill switch</div></div>
+  </div>
+  <h2>6-Host x 4-Scenario Conformance Matrix</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Host / SDK</th>
+        <th>1. active-approved</th>
+        <th>2. active-policy-denied</th>
+        <th>3. deprecated-warned</th>
+        <th>4. revoked-kill-switch</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th class="host-col"><div class="host-name">Node</div><div class="host-sdk">traverse-embedder-web@0.17.1</div></th><td><span class="pill ok">Approved ($400.00)</span><div class="cell-sub">56B 4c6e6fda45 | 4/4 steps</div></td><td><span class="pill deny">Policy Denied (0 payout)</span><div class="cell-sub">56B fdb4fa0ae6 | 3/4 steps</div></td><td><span class="pill warn">Approved + Deprecated</span><div class="cell-sub">56B 4c6e6fda45 | 4/4 steps</div></td><td><span class="pill kill">Killed at Step 1 (0 downstream)</span><div class="cell-sub">package_revoked | 0 downstream</div></td></tr>
+<tr><th class="host-col"><div class="host-name">Deno</div><div class="host-sdk">traverse-embedder-web@0.17.1</div></th><td><span class="pill ok">Approved ($400.00)</span><div class="cell-sub">56B 4c6e6fda45 | 4/4 steps</div></td><td><span class="pill deny">Policy Denied (0 payout)</span><div class="cell-sub">56B fdb4fa0ae6 | 3/4 steps</div></td><td><span class="pill warn">Approved + Deprecated</span><div class="cell-sub">56B 4c6e6fda45 | 4/4 steps</div></td><td><span class="pill kill">Killed at Step 1 (0 downstream)</span><div class="cell-sub">package_revoked | 0 downstream</div></td></tr>
+<tr><th class="host-col"><div class="host-name">Chromium</div><div class="host-sdk">traverse-embedder-web@0.17.1</div></th><td><span class="pill ok">Approved ($400.00)</span><div class="cell-sub">56B 4c6e6fda45 | 4/4 steps</div></td><td><span class="pill deny">Policy Denied (0 payout)</span><div class="cell-sub">56B fdb4fa0ae6 | 3/4 steps</div></td><td><span class="pill warn">Approved + Deprecated</span><div class="cell-sub">56B 4c6e6fda45 | 4/4 steps</div></td><td><span class="pill kill">Killed at Step 1 (0 downstream)</span><div class="cell-sub">package_revoked | 0 downstream</div></td></tr>
+<tr><th class="host-col"><div class="host-name">Native Rust</div><div class="host-sdk">traverse-runtime@0.17.1</div></th><td><span class="pill ok">Approved ($400.00)</span><div class="cell-sub">56B 4c6e6fda45 | 4/4 steps</div></td><td><span class="pill deny">Policy Denied (0 payout)</span><div class="cell-sub">56B fdb4fa0ae6 | 3/4 steps</div></td><td><span class="pill warn">Approved + Deprecated</span><div class="cell-sub">56B 4c6e6fda45 | 4/4 steps</div></td><td><span class="pill kill">Killed at Step 1 (0 downstream)</span><div class="cell-sub">package_revoked | 0 downstream</div></td></tr>
+<tr><th class="host-col"><div class="host-name">.NET 8</div><div class="host-sdk">TraverseEmbedder@0.17.1</div></th><td><span class="pill ok">Approved ($400.00)</span><div class="cell-sub">56B 4c6e6fda45 | 4/4 steps</div></td><td><span class="pill deny">Policy Denied (0 payout)</span><div class="cell-sub">56B fdb4fa0ae6 | 3/4 steps</div></td><td><span class="pill warn">Approved + Deprecated</span><div class="cell-sub">56B 4c6e6fda45 | 4/4 steps</div></td><td><span class="pill kill">Killed at Step 1 (0 downstream)</span><div class="cell-sub">package_revoked | 0 downstream</div></td></tr>
+<tr><th class="host-col"><div class="host-name">traverse-mcp</div><div class="host-sdk">traverse-mcp@0.17.1</div></th><td><span class="pill warn">Step 1 blocked / Steps 2-4 OK</span><div class="cell-sub">registry_registration_failed | 3 downstream</div></td><td><span class="pill warn">Step 1 blocked / Steps 2-4 OK</span><div class="cell-sub">registry_registration_failed | 2 downstream</div></td><td><span class="pill warn">Step 1 blocked / Steps 2-4 OK</span><div class="cell-sub">registry_registration_failed | 3 downstream</div></td><td><span class="pill warn">Fail-closed (no connector)</span><div class="cell-sub">registry_registration_failed | 0 downstream</div></td></tr>
+    </tbody>
+  </table>
+  <h2>Step-by-Step Execution Trace &amp; Blast-Radius Proof</h2>
+  <div class="trace-card">
+    <div class="trace-head">
+      <div><strong>active-approved</strong>: Active model, within policy limit</div>
+      <div class="trace-meta">Model status: <code>active</code> | Tensor match: <code>100%</code></div>
+    </div>
+    <p class="trace-desc">Model status is active. Digit 4 resolves to $400 CAD (within $500 limit). All 4 capabilities execute and approve payout.</p>
+    <div class="step-row step-ok"><span class="step-num">Step 1</span><span class="step-cap">model/model.execute@1.0.0</span><span class="step-detail">56B tensor sha256: 4c6e6fda454d9269... | digit=4 (999/1000) | status=active</span></div><div class="step-row step-ok"><span class="step-num">Step 2</span><span class="step-cap">classification/classification.outcome-resolve@1.1.0</span><span class="step-detail">state=provisional | sha256=610687ab3f1d</span></div><div class="step-row step-ok"><span class="step-num">Step 3</span><span class="step-cap">core/core.authorize@1.2.0</span><span class="step-detail">decision=allow | rule=auto-deposit-within-limit | resource=cheque.within_limit</span></div><div class="step-row step-ok"><span class="step-num">Step 4</span><span class="step-cap">formatting/formatting.format-currency@1.2.0</span><span class="step-detail">formatted=$400.00 | sha256=5ee19f5cb80d</span></div>
+  </div>
+<div class="trace-card">
+    <div class="trace-head">
+      <div><strong>active-policy-denied</strong>: Active model, over policy limit</div>
+      <div class="trace-meta">Model status: <code>active</code> | Tensor match: <code>100%</code></div>
+    </div>
+    <p class="trace-desc">Model status is active. Digit 9 resolves to $900 CAD (exceeds $500 limit). Steps 1 and 2 succeed, Step 3 denies by business policy, Step 4 never runs.</p>
+    <div class="step-row step-ok"><span class="step-num">Step 1</span><span class="step-cap">model/model.execute@1.0.0</span><span class="step-detail">56B tensor sha256: fdb4fa0ae6cd803c... | digit=9 (999/1000) | status=active</span></div><div class="step-row step-ok"><span class="step-num">Step 2</span><span class="step-cap">classification/classification.outcome-resolve@1.1.0</span><span class="step-detail">state=provisional | sha256=21dfc599c28a</span></div><div class="step-row step-ok"><span class="step-num">Step 3</span><span class="step-cap">core/core.authorize@1.2.0</span><span class="step-detail">decision=deny | rule=deny-over-limit | resource=cheque.over_limit</span></div><div class="step-row step-skipped"><span class="step-num">Step 4</span><span class="step-cap">formatting/formatting.format-currency@1.2.0</span><span class="step-detail">NOT EXECUTED (blast-radius contained)</span></div>
+  </div>
+<div class="trace-card">
+    <div class="trace-head">
+      <div><strong>deprecated-warned</strong>: Deprecated model, warning preserved</div>
+      <div class="trace-meta">Model status: <code>deprecated</code> | Tensor match: <code>100%</code></div>
+    </div>
+    <p class="trace-desc">Host flips model status map to deprecated with retirement notice. Step 1 executes with identical 56B tensor and deprecation evidence; Steps 2 to 4 complete with audit trail.</p>
+    <div class="step-row step-ok"><span class="step-num">Step 1</span><span class="step-cap">model/model.execute@1.0.0</span><span class="step-detail">56B tensor sha256: 4c6e6fda454d9269... | digit=4 (999/1000) | status=deprecated | warning: superseded by traverse.digits-onnx@1.1.0; retire by 2027-01-31</span></div><div class="step-row step-ok"><span class="step-num">Step 2</span><span class="step-cap">classification/classification.outcome-resolve@1.1.0</span><span class="step-detail">state=provisional | sha256=e557e7e78f18</span></div><div class="step-row step-ok"><span class="step-num">Step 3</span><span class="step-cap">core/core.authorize@1.2.0</span><span class="step-detail">decision=allow | rule=auto-deposit-within-limit | resource=cheque.within_limit</span></div><div class="step-row step-ok"><span class="step-num">Step 4</span><span class="step-cap">formatting/formatting.format-currency@1.2.0</span><span class="step-detail">formatted=$400.00 | sha256=5ee19f5cb80d</span></div>
+  </div>
+<div class="trace-card">
+    <div class="trace-head">
+      <div><strong>revoked-kill-switch</strong>: Revoked model, live kill switch</div>
+      <div class="trace-meta">Model status: <code>revoked</code> | Tensor match: <code>100%</code></div>
+    </div>
+    <p class="trace-desc">Host flips model status map to revoked. Step 1 fails closed immediately (package_revoked). Steps 2, 3, and 4 never execute (0 downstream calls).</p>
+    <div class="step-row step-err"><span class="step-num">Step 1</span><span class="step-cap">model/model.execute@1.0.0</span><span class="step-detail">FAILED CLOSED: code=model_unavailable, reason=package_revoked ("the host package status map marks this package revoked")</span></div><div class="step-row step-skipped"><span class="step-num">Step 2</span><span class="step-cap">classification/classification.outcome-resolve@1.1.0</span><span class="step-detail">NOT EXECUTED (blast-radius contained)</span></div><div class="step-row step-skipped"><span class="step-num">Step 3</span><span class="step-cap">core/core.authorize@1.2.0</span><span class="step-detail">NOT EXECUTED (blast-radius contained)</span></div><div class="step-row step-skipped"><span class="step-num">Step 4</span><span class="step-cap">formatting/formatting.format-currency@1.2.0</span><span class="step-detail">NOT EXECUTED (blast-radius contained)</span></div>
+  </div>
+  <h2>Honest Gaps (Traverse v0.17.1, verified 2026-12-25)</h2>
+  <ul class="gaps">
+    <li><strong>traverse-mcp v0.17.1 Mode A:</strong> Executes Steps 2, 3, and 4 natively over JSON-RPC stdio with byte-identical outputs, and fails closed on Step 1 (<code>registry_registration_failed: missing_required_connector: traverse.model-runtime 2.3.0</code>) because Mode A does not yet wire the mediated model-runtime connector.</li>
+    <li><strong>Native Rust (traverse-embedder@0.17.1):</strong> <code>BundleEmbedder</code> does not yet expose <code>activate_mediated_connector</code>. Native Rust therefore runs <code>traverse-runtime@0.17.1</code> <code>ExactModelHostConnector</code> + <code>ExactModelMediatedConnector</code> + <code>WasmExecutor</code> directly over the 4 catalog WASM modules.</li>
+    <li><strong>.NET 8 (TraverseEmbedder@0.17.1):</strong> Does not yet expose <code>BundleEmbedder.activateMediatedConnector</code> for catalog <code>model.execute</code> WASM guests. Step 1 executes on <code>ExactModelHost</code> (backed by native <code>libtraverse_dotnet_host.so</code>) while Steps 2 to 4 execute on <code>WasmtimeRuntimeBridge</code> over <code>runtime.wasm</code>.</li>
+    <li><strong>Exact v0.17.1 Spec 138 error code on revoke:</strong> All model-capable hosts fail closed with <code>code = "model_unavailable"</code> and <code>reason = "package_revoked"</code> (not <code>model_revoked</code>), with 0 downstream capability calls.</li>
+  </ul>
+</div>
+</body>
+</html>

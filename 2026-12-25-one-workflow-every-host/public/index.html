@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>One Workflow, Every Host: Traverse v0.17.1 Live Model Kill Switch</title>
+  <link rel="stylesheet" href="/public/styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "traverse-embedder-web": "/node_modules/traverse-embedder-web/dist/index.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="page">
+    <section id="hero" class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow">TRAVERSE v0.17.1 WEEKLY DEMO (2026-12-25)</div>
+          <h1>One workflow, every host: composed 4-step pipeline with a live model kill switch</h1>
+          <p class="subtitle">
+            The exact same 4 published catalog WASM capabilities and signed ONNX model
+            (<code>traverse.digits-onnx@1.0.0</code>) executed across Node, Deno, Chromium, Native Rust, .NET 8, and traverse-mcp.
+            Flip the model status from <code>active</code> to <code>deprecated</code> to <code>revoked</code> and watch every host enforce identical governance and blast-radius containment.
+          </p>
+        </div>
+        <div id="live-badge" class="live-badge running">
+          <span class="dot"></span>
+          <span id="live-badge-text">Running 4 scenarios live in Chromium...</span>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="kpis">
+        <div class="kpi-card">
+          <div class="kpi-value" id="kpi-hosts">-</div>
+          <div class="kpi-label">Hosts verified (live proof JSON)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value" id="kpi-tensor">56 bytes</div>
+          <div class="kpi-label">Byte-identical ONNX output tensor</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value" id="kpi-blast">0 calls</div>
+          <div class="kpi-label">Downstream steps on revoked kill switch</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value" id="kpi-catalog">4 / 259</div>
+          <div class="kpi-label">Minimal allowlisted catalog capabilities</div>
+        </div>
+      </div>
+
+      <div class="killswitch-bar">
+        <div class="ks-label">Interactive Kill-Switch &amp; Policy Scenarios (click to inspect live Chromium trace):</div>
+        <div class="ks-tabs" id="scenario-tabs"></div>
+      </div>
+    </section>
+
+    <section id="matrix" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>6-Host x 4-Scenario Conformance Matrix</h2>
+          <p class="panel-sub">Real execution proofs saved in <code>proof/*.json</code>. Every model-capable host produces identical 56-byte ONNX tensor hashes, identical Step 2-4 output digests, and identical <code>package_revoked</code> fail-closed containment.</p>
+        </div>
+        <a class="report-link" href="/docs/report.html" target="_blank">Static Report HTML</a>
+      </div>
+      <div class="table-wrap">
+        <table id="matrix-table">
+          <thead>
+            <tr>
+              <th>Host / Published SDK</th>
+              <th>1. active-approved</th>
+              <th>2. active-policy-denied</th>
+              <th>3. deprecated-warned</th>
+              <th>4. revoked-kill-switch</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-body">
+            <tr><td colspan="5" class="muted">Loading host proofs...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="trace" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 id="trace-title">Step-by-Step Execution Trace &amp; Blast-Radius Proof</h2>
+          <p class="panel-sub" id="trace-desc">Select any scenario above to inspect all 4 capability steps, the 56-byte ONNX tensor SHA-256, Spec 138 <code>model_evidence</code>, and downstream call containment.</p>
+        </div>
+        <div id="trace-pill"></div>
+      </div>
+      <div id="steps-grid" class="steps-grid"></div>
+      <div class="evidence-grid">
+        <div class="evidence-box">
+          <h3>Spec 138 Model Evidence &amp; Tensor Proof</h3>
+          <pre id="evidence-json">Waiting for Chromium execution...</pre>
+        </div>
+        <div class="evidence-box">
+          <h3>Honest Gaps (Traverse v0.17.1, verified 2026-12-25)</h3>
+          <ul class="gaps-list">
+            <li><strong>traverse-mcp v0.17.1 Mode A:</strong> Executes Steps 2, 3, and 4 natively over JSON-RPC stdio with byte-identical outputs, and fails closed on Step 1 (<code>registry_registration_failed: missing_required_connector: traverse.model-runtime 2.3.0</code>) because Mode A does not yet wire the mediated model-runtime connector.</li>
+            <li><strong>Native Rust (traverse-embedder@0.17.1):</strong> <code>BundleEmbedder</code> does not yet expose <code>activate_mediated_connector</code>. Native Rust runs <code>traverse-runtime@0.17.1</code> <code>ExactModelHostConnector</code> + <code>ExactModelMediatedConnector</code> + <code>WasmExecutor</code> directly over the 4 catalog WASM modules.</li>
+            <li><strong>.NET 8 (TraverseEmbedder@0.17.1):</strong> Does not yet expose <code>BundleEmbedder.activateMediatedConnector</code> for catalog <code>model.execute</code> WASM guests. Step 1 executes on <code>ExactModelHost</code> (native <code>libtraverse_dotnet_host.so</code>) while Steps 2 to 4 execute on <code>WasmtimeRuntimeBridge</code> over <code>runtime.wasm</code>.</li>
+            <li><strong>Exact revoke error code:</strong> Traverse v0.17.1 Spec 138 fails closed on revoked packages with <code>code = "model_unavailable"</code> and <code>reason = "package_revoked"</code> across all 5 model-capable hosts (Node, Deno, Chromium, Native Rust, .NET 8).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="/public/app.js"></script>
+</body>
+</html>
