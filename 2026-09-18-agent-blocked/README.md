@@ -1,8 +1,8 @@
-# Agent freestyle → blocked (2026-09-18)
+# Agent freestyle gets blocked (2026-09-18)
 
-Part of **[traverse-framework/weekly-demos](https://github.com/traverse-framework/weekly-demos)** — see the [repo README](../README.md) (week table) and [topic index](../INDEX.md).
+Part of **[traverse-framework/weekly-demos](https://github.com/traverse-framework/weekly-demos)**, see the [repo README](../README.md) (week table) and [topic index](../INDEX.md).
 
-Week-1 adoption demo for [Traverse](https://traverse-framework.com): an ops agent invents treasury authority and gets **denied** by a pinned, digest-checked capability — same WASM path the product uses (`traverse-embedder-web` + nested-wasmi `runtime.wasm`), not a hand WASI shim.
+Week-1 adoption demo for [Traverse](https://traverse-framework.com): an ops agent invents treasury authority and gets **denied** by a pinned, digest-checked capability, same WASM path the product uses (`traverse-embedder-web` + nested-wasmi `runtime.wasm`), not a hand WASI shim.
 
 **Blog:** [The agent freestyled a $2.4M wire. The runtime said no.](https://traverse-framework.com/blog/agent-freestyle-blocked.html)
 
@@ -14,9 +14,9 @@ AI agents will freestyle policy in prose. Traverse makes the deny cheap, replaya
 
 | Path | Result |
 |------|--------|
-| Cheat — `junior_analyst` + `payments.transfer` on a $2.4M wire | `deny` / `no_matching_rule` |
+| Cheat, `junior_analyst` + `payments.transfer` on a $2.4M wire | `deny` / `no_matching_rule` |
 | Malformed input | Host contract gate rejects before WASM |
-| Legit — `treasury_ops` | `allow` + MFA / dual-control obligations |
+| Legit, `treasury_ops` | `allow` + MFA / dual-control obligations |
 
 Capability: `core.authorize@1.2.0`  
 Runtime line: Traverse **v0.12.0** / `traverse-embedder-web@0.12.0`  
@@ -51,11 +51,11 @@ node smoke.mjs
 
 ## Layout
 
-- `bundle/` — app.manifest, authorize component + contract + wasm, `runtime/`
-- `public/` — UI
-- `docs/screenshots/` — weekly blog assets
+- `bundle/`: app.manifest, authorize component + contract + wasm, `runtime/`
+- `public/`: UI
+- `docs/screenshots/`: weekly blog assets
 - `smoke.mjs` / `server.mjs`
 
 ## License
 
-Apache-2.0 — see [LICENSE](../LICENSE) at the repo root (matches [traverse-framework/traverse](https://github.com/traverse-framework/traverse)).
+Apache-2.0, see [LICENSE](../LICENSE) at the repo root (matches [traverse-framework/traverse](https://github.com/traverse-framework/traverse)).

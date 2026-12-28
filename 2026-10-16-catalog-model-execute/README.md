@@ -6,7 +6,7 @@ The registry's brand-new catalog capability [`model/model.execute@1.0.0`](https:
 
 ![three hosts](docs/screenshots/01-full-page-three-hosts.png)
 
-## What's proven (`proof/digest-match.json` → `all_identical: true`)
+## What's proven (`proof/digest-match.json` shows `all_identical: true`)
 
 - **Same capability bytes.** `model-execute-agent.wasm` sha256 `5ccfa372…4275` equals the catalog digest, and `contract.json` sha256 `a96db38b…ef1c` equals the catalog `contract_digest`. Both are checked on every host before anything runs.
 - **Bit-identical across 3 hosts.** In all 14 scenarios (4 digits + 10 freestyle attempts), the capability's stdout JSON and the 56-byte model output frame are identical on Browser (Chrome 154), Node 22.12 and Native (wasmtime 44). The 4 digit frames also equal the `traverse-cli` 0.15.0 conformance vector that was checked on **wasmtime and wasmi**. Predictions 7, 2, 1, 0 are correct. Browser and Node fingerprint: `12fea82f…c9d9`.
@@ -23,7 +23,7 @@ The registry's brand-new catalog capability [`model/model.execute@1.0.0`](https:
 | 1 bit flipped in the ONNX weights | Spec 138 host | `digest_mismatch` |
 | host revokes the digest | Spec 138 host | `package_revoked` |
 | no connector bound | Spec 104 ABI (no ambient authority) | `connector_unavailable` |
-| adds an undeclared `prompt` field | — | **accepted** (finding, see below) |
+| adds an undeclared `prompt` field | none | **accepted** (finding, see below) |
 
 ## Hosts, honestly
 

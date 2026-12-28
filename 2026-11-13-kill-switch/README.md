@@ -6,7 +6,7 @@ A signed model guest goes rogue and spins. Before Traverse v0.17, the web host o
 
 **v0.17.0** (npm `traverse-embedder-web@0.17.0`, `runtime.wasm` `3f763665…`) runs every model package in its own Worker. The manifest deadline and `AbortSignal` **terminate the guest mid-run**, the UI never stalls, and the next call gets a fresh guest. Host ceilings (`maxPackageBytes` / `maxMemoryBytes` / `maxFuel`) refuse an oversize package **before a single guest instruction runs**.
 
-Same catalog `model/model.execute@1.0.0` WASM (`5ccfa372…`) on the published product path (`BundleEmbedder.activateMediatedConnector(exactModelMediatedConnector)` + `submitAsync`). Same outcomes on **Deno** (V8, the package’s unmodified default web-Worker path — the browser path) and **Node 22** (`worker_threads`). The Chromium leg could not run this week (see Gaps).
+Same catalog `model/model.execute@1.0.0` WASM (`5ccfa372…`) on the published product path (`BundleEmbedder.activateMediatedConnector(exactModelMediatedConnector)` + `submitAsync`). Same outcomes on **Deno** (V8, the package’s unmodified default web-Worker path, the browser path) and **Node 22** (`worker_threads`). The Chromium leg could not run this week (see Gaps).
 
 ![hero](docs/screenshots/01-hero.png)
 
@@ -39,7 +39,7 @@ Longest host-thread stall: deno-worker **134 ms** · node-worker **180 ms** · d
 | Deno 2.9.8 | Package default `modelWorker.js` module Worker, unmodified; bundle fetched over HTTP with `FetchBundleLoader` (`hosts/deno-kill.mjs`) |
 | Browser | Same code wired into `public/` (`/#auto`); **not run this week** (box browser loopback firewall) |
 | Node 22 | `worker_threads` via the small adapter the package typings call for (`hosts/node-worker.mjs`) |
-| "inline" | `createWorker: null` — the pre-0.17 behaviour, kept as an option |
+| "inline" | `createWorker: null`, the pre-0.17 behaviour, kept as an option |
 
 ## Scenarios
 
@@ -50,7 +50,7 @@ Longest host-thread stall: deno-worker **134 ms** · node-worker **180 ms** · d
 | `spin_small_ok` | `ok`, frame `320000006ddbf25b` |
 | `runaway_deadline` | Worker: `timeout` at ~1.5 s. Inline: guest runs to the end (~4 s), *then* `timeout` |
 | `runaway_abort` | Worker: `cancelled` at ~300 ms. Inline: abort timer can't fire on a blocked thread → still `timeout` after ~4 s |
-| `after_kill_ok` | `ok` — fresh guest after the kill |
+| `after_kill_ok` | `ok`, fresh guest after the kill |
 | `resolver_skips_ollama` | Spec 045 browser resolver: `ollama.local.generate` rejected without an HTTP probe, signed exact-ref pin selected, `trust_class: verified_signed_package` |
 
 ## Run

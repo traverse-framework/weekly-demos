@@ -10,13 +10,13 @@ on **Traverse v0.16.2** / npm `traverse-embedder-web@0.16.2` / standalone `runti
 
 ![proof preview](docs/screenshots/01-proof-preview.png)
 
-## What's proven (`proof/digest-match.json` → `all_identical: true`)
+## What's proven (`proof/digest-match.json` shows `all_identical: true`)
 
 | Host | Path | Product path? |
 | --- | --- | --- |
 | **Node** | npm `traverse-embedder-web@0.16.2` `NodeFsBundleLoader` + published `runtime.wasm` | **Yes** |
-| **HTTP loader** | same npm package, HTTP fetch of the app bundle (mirrors browser `FetchBundleLoader`) | **Yes** (WASM still in Node — not Chromium; see honesty note) |
-| **Browser (UI)** | same code in the tab at http://127.0.0.1:8779/#auto | **Yes** — open live; proof POSTs to `/api/browser-proof` |
+| **HTTP loader** | same npm package, HTTP fetch of the app bundle (mirrors browser `FetchBundleLoader`) | **Yes** (WASM still in Node, not Chromium; see honesty note) |
+| **Browser (UI)** | same code in the tab at http://127.0.0.1:8779/#auto | **Yes**, open live; proof POSTs to `/api/browser-proof` |
 | **Native** | crates.io `traverse-runtime 0.16.2` | **Not re-run here** (box rustc 1.85 &lt; 1.95). Published evidence for 0.16.1 already green. |
 
 Seven scenarios, identical across Node and the HTTP loader:
@@ -76,7 +76,7 @@ Before release, `bash tools/leak-check.sh --gitignore . <staged-folder> <tarball
 - **Native** not re-run on this box (rustc 1.85). crates.io is 0.16.2; evidence folder proves Native on 0.16.1.
 - **Swift / Android / .NET** mediated activation still not shipped.
 - **Agent / traverse-mcp** Mode A over `model.execute` not in this demo.
-- **Test-only signing key** on `digits-onnx-1.0.0` — public half only; no production trust.
+- **Test-only signing key** on `digits-onnx-1.0.0`: public half only; no production trust.
 - **Unreleased on main** worth next week: #1806 web input-as-sent, #1809 native post-execute frame via activated binding, #1810 native input passthrough, #1822 compatible-capability lifecycle in `runtime.wasm`.
 
 ## Proof files
