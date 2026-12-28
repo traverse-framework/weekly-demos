@@ -1,0 +1,15 @@
+{
+  "name": "2026-12-11-same-mistake-same-refusal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Same mistake, same refusal: 17 bad requests + 3 controls sent to the same catalog WASM capabilities on Node, Deno, Chromium, native Rust (Production + Development), .NET and the traverse-mcp agent host, each answer checked against the contract. Traverse v0.17.1",
+  "scripts": {
+    "demo": "bash run.sh",
+    "start": "PORT=8782 node server.mjs",
+    "pack": "node conformance/gen-pack.mjs"
+  },
+  "dependencies": {
+    "traverse-embedder-web": "0.17.1"
+  }
+}

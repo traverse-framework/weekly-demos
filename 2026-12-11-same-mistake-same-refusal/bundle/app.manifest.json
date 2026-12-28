@@ -1,0 +1,50 @@
+{
+  "app_id": "weekly-same-mistake-same-refusal",
+  "version": "0.17.1",
+  "schema_version": "1.0.0",
+  "workspace_defaults": {
+    "workspace_id": "local-default",
+    "registry_scope": "private"
+  },
+  "components": [
+    {
+      "component_id": "catalog.formatting.format-currency",
+      "version": "1.2.0",
+      "digest": "sha256:e6bcb6bd6052ad65472b19dd52d464641279666179b8ac724bec11c7e56089fd",
+      "manifest_path": "components/formatting.format-currency/component.manifest.json"
+    },
+    {
+      "component_id": "catalog.audio.privacy-risk-evaluate",
+      "version": "1.1.1",
+      "digest": "sha256:73354780a23443a42e6ff78e3e44c02f1d0d0726b739704aa97cecbe056208e0",
+      "manifest_path": "components/audio.privacy-risk-evaluate/component.manifest.json"
+    }
+  ],
+  "workflows": [],
+  "model_dependencies": [],
+  "config_schema": {
+    "type": "object",
+    "required": [
+      "workspace_id"
+    ],
+    "properties": {
+      "workspace_id": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  },
+  "default_config": {
+    "workspace_id": "local-default"
+  },
+  "placement_policy": {
+    "preferred_targets": [
+      "local",
+      "browser"
+    ],
+    "allow_fallback": false
+  },
+  "public_surfaces": [
+    "http_json"
+  ]
+}

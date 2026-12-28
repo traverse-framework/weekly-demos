@@ -1,0 +1,640 @@
+{
+  "_minimal": {
+    "note": "Minimal catalog: only the capabilities this demo executes. Full registry catalog is not vendored.",
+    "source": "/tmp/cat-1211.json",
+    "generated_at": "2026-12-11T22:05:44.606Z",
+    "allowlist": [
+      "formatting/formatting.format-currency@1.2.0",
+      "audio/audio.privacy-risk-evaluate@1.1.1"
+    ],
+    "stripped_fields": [
+      "audio/audio.privacy-risk-evaluate@1.1.1.contract.authoring.source_revision",
+      "audio/audio.privacy-risk-evaluate@1.1.1.contract.authoring.test_evidence"
+    ]
+  },
+  "capabilities": [
+    {
+      "reference": "formatting/formatting.format-currency@1.2.0",
+      "deprecated": false,
+      "revoked": false,
+      "revocation": null,
+      "contract": {
+        "kind": "capability_contract",
+        "schema_version": "1.0.0",
+        "id": "formatting.format-currency",
+        "namespace": "formatting",
+        "name": "format-currency",
+        "version": "1.2.0",
+        "lifecycle": "active",
+        "owner": {
+          "team": "traverse-core",
+          "contact": "enrico.piovesan10@gmail.com"
+        },
+        "summary": "Format a numeric amount as a currency display string, with correct decimal places and symbol placement for a disclosed, finite set of currency/locale combinations.",
+        "description": "Formats amount as a currency string using currency_code's standard minor-unit decimal places and locale's symbol-placement convention, both drawn from a small fixed, disclosed table covering exactly 8 currencies (USD, EUR, GBP, JPY, CAD, AUD, INR, BHD) and 5 locales (en-US, en-GB, de-DE, fr-FR, ja-JP) -- not a live ISO 4217 registry and not full ICU/CLDR data; see SPEC.md for the exact table. An unrecognized currency_code or locale falls back to a generic '<CODE> <amount>' format rather than guessing, and supported: false is returned so the caller can detect the fallback rather than silently trusting an unstyled result. Negative amounts are formatted with a leading minus sign before the symbol (e.g. '-$12.50'), not locale-specific parenthetical negative notation, in this version.",
+        "use_cases": [
+          {
+            "scenario": "As a checkout flow developer, I want a USD amount formatted with standard en-US grouping and symbol placement, so that US customers see prices in the format they expect.",
+            "input_example": {
+              "amount": 1234.5,
+              "currency_code": "USD",
+              "locale": "en-US"
+            },
+            "output_example": {
+              "formatted": "$1,234.50",
+              "supported": true
+            },
+            "happy": true,
+            "persona_ref": "checkout-flow-developer"
+          },
+          {
+            "scenario": "As a checkout flow developer, I want the same currency amount to format differently for a different locale's separator conventions, so that customers in different regions each see a price formatted the way they're used to.",
+            "input_example": {
+              "amount": 1234.5,
+              "currency_code": "EUR",
+              "locale": "de-DE"
+            },
+            "output_example": {
+              "formatted": "1.234,50 €",
+              "supported": true
+            },
+            "happy": true,
+            "persona_ref": "checkout-flow-developer"
+          },
+          {
+            "scenario": "As a checkout flow developer, I want an unrecognized currency code to fall back to a plain, honestly-unsupported format instead of guessing at a locale style, so that I can detect and handle unsupported currencies rather than silently showing a misleading price.",
+            "input_example": {
+              "amount": 99.99,
+              "currency_code": "XYZ",
+              "locale": "en-US"
+            },
+            "output_example": {
+              "formatted": "XYZ 99.99",
+              "supported": false
+            },
+            "happy": false,
+            "persona_ref": "checkout-flow-developer"
+          }
+        ],
+        "inputs": {
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "amount": {
+                "type": "number"
+              },
+              "currency_code": {
+                "type": "string"
+              },
+              "locale": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "amount",
+              "currency_code"
+            ],
+            "type": "object"
+          }
+        },
+        "outputs": {
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "formatted": {
+                "type": "string"
+              },
+              "supported": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "formatted",
+              "supported"
+            ],
+            "type": "object"
+          }
+        },
+        "preconditions": [
+          {
+            "id": "amount-and-currency-provided",
+            "description": "The caller provides a finite numeric amount and an ISO 4217 currency_code string."
+          }
+        ],
+        "postconditions": [
+          {
+            "id": "formatted-always-produced",
+            "description": "formatted is always a non-empty string, even for an unsupported currency_code/locale (generic '<CODE> <amount>' fallback rather than an error)."
+          },
+          {
+            "id": "supported-flag-accurate",
+            "description": "supported: false whenever either currency_code or locale fell outside this version's disclosed lookup tables and the generic fallback format was used."
+          }
+        ],
+        "side_effects": [
+          {
+            "kind": "memory_only",
+            "description": "Produces one formatted string derived from the provided amount/currency_code/locale."
+          }
+        ],
+        "emits": [],
+        "consumes": [],
+        "permissions": [
+          {
+            "id": "formatting.format-currency"
+          }
+        ],
+        "execution": {
+          "binary_format": "wasm",
+          "entrypoint": {
+            "kind": "wasi-command",
+            "command": "run"
+          },
+          "preferred_targets": [
+            "local"
+          ],
+          "constraints": {
+            "host_api_access": "none",
+            "network_access": "forbidden",
+            "filesystem_access": "none"
+          }
+        },
+        "policies": [],
+        "dependencies": [],
+        "provenance": {
+          "source": "greenfield",
+          "author": "enricopiovesan",
+          "created_at": "2026-07-28T00:00:00Z",
+          "spec_ref": null,
+          "adr_refs": [],
+          "exception_refs": []
+        },
+        "evidence": [],
+        "service_type": "stateless",
+        "permitted_targets": [
+          "local"
+        ],
+        "event_trigger": null,
+        "connector_requirements": [],
+        "state_schema": null,
+        "artifact_type": "native",
+        "licensing": {
+          "spdx_expression": "Apache-2.0",
+          "commercial_use": "allowed",
+          "redistribution": "allowed",
+          "attribution_required": true,
+          "verification": {
+            "status": "maintainer-declared"
+          },
+          "license_files": [
+            "LICENSE"
+          ],
+          "source_url": "https://github.com/traverse-framework/registry/blob/main/LICENSE"
+        },
+        "artifact": {
+          "digest": "sha256:e6bcb6bd6052ad65472b19dd52d464641279666179b8ac724bec11c7e56089fd",
+          "url": "https://github.com/traverse-framework/registry/releases/download/artifacts/formatting.format-currency-1.0.0/format-currency-agent.wasm"
+        },
+        "authoring": {
+          "method": "llm-assisted",
+          "source_revision": "ops/420-legacy-crate-rename",
+          "test_evidence": "Metadata-only successor to formatting.format-currency@1.1.2: adds spec-024 risk classification (pure_read/deterministic). Execution logic and WASM artifact byte-identical to 1.1.2; capability-src/formatting-format-currency (renamed to canonical, registry#420) cargo llvm-cov functions=100%, lines/regions>=95%.",
+          "review": {
+            "decision": "pending-qualified-review",
+            "reviewer": "traverse-registry-maintainer"
+          }
+        },
+        "risk": {
+          "effect_class": "pure_read",
+          "determinism_class": "deterministic",
+          "data_flow": {
+            "accepted_data_classifications": [],
+            "produced_data_classifications": [],
+            "egress_policy": "denied"
+          },
+          "reliability": {
+            "idempotency_required": false,
+            "retryable": true,
+            "compensation_available": true
+          }
+        },
+        "artifact_reuse": {
+          "kind": "metadata_only_successor",
+          "of": "formatting.format-currency@1.0.0",
+          "justification": "Metadata-only successor of formatting.format-currency@1.0.0: contract version 1.2.0 reuses the byte-identical WASM artifact hosted under artifacts/formatting.format-currency-1.0.0 (digest sha256:e6bcb6bd6052ad65472b19dd52d464641279666179b8ac724bec11c7e56089fd). Authoring/risk/lifecycle/catalog metadata may differ; artifact bytes do not."
+        }
+      },
+      "test_coverage": {
+        "lines_percent": 97.5,
+        "functions_percent": 100,
+        "regions_percent": 96.2,
+        "test_count": 6
+      },
+      "risk": {
+        "data_flow": {
+          "accepted_data_classifications": [],
+          "egress_policy": "denied",
+          "produced_data_classifications": []
+        },
+        "determinism_class": "deterministic",
+        "effect_class": "pure_read",
+        "reliability": {
+          "compensation_available": true,
+          "idempotency_required": false,
+          "retryable": true
+        }
+      },
+      "is_automatic_eligible": true,
+      "risk_source": "declared",
+      "contract_url": "https://registry.traverse-framework.com/artifacts/formatting.format-currency-1.2.0/contract.json",
+      "contract_digest": "sha256:6484754654ec84ab81e898e1b7b14df3875b3f26aee5572d5a225940a46ae57e"
+    },
+    {
+      "reference": "audio/audio.privacy-risk-evaluate@1.1.1",
+      "deprecated": false,
+      "revoked": false,
+      "revocation": null,
+      "contract": {
+        "kind": "capability_contract",
+        "schema_version": "1.0.0",
+        "id": "audio.privacy-risk-evaluate",
+        "namespace": "audio",
+        "name": "privacy-risk-evaluate",
+        "version": "1.1.1",
+        "lifecycle": "active",
+        "owner": {
+          "team": "generic-policy-capabilities",
+          "contact": "https://github.com/enricopiovesan"
+        },
+        "risk": {
+          "effect_class": "pure_read",
+          "determinism_class": "deterministic",
+          "data_flow": {
+            "accepted_data_classifications": [],
+            "produced_data_classifications": [],
+            "egress_policy": "denied"
+          },
+          "reliability": {
+            "idempotency_required": false,
+            "retryable": true,
+            "compensation_available": true
+          }
+        },
+        "authoring": {
+          "method": "llm-assisted",
+          "review": {
+            "decision": "pending-qualified-review",
+            "reviewer": "traverse-registry-repo-owner"
+          }
+        },
+        "summary": "Evaluate supplied bounded privacy-risk evidence against configurable policy.",
+        "description": "A detector- and domain-neutral privacy policy capability. It evaluates a caller-supplied bounded integer risk score and evidence-completeness fact; a VAD/speech model or human reviewer supplies those facts separately. Policy controls the action for incomplete evidence and elevated risk. This capability does not analyze audio, run a detector, sanitize media, export assets, or know an application/jurisdiction.",
+        "use_cases": [
+          {
+            "scenario": "As a privacy-policy consumer, I want complete evidence below the configured risk threshold permitted so that safe processing may proceed without embedding a specific detector in the policy.",
+            "input_example": {
+              "subject_ref": "artifact:audio-42",
+              "risk_score_millis": 120,
+              "evidence_complete": true,
+              "policy": {
+                "version": "privacy-1",
+                "maximum_risk_score_millis": 300,
+                "incomplete_evidence_action": "review_required",
+                "elevated_risk_action": "deny"
+              }
+            },
+            "output_example": {
+              "subject_ref": "artifact:audio-42",
+              "risk_score_millis": 120,
+              "evidence_complete": true,
+              "decision": "allow",
+              "reason": "risk_within_threshold",
+              "policy_version": "privacy-1"
+            },
+            "happy": true,
+            "persona_ref": "review-consumer"
+          },
+          {
+            "scenario": "As a privacy-policy consumer, I want incomplete evidence or elevated risk to follow an explicit configured deny/review action so that missing detector coverage cannot be silently treated as safe.",
+            "input_example": {
+              "subject_ref": "artifact:audio-43",
+              "risk_score_millis": 0,
+              "evidence_complete": false,
+              "policy": {
+                "version": "privacy-1",
+                "maximum_risk_score_millis": 300,
+                "incomplete_evidence_action": "review_required",
+                "elevated_risk_action": "deny"
+              }
+            },
+            "output_example": {
+              "subject_ref": "artifact:audio-43",
+              "risk_score_millis": 0,
+              "evidence_complete": false,
+              "decision": "review_required",
+              "reason": "evidence_incomplete",
+              "policy_version": "privacy-1"
+            },
+            "happy": false,
+            "persona_ref": "review-consumer"
+          },
+          {
+            "scenario": "As a privacy-policy consumer, I want incomplete evidence and elevated risk to follow explicitly configured allow actions when a policy owner chooses them so that this evaluator applies policy without silently inventing defaults.",
+            "input_example": {
+              "subject_ref": "artifact:audio-44",
+              "risk_score_millis": 500,
+              "evidence_complete": false,
+              "policy": {
+                "version": "privacy-1",
+                "maximum_risk_score_millis": 300,
+                "incomplete_evidence_action": "allow",
+                "elevated_risk_action": "allow"
+              }
+            },
+            "output_example": {
+              "subject_ref": "artifact:audio-44",
+              "risk_score_millis": 500,
+              "evidence_complete": false,
+              "decision": "allow",
+              "reason": "configured_incomplete_evidence_action",
+              "policy_version": "privacy-1"
+            },
+            "happy": true,
+            "persona_ref": "review-consumer"
+          },
+          {
+            "scenario": "As a privacy-policy consumer, I want incomplete evidence and elevated risk to follow explicit deny and review actions so that each configured fallback is discoverable and testable.",
+            "input_example": {
+              "subject_ref": "artifact:audio-45",
+              "risk_score_millis": 500,
+              "evidence_complete": false,
+              "policy": {
+                "version": "privacy-1",
+                "maximum_risk_score_millis": 300,
+                "incomplete_evidence_action": "deny",
+                "elevated_risk_action": "review_required"
+              }
+            },
+            "output_example": {
+              "subject_ref": "artifact:audio-45",
+              "risk_score_millis": 500,
+              "evidence_complete": false,
+              "decision": "deny",
+              "reason": "configured_incomplete_evidence_action",
+              "policy_version": "privacy-1"
+            },
+            "happy": false,
+            "persona_ref": "review-consumer"
+          }
+        ],
+        "inputs": {
+          "schema": {
+            "type": "object",
+            "required": [
+              "subject_ref",
+              "risk_score_millis",
+              "evidence_complete",
+              "policy"
+            ],
+            "properties": {
+              "subject_ref": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "risk_score_millis": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "evidence_complete": {
+                "type": "boolean"
+              },
+              "policy": {
+                "type": "object",
+                "required": [
+                  "version",
+                  "maximum_risk_score_millis",
+                  "incomplete_evidence_action",
+                  "elevated_risk_action"
+                ],
+                "properties": {
+                  "version": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "maximum_risk_score_millis": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000
+                  },
+                  "incomplete_evidence_action": {
+                    "enum": [
+                      "allow",
+                      "deny",
+                      "review_required"
+                    ]
+                  },
+                  "elevated_risk_action": {
+                    "enum": [
+                      "allow",
+                      "deny",
+                      "review_required"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "outputs": {
+          "schema": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": [
+                  "subject_ref",
+                  "risk_score_millis",
+                  "evidence_complete",
+                  "decision",
+                  "reason",
+                  "policy_version"
+                ],
+                "properties": {
+                  "subject_ref": {
+                    "type": "string"
+                  },
+                  "risk_score_millis": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000
+                  },
+                  "evidence_complete": {
+                    "type": "boolean"
+                  },
+                  "decision": {
+                    "enum": [
+                      "allow",
+                      "deny",
+                      "review_required"
+                    ]
+                  },
+                  "reason": {
+                    "enum": [
+                      "risk_within_threshold",
+                      "evidence_incomplete",
+                      "risk_exceeds_threshold"
+                    ]
+                  },
+                  "policy_version": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "result_class"
+                ],
+                "properties": {
+                  "result_class": {
+                    "enum": [
+                      "input_limit_exceeded",
+                      "invalid_request"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "preconditions": [
+          {
+            "id": "risk-evidence-supplied",
+            "description": "The caller supplies a 0..1000 risk score and an explicit evidence-complete fact; neither is inferred by this capability."
+          },
+          {
+            "id": "fallback-actions-configured",
+            "description": "The configuration explicitly chooses allow, deny, or review_required for both incomplete and over-threshold cases."
+          }
+        ],
+        "postconditions": [
+          {
+            "id": "policy-applied",
+            "description": "Incomplete evidence takes precedence; otherwise the configured maximum risk score is applied."
+          },
+          {
+            "id": "detector-neutral",
+            "description": "The decision is independent of the model/detector that produced input evidence."
+          }
+        ],
+        "side_effects": [
+          {
+            "kind": "memory_only",
+            "description": "Pure bounded policy evaluation; no host, network, filesystem, model, or persistent-state access."
+          }
+        ],
+        "emits": [],
+        "consumes": [],
+        "permissions": [
+          {
+            "id": "audio.privacy-risk-evaluate.execute"
+          }
+        ],
+        "execution": {
+          "binary_format": "wasm",
+          "entrypoint": {
+            "kind": "wasi-command",
+            "command": "run"
+          },
+          "preferred_targets": [
+            "local",
+            "browser",
+            "edge",
+            "device"
+          ],
+          "constraints": {
+            "host_api_access": "none",
+            "network_access": "forbidden",
+            "filesystem_access": "none"
+          }
+        },
+        "policies": [
+          {
+            "id": "configurable-privacy-risk-threshold"
+          }
+        ],
+        "dependencies": [],
+        "provenance": {
+          "source": "greenfield",
+          "author": "Codex",
+          "created_at": "2026-09-14T00:00:00Z",
+          "spec_ref": "100-capability-package-authoring@1.0.0",
+          "adr_refs": [],
+          "exception_refs": []
+        },
+        "evidence": [],
+        "state_schema": null,
+        "service_type": "stateless",
+        "permitted_targets": [
+          "local",
+          "browser",
+          "edge",
+          "device"
+        ],
+        "artifact_type": "native",
+        "licensing": {
+          "spdx_expression": "Apache-2.0",
+          "commercial_use": "allowed",
+          "redistribution": "allowed",
+          "attribution_required": true,
+          "verification": {
+            "status": "maintainer-declared"
+          },
+          "license_files": [
+            "LICENSE"
+          ],
+          "source_url": "https://github.com/traverse-framework/registry/blob/main/LICENSE"
+        },
+        "artifact": {
+          "digest": "sha256:73354780a23443a42e6ff78e3e44c02f1d0d0726b739704aa97cecbe056208e0",
+          "url": "https://github.com/traverse-framework/registry/releases/download/artifacts/audio.privacy-risk-evaluate-1.0.0/privacy-risk-evaluate.wasm"
+        },
+        "artifact_reuse": {
+          "kind": "metadata_only_successor",
+          "of": "audio.privacy-risk-evaluate@1.0.0",
+          "justification": "Metadata-only successor of audio.privacy-risk-evaluate@1.0.0: contract version 1.1.1 reuses the byte-identical WASM artifact hosted under artifacts/audio.privacy-risk-evaluate-1.0.0 (digest sha256:73354780a23443a42e6ff78e3e44c02f1d0d0726b739704aa97cecbe056208e0). Authoring/risk/lifecycle/catalog metadata may differ; artifact bytes do not."
+        }
+      },
+      "test_coverage": {
+        "lines_percent": 96.4,
+        "functions_percent": 100,
+        "regions_percent": 96,
+        "test_count": 3
+      },
+      "risk": {
+        "data_flow": {
+          "accepted_data_classifications": [],
+          "egress_policy": "denied",
+          "produced_data_classifications": []
+        },
+        "determinism_class": "deterministic",
+        "effect_class": "pure_read",
+        "reliability": {
+          "compensation_available": true,
+          "idempotency_required": false,
+          "retryable": true
+        }
+      },
+      "is_automatic_eligible": true,
+      "risk_source": "declared",
+      "contract_url": "https://registry.traverse-framework.com/artifacts/audio.privacy-risk-evaluate-1.1.1/contract.json",
+      "contract_digest": "sha256:f075b50166e5157036291b5a878510ecfcc0104350db80b096d82bb8bf5e3609"
+    }
+  ]
+}

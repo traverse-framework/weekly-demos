@@ -1,0 +1,19 @@
+{
+  "component_id": "catalog.audio.privacy-risk-evaluate",
+  "version": "1.1.1",
+  "schema_version": "1.0.0",
+  "capability_id": "audio.privacy-risk-evaluate",
+  "capability_version": "1.1.1",
+  "execution_mode": "wasm",
+  "contract_path": "contract.json",
+  "wasm_binary_path": "privacy-risk-evaluate.wasm",
+  "wasm_digest": "sha256:73354780a23443a42e6ff78e3e44c02f1d0d0726b739704aa97cecbe056208e0",
+  "runtime_constraints": {},
+  "permitted_targets": [
+    "local",
+    "browser"
+  ],
+  "dependencies": [],
+  "connector_requirements": [],
+  "validation_evidence": []
+}

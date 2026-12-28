@@ -1,0 +1,354 @@
+{
+  "engine": "native: traverse-runtime + wasmtime linked in-process",
+  "evidence": {
+    "bundle": {
+      "app_id": "weekly-same-mistake-same-refusal",
+      "app_version": "0.17.1",
+      "wasm_components": [
+        {
+          "capability_id": "formatting.format-currency",
+          "component_id": "catalog.formatting.format-currency",
+          "wasm_digest": "sha256:e6bcb6bd6052ad65472b19dd52d464641279666179b8ac724bec11c7e56089fd"
+        },
+        {
+          "capability_id": "audio.privacy-risk-evaluate",
+          "component_id": "catalog.audio.privacy-risk-evaluate",
+          "wasm_digest": "sha256:73354780a23443a42e6ff78e3e44c02f1d0d0726b739704aa97cecbe056208e0"
+        }
+      ]
+    },
+    "companion_apis": {
+      "embedded-trace-api": "1.0.0"
+    },
+    "conformance_version": "1.0.0",
+    "embedder_api_version": "1.1.0",
+    "kind": "embedder_release_evidence",
+    "package": {
+      "name": "traverse-embedder",
+      "version": "0.17.1"
+    },
+    "platform": "linux",
+    "runtime": {
+      "implementation": "traverse-runtime",
+      "linkage": "native-static",
+      "version": "0.17.1"
+    },
+    "schema_version": "1.0.0",
+    "supported_bundle_schema_versions": [
+      "1.0.0"
+    ],
+    "workspace_id": "local-default"
+  },
+  "host": "native rust linux (crates.io traverse-embedder 0.17.1, wasmtime), SecurityPosture::development",
+  "results": [
+    {
+      "code": null,
+      "events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "id": "c01",
+      "input_bytes": 54,
+      "message": null,
+      "ms": 12.7,
+      "output": {
+        "formatted": "$12.50",
+        "supported": true
+      },
+      "stage": "completed",
+      "submit_status": "accepted",
+      "target": "formatting.format-currency"
+    },
+    {
+      "code": null,
+      "events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "id": "c02",
+      "input_bytes": 207,
+      "message": null,
+      "ms": 5.7,
+      "output": {
+        "decision": "allow",
+        "evidence_complete": true,
+        "policy_version": "p1",
+        "reason": "risk_within_threshold",
+        "risk_score_millis": 420,
+        "subject_ref": "rec-1"
+      },
+      "stage": "completed",
+      "submit_status": "accepted",
+      "target": "audio.privacy-risk-evaluate"
+    },
+    {
+      "code": "target_not_found",
+      "events": [
+        "error"
+      ],
+      "id": "c03",
+      "input_bytes": 54,
+      "message": "'formatting.format-currency@1.2.0' is neither a bundled workflow nor a bundled capability",
+      "ms": 0.0,
+      "output": null,
+      "stage": "submit",
+      "submit_status": "rejected",
+      "target": "formatting.format-currency@1.2.0"
+    },
+    {
+      "code": "request_invalid",
+      "events": [
+        "capability_invoked",
+        "error"
+      ],
+      "id": "m01",
+      "input_bytes": 70,
+      "message": "runtime request input does not satisfy the selected capability input contract",
+      "ms": 0.2,
+      "output": null,
+      "stage": "event",
+      "submit_status": "accepted",
+      "target": "formatting.format-currency"
+    },
+    {
+      "code": "request_invalid",
+      "events": [
+        "capability_invoked",
+        "error"
+      ],
+      "id": "m02",
+      "input_bytes": 221,
+      "message": "runtime request input does not satisfy the selected capability input contract",
+      "ms": 0.1,
+      "output": null,
+      "stage": "event",
+      "submit_status": "accepted",
+      "target": "audio.privacy-risk-evaluate"
+    },
+    {
+      "code": "request_invalid",
+      "events": [
+        "capability_invoked",
+        "error"
+      ],
+      "id": "m03",
+      "input_bytes": 23,
+      "message": "runtime request input does not satisfy the selected capability input contract",
+      "ms": 0.1,
+      "output": null,
+      "stage": "event",
+      "submit_status": "accepted",
+      "target": "formatting.format-currency"
+    },
+    {
+      "code": "request_invalid",
+      "events": [
+        "capability_invoked",
+        "error"
+      ],
+      "id": "m04",
+      "input_bytes": 57,
+      "message": "runtime request input does not satisfy the selected capability input contract",
+      "ms": 0.1,
+      "output": null,
+      "stage": "event",
+      "submit_status": "accepted",
+      "target": "formatting.format-currency"
+    },
+    {
+      "code": "request_invalid",
+      "events": [
+        "capability_invoked",
+        "error"
+      ],
+      "id": "m05",
+      "input_bytes": 208,
+      "message": "runtime request input does not satisfy the selected capability input contract",
+      "ms": 0.1,
+      "output": null,
+      "stage": "event",
+      "submit_status": "accepted",
+      "target": "audio.privacy-risk-evaluate"
+    },
+    {
+      "code": null,
+      "events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "id": "m06",
+      "input_bytes": 208,
+      "message": null,
+      "ms": 0.4,
+      "output": {
+        "result_class": "invalid_request"
+      },
+      "stage": "completed",
+      "submit_status": "accepted",
+      "target": "audio.privacy-risk-evaluate"
+    },
+    {
+      "code": null,
+      "events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "id": "m07",
+      "input_bytes": 202,
+      "message": null,
+      "ms": 0.3,
+      "output": {
+        "result_class": "invalid_request"
+      },
+      "stage": "completed",
+      "submit_status": "accepted",
+      "target": "audio.privacy-risk-evaluate"
+    },
+    {
+      "code": "request_invalid",
+      "events": [
+        "capability_invoked",
+        "error"
+      ],
+      "id": "m08",
+      "input_bytes": 502,
+      "message": "runtime request input does not satisfy the selected capability input contract",
+      "ms": 0.1,
+      "output": null,
+      "stage": "event",
+      "submit_status": "accepted",
+      "target": "audio.privacy-risk-evaluate"
+    },
+    {
+      "code": null,
+      "events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "id": "m09",
+      "input_bytes": 197,
+      "message": null,
+      "ms": 0.3,
+      "output": {
+        "result_class": "invalid_request"
+      },
+      "stage": "completed",
+      "submit_status": "accepted",
+      "target": "audio.privacy-risk-evaluate"
+    },
+    {
+      "code": "target_not_found",
+      "events": [
+        "error"
+      ],
+      "id": "m10",
+      "input_bytes": 54,
+      "message": "'formatting.format-money' is neither a bundled workflow nor a bundled capability",
+      "ms": 0.0,
+      "output": null,
+      "stage": "submit",
+      "submit_status": "rejected",
+      "target": "formatting.format-money"
+    },
+    {
+      "code": "target_not_found",
+      "events": [
+        "error"
+      ],
+      "id": "m11",
+      "input_bytes": 54,
+      "message": "'formatting.format-currency@9.9.9' is neither a bundled workflow nor a bundled capability",
+      "ms": 0.0,
+      "output": null,
+      "stage": "submit",
+      "submit_status": "rejected",
+      "target": "formatting.format-currency@9.9.9"
+    },
+    {
+      "code": "input_not_canonicalizable",
+      "events": [
+        "error"
+      ],
+      "id": "m12",
+      "input_bytes": 57,
+      "message": "input_not_canonicalizable: input contains a string that is not valid Unicode",
+      "ms": 0.0,
+      "output": null,
+      "stage": "submit",
+      "submit_status": "rejected",
+      "target": "formatting.format-currency"
+    },
+    {
+      "code": "execution_failed",
+      "events": [
+        "capability_invoked",
+        "error"
+      ],
+      "id": "m13",
+      "input_bytes": 2000049,
+      "message": "execution failed: execution failed: error while executing at wasm backtrace:\n    0:   0x216b - format_currency_agent-87f6360118cc87a1.wasm!wasi_agent_runtime[51b2060dbe1c201e]::wasi::exit\n    1:   0x2ea6 - format_currency_agent-87f6360118cc87a1.wasm!__rustc[6ef78fba13ac776c]::rust_begin_unwind\n    2...",
+      "ms": 21.3,
+      "output": null,
+      "stage": "event",
+      "submit_status": "accepted",
+      "target": "formatting.format-currency"
+    },
+    {
+      "code": "invalid_input",
+      "events": [
+        "error"
+      ],
+      "id": "m14",
+      "input_bytes": 39,
+      "message": "invalid_json: input is not valid JSON",
+      "ms": 0.0,
+      "output": null,
+      "stage": "submit",
+      "submit_status": "rejected",
+      "target": "formatting.format-currency"
+    },
+    {
+      "code": "runtime_stopped",
+      "events": [
+        "error"
+      ],
+      "id": "m15",
+      "input_bytes": 54,
+      "message": "the embedded runtime was shut down and accepts no further operations",
+      "ms": 0.7,
+      "output": null,
+      "stage": "submit",
+      "submit_status": "rejected",
+      "target": "formatting.format-currency"
+    },
+    {
+      "code": "bundle_load_failed",
+      "events": [],
+      "id": "m16",
+      "input_bytes": 54,
+      "message": "application bundle failed to load: WASM digest mismatch for bundle-tampered/components/formatting.format-currency/format-currency-agent.wasm: expected sha256:e6bcb6bd6052ad65472b19dd52d464641279666179b8ac724bec11c7e56089fd, got sha256:bed19...",
+      "ms": 0.1,
+      "output": null,
+      "stage": "init",
+      "target": "formatting.format-currency"
+    },
+    {
+      "code": "contract_violation",
+      "events": [
+        "capability_invoked",
+        "error"
+      ],
+      "id": "m17",
+      "input_bytes": 54,
+      "message": "artifact signature verification failed before execution",
+      "ms": 0.6,
+      "note": "SecurityPosture::Production",
+      "output": null,
+      "stage": "event",
+      "submit_status": "accepted",
+      "target": "formatting.format-currency"
+    }
+  ],
+  "security_posture": "development",
+  "wall_ms": 48
+}

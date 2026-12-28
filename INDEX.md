@@ -58,6 +58,7 @@ Links point into dated folders under this repo.
 
 ### Contract fail-closed / malformed input
 
+- [2026-12-11-same-mistake-same-refusal](2026-12-11-same-mistake-same-refusal/): refusal conformance on 7 host runs. The same 17 mistakes plus 3 controls go to `formatting.format-currency@1.2.0` and `audio.privacy-risk-evaluate@1.1.1`. 0 of 17 mistakes are refused identically on all 7 host runs, 5 cells fail open on .NET 8 (two return a `$0.00` receipt, two privacy requests return `allow`), and no Traverse host enforced `maximum`, `minLength` or `enum`. Ships a reusable refusal conformance pack, `conformance/refusals.json` (v0.17.1). Static report: [`docs/report.html`](2026-12-11-same-mistake-same-refusal/docs/report.html).
 - [2026-09-18-agent-blocked](2026-09-18-agent-blocked/) — Host contract gate rejects malformed input **before** WASM runs (fail-closed).
 
 ### MFA / dual-control obligations
@@ -70,6 +71,7 @@ Links point into dated folders under this repo.
 
 - [2026-12-25-one-workflow-every-host](2026-12-25-one-workflow-every-host/): 4 workflow scenarios on 6 hosts (Node 24, Deno 2.9, live Chromium, Native Rust, .NET 8, `traverse-mcp`); bit-identical 56-byte tensors on the 5 model-capable hosts and identical Step 2 to 4 output digests on all 6 (v0.17.1).
 - [2026-12-18-same-model-same-refusal](2026-12-18-same-model-same-refusal/): 14 model cases on 6 hosts (Node 24, Deno 2.9, Chromium, Native Rust, .NET 8, `traverse-mcp`), 84 cells graded against Spec 138, never against another host; 0 fail open, and the 5 model-capable hosts agree bit for bit on both control outputs (v0.17.1).
+- [2026-12-11-same-mistake-same-refusal](2026-12-11-same-mistake-same-refusal/): refusal conformance on Node, Deno, Chromium, native Rust (Production and Development), .NET 8 and `traverse-mcp`; 0 of 17 mistakes refused identically on all 7 host runs, 5 fail-open cells on .NET 8, and the web trio identical on 20 of 20 (v0.17.1).
 - [2026-12-04-one-lifecycle-every-host](2026-12-04-one-lifecycle-every-host/): 11 compatible-lifecycle steps identical on Node, Deno, headless Chromium, native Rust (two postures) and .NET 8; first .NET and native-embedder week (v0.17.1).
 - [2026-11-27-handwritten-cheque](2026-11-27-handwritten-cheque/): 4-capability chain identical step by step on Node, Deno, and headless Chromium; native traverse-mcp 0.17.1 matches all 9 policy-step digests.
 - [2026-10-30-hash-converges](2026-10-30-hash-converges/) — Before/after on four columns: Browser (v0.15.0-era) `2a126b86…` → Browser, Node and agent on main all `51a64653…`, full output byte-identical from unsorted caller input (RFC 8785, traverse#1739).
@@ -106,6 +108,7 @@ Links point into dated folders under this repo.
 ### `formatting/formatting.format-currency@1.2.0`
 
 - [2026-12-25-one-workflow-every-host](2026-12-25-one-workflow-every-host/): Step 4 of the composed workflow, formatting the approved $400.00 CAD payout; skipped when policy denies or the model is revoked (v0.17.1).
+- [2026-12-11-same-mistake-same-refusal](2026-12-11-same-mistake-same-refusal/): refusal cases for `formatting.format-currency@1.2.0`. On .NET 8 a missing `amount` and an `amount` sent as a string both return a `$0.00` receipt, and an extra field runs (v0.17.1).
 - [2026-11-27-handwritten-cheque](2026-11-27-handwritten-cheque/): formats the deposited or held amount the customer sees. Blog: [handwritten-cheque](https://traverse-framework.com/blog/handwritten-cheque.html).
 
 ### `core.authorize@1.2.0`
@@ -123,6 +126,7 @@ Links point into dated folders under this repo.
 
 - **2026-12-25** [`2026-12-25-one-workflow-every-host`](./2026-12-25-one-workflow-every-host/): one 4-step composed workflow on 6 hosts with a live model kill switch; bit-identical 56-byte tensors on the 5 model-capable hosts, 0 downstream calls on revoke (v0.17.1).
 - **2026-12-18** [`2026-12-18-same-model-same-refusal`](./2026-12-18-same-model-same-refusal/): same signed model, same refusals across 6 hosts; 12 mistakes plus 2 controls, 0 of 84 fail open, 68 of 84 exact (v0.17.1).
+- **2026-12-11** [`2026-12-11-same-mistake-same-refusal`](./2026-12-11-same-mistake-same-refusal/): same 17 mistakes on 7 host runs including the `traverse-mcp` agent host; 0 of 17 refused identically everywhere, 5 fail-open cells on .NET 8, reusable refusal conformance pack (v0.17.1).
 - **2026-12-04** [`2026-12-04-one-lifecycle-every-host`](./2026-12-04-one-lifecycle-every-host/): one compatible lifecycle, same ids, events and codes on Node, Deno, Chromium, native Rust and .NET (v0.17.1).
 - **2026-11-27** [`2026-11-27-handwritten-cheque`](./2026-11-27-handwritten-cheque/): handwritten cheque, signed model plus policy chain, misread held (v0.17.1).
 
@@ -155,6 +159,7 @@ Links point into dated folders under this repo.
 | 2026-11-13 | [2026-11-13-kill-switch](2026-11-13-kill-switch/) | model-execute, kill-switch, mid-run-interruption, host-ceilings, worker, deadline, cancellation, catalog, multi-host, deno, node, model-resolver, fail-closed, onnx |
 | 2026-11-27 | [2026-11-27-handwritten-cheque](2026-11-27-handwritten-cheque/) | composition, model-execute, core.authorize, classification.outcome-resolve, format-currency, signed-exact-ref, multi-host, deno, node, browser-embedder, traverse-mcp, native, fail-closed, onnx |
 | 2026-12-04 | [2026-12-04-one-lifecycle-every-host](2026-12-04-one-lifecycle-every-host/) | compatible-lifecycle, kill, cancellation, multi-host, same-bytes, runtime.wasm, browser-embedder, deno, node, native, rust-embedder, dotnet, canonical-json, fail-closed |
+| 2026-12-11 | [2026-12-11-same-mistake-same-refusal](2026-12-11-same-mistake-same-refusal/) | refusal-conformance, fail-closed, fails-open, contract-validation, json-schema, error-codes, multi-host, deno, node, browser-embedder, native, rust-embedder, dotnet, traverse-mcp, agent, tamper, security-posture, canonical-json, format-currency, privacy-risk-evaluate |
 | 2026-12-18 | [2026-12-18-same-model-same-refusal](2026-12-18-same-model-same-refusal/) | model-execute, catalog, signed-exact-ref, spec-138, onnx, fail-closed, multi-host, same-bytes, browser-embedder, deno, node, native, rust-embedder, dotnet, traverse-mcp, kill-switch |
 | 2026-12-25 | [2026-12-25-one-workflow-every-host](2026-12-25-one-workflow-every-host/) | composition, model-execute, kill-switch, model-lifecycle, deprecation, revocation, core.authorize, classification.outcome-resolve, format-currency, signed-exact-ref, spec-138, multi-host, same-bytes, browser-embedder, deno, node, native, rust-embedder, dotnet, traverse-mcp, fail-closed, onnx |
 

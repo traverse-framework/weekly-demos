@@ -1,0 +1,302 @@
+{
+  "host": "deno 2.9.9 (v8 15.8.62.23-rusty)",
+  "engine": "V8 WebAssembly (runtime.wasm)",
+  "loader": "FetchBundleLoader (HTTP)",
+  "wall_ms": 222,
+  "npm": "traverse-embedder-web@0.17.1",
+  "platform": "web",
+  "results": [
+    {
+      "id": "c01",
+      "target": "formatting.format-currency",
+      "input_bytes": 54,
+      "stage": "completed",
+      "code": null,
+      "message": null,
+      "output": {
+        "formatted": "$12.50",
+        "supported": true
+      },
+      "events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "ms": 45.3
+    },
+    {
+      "id": "c02",
+      "target": "audio.privacy-risk-evaluate",
+      "input_bytes": 207,
+      "stage": "completed",
+      "code": null,
+      "message": null,
+      "output": {
+        "decision": "allow",
+        "evidence_complete": true,
+        "policy_version": "p1",
+        "reason": "risk_within_threshold",
+        "risk_score_millis": 420,
+        "subject_ref": "rec-1"
+      },
+      "events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "ms": 8.4
+    },
+    {
+      "id": "c03",
+      "target": "formatting.format-currency@1.2.0",
+      "input_bytes": 54,
+      "stage": "submit",
+      "code": "target_not_found",
+      "message": "'formatting.format-currency@1.2.0' is neither a bundled workflow nor a bundled capability",
+      "output": null,
+      "events": [
+        "error"
+      ],
+      "ms": 4.3
+    },
+    {
+      "id": "m01",
+      "target": "formatting.format-currency",
+      "input_bytes": 70,
+      "stage": "event",
+      "code": "invalid_input",
+      "message": "capability input does not satisfy the contract inputs.schema",
+      "output": null,
+      "events": [
+        "capability_invoked",
+        "error"
+      ],
+      "ms": 4.3
+    },
+    {
+      "id": "m02",
+      "target": "audio.privacy-risk-evaluate",
+      "input_bytes": 221,
+      "stage": "event",
+      "code": "invalid_input",
+      "message": "capability input does not satisfy the contract inputs.schema",
+      "output": null,
+      "events": [
+        "capability_invoked",
+        "error"
+      ],
+      "ms": 4.3
+    },
+    {
+      "id": "m03",
+      "target": "formatting.format-currency",
+      "input_bytes": 23,
+      "stage": "event",
+      "code": "invalid_input",
+      "message": "capability input does not satisfy the contract inputs.schema",
+      "output": null,
+      "events": [
+        "capability_invoked",
+        "error"
+      ],
+      "ms": 4.2
+    },
+    {
+      "id": "m04",
+      "target": "formatting.format-currency",
+      "input_bytes": 57,
+      "stage": "event",
+      "code": "invalid_input",
+      "message": "capability input does not satisfy the contract inputs.schema",
+      "output": null,
+      "events": [
+        "capability_invoked",
+        "error"
+      ],
+      "ms": 4.2
+    },
+    {
+      "id": "m05",
+      "target": "audio.privacy-risk-evaluate",
+      "input_bytes": 208,
+      "stage": "event",
+      "code": "invalid_input",
+      "message": "capability input does not satisfy the contract inputs.schema",
+      "output": null,
+      "events": [
+        "capability_invoked",
+        "error"
+      ],
+      "ms": 4.2
+    },
+    {
+      "id": "m06",
+      "target": "audio.privacy-risk-evaluate",
+      "input_bytes": 208,
+      "stage": "completed",
+      "code": null,
+      "message": null,
+      "output": {
+        "result_class": "invalid_request"
+      },
+      "events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "ms": 6.7
+    },
+    {
+      "id": "m07",
+      "target": "audio.privacy-risk-evaluate",
+      "input_bytes": 202,
+      "stage": "completed",
+      "code": null,
+      "message": null,
+      "output": {
+        "result_class": "invalid_request"
+      },
+      "events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "ms": 6.2
+    },
+    {
+      "id": "m08",
+      "target": "audio.privacy-risk-evaluate",
+      "input_bytes": 502,
+      "stage": "event",
+      "code": "invalid_input",
+      "message": "capability input does not satisfy the contract inputs.schema",
+      "output": null,
+      "events": [
+        "capability_invoked",
+        "error"
+      ],
+      "ms": 4.3
+    },
+    {
+      "id": "m09",
+      "target": "audio.privacy-risk-evaluate",
+      "input_bytes": 197,
+      "stage": "completed",
+      "code": null,
+      "message": null,
+      "output": {
+        "result_class": "invalid_request"
+      },
+      "events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "ms": 6.7
+    },
+    {
+      "id": "m10",
+      "target": "formatting.format-money",
+      "input_bytes": 54,
+      "stage": "submit",
+      "code": "target_not_found",
+      "message": "'formatting.format-money' is neither a bundled workflow nor a bundled capability",
+      "output": null,
+      "events": [
+        "error"
+      ],
+      "ms": 4.2
+    },
+    {
+      "id": "m11",
+      "target": "formatting.format-currency@9.9.9",
+      "input_bytes": 54,
+      "stage": "submit",
+      "code": "target_not_found",
+      "message": "'formatting.format-currency@9.9.9' is neither a bundled workflow nor a bundled capability",
+      "output": null,
+      "events": [
+        "error"
+      ],
+      "ms": 4.1
+    },
+    {
+      "id": "m12",
+      "target": "formatting.format-currency",
+      "input_bytes": 57,
+      "stage": "event",
+      "code": "execution_failed",
+      "message": "input_not_canonicalizable: input contains a string that is not valid Unicode",
+      "output": null,
+      "events": [
+        "capability_invoked",
+        "error"
+      ],
+      "ms": 4.8
+    },
+    {
+      "id": "m13",
+      "target": "formatting.format-currency",
+      "input_bytes": 2000049,
+      "stage": "event",
+      "code": "execution_failed",
+      "message": "execution: Exited with i32 exit status 2\n",
+      "output": null,
+      "events": [
+        "capability_invoked",
+        "error"
+      ],
+      "ms": 42.8
+    },
+    {
+      "id": "m14",
+      "target": "formatting.format-currency",
+      "input_bytes": 39,
+      "stage": "host_parse",
+      "code": "host_json_parse_error",
+      "message": "Expected ',' or '}' after property value in JSON at position 39 (line 1 column 40)",
+      "output": null,
+      "events": [],
+      "note": "traverse-embedder-web takes a parsed JsonValue, so the host's own JSON.parse refuses before Traverse sees the call",
+      "ms": 0.2
+    },
+    {
+      "id": "m15",
+      "target": "formatting.format-currency",
+      "input_bytes": 54,
+      "stage": "submit",
+      "code": "runtime_stopped",
+      "message": "the embedded runtime was shut down and accepts no further operations",
+      "output": null,
+      "events": [
+        "error"
+      ],
+      "ms": 19.2
+    },
+    {
+      "id": "m16",
+      "target": "formatting.format-currency",
+      "input_bytes": 54,
+      "stage": "init",
+      "code": "bundle_load_failed",
+      "message": "bundle_load_failed: component 'formatting.format-currency' artifact digest mismatch: manifest declares sha256:e6bcb6bd6052ad65472b19dd52d464641279666179b8ac724bec11c7e56089fd but the bundled artifact hashes to sha256:bed19325f5298dea814b6388a77b3b8b8d329c60fa723ca62916c7bab4fea6dd; no sidecar fallba...",
+      "output": null,
+      "events": [],
+      "error_class": "BundleRejectedError",
+      "ms": 12.8
+    },
+    {
+      "id": "m17",
+      "target": "formatting.format-currency",
+      "input_bytes": 54,
+      "stage": "completed",
+      "code": null,
+      "message": null,
+      "output": {
+        "formatted": "$12.50",
+        "supported": true
+      },
+      "events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "note": "traverse-embedder-web 0.17.1 has no security posture or signature requirement option; this is its strictest (only) mode",
+      "ms": 8.8
+    }
+  ]
+}

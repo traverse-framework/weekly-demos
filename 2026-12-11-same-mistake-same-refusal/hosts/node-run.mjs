@@ -1,0 +1,10 @@
+import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { NodeFsBundleLoader } from "traverse-embedder-web";
+import { runPack, line } from "./web-core.mjs";
+await mkdir("proof", { recursive: true });
+const pack = JSON.parse(await readFile("conformance/refusals.json", "utf8"));
+const t0 = Date.now();
+const r = await runPack({ pack, loader: new NodeFsBundleLoader(), manifestPath: "bundle/app.manifest.json", tamperedManifestPath: "bundle-tampered/app.manifest.json" });
+const proof = { host: `node ${process.version}`, engine: "V8 WebAssembly (runtime.wasm)", loader: "NodeFsBundleLoader (files)", wall_ms: Date.now() - t0, ...r };
+await writeFile("proof/node.json", JSON.stringify(proof, null, 2) + "\n");
+for (const x of r.results) console.log(line(x));

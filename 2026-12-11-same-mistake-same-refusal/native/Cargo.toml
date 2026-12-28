@@ -1,0 +1,10 @@
+[package]
+name = "refusals-native"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Native Rust host: the published traverse-embedder crate (crates.io 0.17.1), wasmtime inside.
+[dependencies]
+traverse-embedder = "=0.17.1"
+serde_json = "1"

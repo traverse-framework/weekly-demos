@@ -1,0 +1,4 @@
+# Capabilities this demo actually executes (namespace/id@version), one per line.
+# fetch.sh writes published/catalog.json with ONLY these entries (tools/minimal-catalog.mjs).
+formatting/formatting.format-currency@1.2.0
+audio/audio.privacy-risk-evaluate@1.1.1

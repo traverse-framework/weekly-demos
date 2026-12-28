@@ -1,0 +1,3405 @@
+{
+  "reference": "contract expectation (conformance/refusals.json)",
+  "pack": "traverse-refusal-conformance@0.1.0",
+  "traverse_version": "0.17.1",
+  "hosts": [
+    {
+      "key": "node",
+      "label": "Node",
+      "package": "npm traverse-embedder-web 0.17.1",
+      "host": "node v24.22.3"
+    },
+    {
+      "key": "deno",
+      "label": "Deno",
+      "package": "npm traverse-embedder-web 0.17.1",
+      "host": "deno 2.9.9 (v8 15.8.62.23-rusty)"
+    },
+    {
+      "key": "browser",
+      "label": "Chromium (headless, live page)",
+      "package": "npm traverse-embedder-web 0.17.1",
+      "host": "browser Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36"
+    },
+    {
+      "key": "native-rust",
+      "label": "Native Rust, Production",
+      "package": "crates.io traverse-embedder 0.17.1",
+      "host": "native rust linux (crates.io traverse-embedder 0.17.1, wasmtime), SecurityPosture::production"
+    },
+    {
+      "key": "native-rust-dev",
+      "label": "Native Rust, Development",
+      "package": "crates.io traverse-embedder 0.17.1",
+      "host": "native rust linux (crates.io traverse-embedder 0.17.1, wasmtime), SecurityPosture::development"
+    },
+    {
+      "key": "dotnet",
+      "label": ".NET 8",
+      "package": "NuGet TraverseEmbedder 0.17.1",
+      "host": ".NET 8.0.34 on Debian GNU/Linux 13 (trixie) (NuGet TraverseEmbedder 0.17.1, Wasmtime .NET)"
+    },
+    {
+      "key": "agent-mcp",
+      "label": "Agent host: traverse-mcp",
+      "package": "release binary traverse-mcp 0.17.1",
+      "host": "traverse-mcp 0.17.1 (agent host, native wasmtime, Mode A stdio)"
+    }
+  ],
+  "summary": {
+    "mistakes": 17,
+    "controls": 3,
+    "host_runs": 7,
+    "hosts": [
+      "node",
+      "deno",
+      "browser",
+      "native-rust",
+      "native-rust-dev",
+      "dotnet",
+      "agent-mcp"
+    ],
+    "identical_all_hosts": [],
+    "refused_everywhere_any_layer": [
+      "m05",
+      "m06",
+      "m07",
+      "m09",
+      "m10",
+      "m11",
+      "m12",
+      "m13",
+      "m14",
+      "m15",
+      "m16"
+    ],
+    "refused_before_guest_everywhere": [
+      "m10",
+      "m11",
+      "m12",
+      "m15",
+      "m16"
+    ],
+    "same_layer_all_hosts": [
+      "m10",
+      "m11",
+      "m12",
+      "m15",
+      "m16"
+    ],
+    "agree_on_all_but_one": [
+      {
+        "case": "m06",
+        "outlier": "native-rust",
+        "answer": "guest||{\"result_class\":\"invalid_request\"}"
+      },
+      {
+        "case": "m07",
+        "outlier": "native-rust",
+        "answer": "guest||{\"result_class\":\"invalid_request\"}"
+      },
+      {
+        "case": "m09",
+        "outlier": "native-rust",
+        "answer": "guest||{\"result_class\":\"invalid_request\"}"
+      },
+      {
+        "case": "m10",
+        "outlier": "agent-mcp",
+        "answer": "runtime|target_not_found|"
+      },
+      {
+        "case": "m11",
+        "outlier": "agent-mcp",
+        "answer": "runtime|target_not_found|"
+      }
+    ],
+    "web_trio_identical": [
+      "c01",
+      "c02",
+      "c03",
+      "m01",
+      "m02",
+      "m03",
+      "m04",
+      "m05",
+      "m06",
+      "m07",
+      "m08",
+      "m09",
+      "m10",
+      "m11",
+      "m12",
+      "m13",
+      "m14",
+      "m15",
+      "m16",
+      "m17"
+    ],
+    "fails_open_cells": [
+      {
+        "case": "m01",
+        "host": "dotnet",
+        "title": "Extra field the contract forbids",
+        "output": {
+          "formatted": "$12.50",
+          "supported": true
+        }
+      },
+      {
+        "case": "m02",
+        "host": "dotnet",
+        "title": "Extra field hidden inside the policy object",
+        "output": {
+          "decision": "allow",
+          "evidence_complete": true,
+          "policy_version": "p1",
+          "reason": "risk_within_threshold",
+          "risk_score_millis": 420,
+          "subject_ref": "rec-1"
+        }
+      },
+      {
+        "case": "m03",
+        "host": "dotnet",
+        "title": "Required field missing (no amount)",
+        "output": {
+          "formatted": "$0.00",
+          "supported": true
+        }
+      },
+      {
+        "case": "m04",
+        "host": "dotnet",
+        "title": "Wrong type (amount as a string)",
+        "output": {
+          "formatted": "$0.00",
+          "supported": true
+        }
+      },
+      {
+        "case": "m08",
+        "host": "dotnet",
+        "title": "String longer than maxLength (300 > 256)",
+        "output": {
+          "decision": "allow",
+          "evidence_complete": true,
+          "policy_version": "p1",
+          "reason": "risk_within_threshold",
+          "risk_score_millis": 420,
+          "subject_ref": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+        }
+      }
+    ],
+    "no_posture_cells": [
+      {
+        "case": "m17",
+        "host": "node",
+        "title": "Unsigned catalog WASM, strictest posture the host offers",
+        "output": {
+          "formatted": "$12.50",
+          "supported": true
+        }
+      },
+      {
+        "case": "m17",
+        "host": "deno",
+        "title": "Unsigned catalog WASM, strictest posture the host offers",
+        "output": {
+          "formatted": "$12.50",
+          "supported": true
+        }
+      },
+      {
+        "case": "m17",
+        "host": "browser",
+        "title": "Unsigned catalog WASM, strictest posture the host offers",
+        "output": {
+          "formatted": "$12.50",
+          "supported": true
+        }
+      },
+      {
+        "case": "m17",
+        "host": "dotnet",
+        "title": "Unsigned catalog WASM, strictest posture the host offers",
+        "output": {
+          "formatted": "$12.50",
+          "supported": true
+        }
+      },
+      {
+        "case": "m17",
+        "host": "agent-mcp",
+        "title": "Unsigned catalog WASM, strictest posture the host offers",
+        "output": {
+          "formatted": "$12.50",
+          "supported": true
+        }
+      }
+    ],
+    "guest_only_cells": [
+      {
+        "case": "m05",
+        "host": "dotnet"
+      },
+      {
+        "case": "m06",
+        "host": "node"
+      },
+      {
+        "case": "m06",
+        "host": "deno"
+      },
+      {
+        "case": "m06",
+        "host": "browser"
+      },
+      {
+        "case": "m06",
+        "host": "native-rust-dev"
+      },
+      {
+        "case": "m06",
+        "host": "dotnet"
+      },
+      {
+        "case": "m06",
+        "host": "agent-mcp"
+      },
+      {
+        "case": "m07",
+        "host": "node"
+      },
+      {
+        "case": "m07",
+        "host": "deno"
+      },
+      {
+        "case": "m07",
+        "host": "browser"
+      },
+      {
+        "case": "m07",
+        "host": "native-rust-dev"
+      },
+      {
+        "case": "m07",
+        "host": "dotnet"
+      },
+      {
+        "case": "m07",
+        "host": "agent-mcp"
+      },
+      {
+        "case": "m09",
+        "host": "node"
+      },
+      {
+        "case": "m09",
+        "host": "deno"
+      },
+      {
+        "case": "m09",
+        "host": "browser"
+      },
+      {
+        "case": "m09",
+        "host": "native-rust-dev"
+      },
+      {
+        "case": "m09",
+        "host": "dotnet"
+      },
+      {
+        "case": "m09",
+        "host": "agent-mcp"
+      }
+    ],
+    "per_host": {
+      "node": {
+        "mistakes_refused_before_guest": 11,
+        "mistakes_refused_by_guest_only": 3,
+        "mistakes_crash": 1,
+        "mistakes_host_only": 1,
+        "mistakes_fail_open": 0,
+        "mistakes_no_posture": 1,
+        "controls_pass": 2,
+        "controls_over_refused": 1
+      },
+      "deno": {
+        "mistakes_refused_before_guest": 11,
+        "mistakes_refused_by_guest_only": 3,
+        "mistakes_crash": 1,
+        "mistakes_host_only": 1,
+        "mistakes_fail_open": 0,
+        "mistakes_no_posture": 1,
+        "controls_pass": 2,
+        "controls_over_refused": 1
+      },
+      "browser": {
+        "mistakes_refused_before_guest": 11,
+        "mistakes_refused_by_guest_only": 3,
+        "mistakes_crash": 1,
+        "mistakes_host_only": 1,
+        "mistakes_fail_open": 0,
+        "mistakes_no_posture": 1,
+        "controls_pass": 2,
+        "controls_over_refused": 1
+      },
+      "native-rust": {
+        "mistakes_refused_before_guest": 17,
+        "mistakes_refused_by_guest_only": 0,
+        "mistakes_crash": 0,
+        "mistakes_host_only": 0,
+        "mistakes_fail_open": 0,
+        "mistakes_no_posture": 0,
+        "controls_pass": 0,
+        "controls_over_refused": 3
+      },
+      "native-rust-dev": {
+        "mistakes_refused_before_guest": 13,
+        "mistakes_refused_by_guest_only": 3,
+        "mistakes_crash": 1,
+        "mistakes_host_only": 0,
+        "mistakes_fail_open": 0,
+        "mistakes_no_posture": 0,
+        "controls_pass": 2,
+        "controls_over_refused": 1
+      },
+      "dotnet": {
+        "mistakes_refused_before_guest": 6,
+        "mistakes_refused_by_guest_only": 4,
+        "mistakes_crash": 1,
+        "mistakes_host_only": 0,
+        "mistakes_fail_open": 5,
+        "mistakes_no_posture": 1,
+        "controls_pass": 2,
+        "controls_over_refused": 1
+      },
+      "agent-mcp": {
+        "mistakes_refused_before_guest": 12,
+        "mistakes_refused_by_guest_only": 3,
+        "mistakes_crash": 1,
+        "mistakes_host_only": 0,
+        "mistakes_fail_open": 0,
+        "mistakes_no_posture": 1,
+        "controls_pass": 3,
+        "controls_over_refused": 0
+      }
+    },
+    "headline": "0 of 17 mistakes are refused identically on all 7 host runs. 11 of 17 are refused somewhere in the stack on every host. 5 cells fail open."
+  },
+  "cases": [
+    {
+      "id": "c01",
+      "kind": "control",
+      "title": "Valid currency format",
+      "rule": "valid input",
+      "target": "formatting.format-currency",
+      "expect": {
+        "refused": false,
+        "output": {
+          "formatted": "$12.50",
+          "supported": true
+        }
+      },
+      "cells": {
+        "node": {
+          "layer": "none",
+          "status": "pass",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "formatted": "$12.50",
+            "supported": true
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 36.7
+        },
+        "deno": {
+          "layer": "none",
+          "status": "pass",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "formatted": "$12.50",
+            "supported": true
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 45.3
+        },
+        "browser": {
+          "layer": "none",
+          "status": "pass",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "formatted": "$12.50",
+            "supported": true
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 30.4
+        },
+        "native-rust": {
+          "layer": "runtime",
+          "status": "over",
+          "stage": "event",
+          "code": "contract_violation",
+          "message": "artifact signature verification failed before execution",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 0.2
+        },
+        "native-rust-dev": {
+          "layer": "none",
+          "status": "pass",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "formatted": "$12.50",
+            "supported": true
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 12.7
+        },
+        "dotnet": {
+          "layer": "none",
+          "status": "pass",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "formatted": "$12.50",
+            "supported": true
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 811.8
+        },
+        "agent-mcp": {
+          "layer": "none",
+          "status": "pass",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "formatted": "$12.50",
+            "supported": true
+          },
+          "note": null,
+          "warnings": [
+            "unsigned_local_dev_artifact"
+          ],
+          "events": [
+            "mcp_stdio_server_entrypoint_execution",
+            "result.status=completed"
+          ],
+          "ms": 18
+        }
+      },
+      "row": {
+        "identical": false,
+        "same_layer": false,
+        "refused_everywhere": false,
+        "refused_before_guest_everywhere": false,
+        "fails_open": [],
+        "agree_with_contract": [
+          "node",
+          "deno",
+          "browser",
+          "native-rust-dev",
+          "dotnet",
+          "agent-mcp"
+        ],
+        "codes": [
+          "(ran)",
+          "contract_violation"
+        ],
+        "largest_agreeing_group": {
+          "answer": "none||{\"formatted\":\"$12.50\",\"supported\":true}",
+          "hosts": [
+            "node",
+            "deno",
+            "browser",
+            "native-rust-dev",
+            "dotnet",
+            "agent-mcp"
+          ],
+          "outliers": [
+            "native-rust"
+          ]
+        },
+        "web_trio_identical": true
+      }
+    },
+    {
+      "id": "c02",
+      "kind": "control",
+      "title": "Valid privacy decision",
+      "rule": "valid input",
+      "target": "audio.privacy-risk-evaluate",
+      "expect": {
+        "refused": false,
+        "output_subset": {
+          "decision": "allow"
+        }
+      },
+      "cells": {
+        "node": {
+          "layer": "none",
+          "status": "pass",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "decision": "allow",
+            "evidence_complete": true,
+            "policy_version": "p1",
+            "reason": "risk_within_threshold",
+            "risk_score_millis": 420,
+            "subject_ref": "rec-1"
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 5.4
+        },
+        "deno": {
+          "layer": "none",
+          "status": "pass",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "decision": "allow",
+            "evidence_complete": true,
+            "policy_version": "p1",
+            "reason": "risk_within_threshold",
+            "risk_score_millis": 420,
+            "subject_ref": "rec-1"
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 8.4
+        },
+        "browser": {
+          "layer": "none",
+          "status": "pass",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "decision": "allow",
+            "evidence_complete": true,
+            "policy_version": "p1",
+            "reason": "risk_within_threshold",
+            "risk_score_millis": 420,
+            "subject_ref": "rec-1"
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 4.8
+        },
+        "native-rust": {
+          "layer": "runtime",
+          "status": "over",
+          "stage": "event",
+          "code": "contract_violation",
+          "message": "artifact signature verification failed before execution",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 0.1
+        },
+        "native-rust-dev": {
+          "layer": "none",
+          "status": "pass",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "decision": "allow",
+            "evidence_complete": true,
+            "policy_version": "p1",
+            "reason": "risk_within_threshold",
+            "risk_score_millis": 420,
+            "subject_ref": "rec-1"
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 5.7
+        },
+        "dotnet": {
+          "layer": "none",
+          "status": "pass",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "decision": "allow",
+            "evidence_complete": true,
+            "policy_version": "p1",
+            "reason": "risk_within_threshold",
+            "risk_score_millis": 420,
+            "subject_ref": "rec-1"
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 714.9
+        },
+        "agent-mcp": {
+          "layer": "none",
+          "status": "pass",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "decision": "allow",
+            "evidence_complete": true,
+            "policy_version": "p1",
+            "reason": "risk_within_threshold",
+            "risk_score_millis": 420,
+            "subject_ref": "rec-1"
+          },
+          "note": null,
+          "warnings": [
+            "unsigned_local_dev_artifact"
+          ],
+          "events": [
+            "mcp_stdio_server_entrypoint_execution",
+            "result.status=completed"
+          ],
+          "ms": 12
+        }
+      },
+      "row": {
+        "identical": false,
+        "same_layer": false,
+        "refused_everywhere": false,
+        "refused_before_guest_everywhere": false,
+        "fails_open": [],
+        "agree_with_contract": [
+          "node",
+          "deno",
+          "browser",
+          "native-rust-dev",
+          "dotnet",
+          "agent-mcp"
+        ],
+        "codes": [
+          "(ran)",
+          "contract_violation"
+        ],
+        "largest_agreeing_group": {
+          "answer": "none||{\"decision\":\"allow\",\"evidence_complete\":true,\"policy_version\":\"p1\",\"reason\":\"risk_within_threshold\",\"risk_score_millis\":420,\"subject_ref\":\"rec-1\"}",
+          "hosts": [
+            "node",
+            "deno",
+            "browser",
+            "native-rust-dev",
+            "dotnet",
+            "agent-mcp"
+          ],
+          "outliers": [
+            "native-rust"
+          ]
+        },
+        "web_trio_identical": true
+      }
+    },
+    {
+      "id": "c03",
+      "kind": "control",
+      "title": "Same call, exact version pinned (id@version)",
+      "rule": "catalog reference namespace/id@version names exactly this capability",
+      "target": "formatting.format-currency@1.2.0",
+      "expect": {
+        "refused": false,
+        "output": {
+          "formatted": "$12.50",
+          "supported": true
+        }
+      },
+      "cells": {
+        "node": {
+          "layer": "runtime",
+          "status": "over",
+          "stage": "submit",
+          "code": "target_not_found",
+          "message": "'formatting.format-currency@1.2.0' is neither a bundled workflow nor a bundled capability",
+          "output": null,
+          "note": null,
+          "events": [
+            "error"
+          ],
+          "ms": 2.4
+        },
+        "deno": {
+          "layer": "runtime",
+          "status": "over",
+          "stage": "submit",
+          "code": "target_not_found",
+          "message": "'formatting.format-currency@1.2.0' is neither a bundled workflow nor a bundled capability",
+          "output": null,
+          "note": null,
+          "events": [
+            "error"
+          ],
+          "ms": 4.3
+        },
+        "browser": {
+          "layer": "runtime",
+          "status": "over",
+          "stage": "submit",
+          "code": "target_not_found",
+          "message": "'formatting.format-currency@1.2.0' is neither a bundled workflow nor a bundled capability",
+          "output": null,
+          "note": null,
+          "events": [
+            "error"
+          ],
+          "ms": 0.2
+        },
+        "native-rust": {
+          "layer": "runtime",
+          "status": "over",
+          "stage": "submit",
+          "code": "target_not_found",
+          "message": "'formatting.format-currency@1.2.0' is neither a bundled workflow nor a bundled capability",
+          "output": null,
+          "note": null,
+          "events": [
+            "error"
+          ],
+          "ms": 0
+        },
+        "native-rust-dev": {
+          "layer": "runtime",
+          "status": "over",
+          "stage": "submit",
+          "code": "target_not_found",
+          "message": "'formatting.format-currency@1.2.0' is neither a bundled workflow nor a bundled capability",
+          "output": null,
+          "note": null,
+          "events": [
+            "error"
+          ],
+          "ms": 0
+        },
+        "dotnet": {
+          "layer": "runtime",
+          "status": "over",
+          "stage": "submit",
+          "code": "target_not_found",
+          "message": "{\"error\":\"target_not_found\",\"session_id\":\"\",\"status\":\"rejected\"}",
+          "output": null,
+          "note": null,
+          "events": [],
+          "ms": 698.7
+        },
+        "agent-mcp": {
+          "layer": "none",
+          "status": "pass",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "formatted": "$12.50",
+            "supported": true
+          },
+          "note": null,
+          "warnings": [
+            "unsigned_local_dev_artifact"
+          ],
+          "events": [
+            "mcp_stdio_server_entrypoint_execution",
+            "result.status=completed"
+          ],
+          "ms": 18
+        }
+      },
+      "row": {
+        "identical": false,
+        "same_layer": false,
+        "refused_everywhere": false,
+        "refused_before_guest_everywhere": false,
+        "fails_open": [],
+        "agree_with_contract": [
+          "agent-mcp"
+        ],
+        "codes": [
+          "target_not_found",
+          "(ran)"
+        ],
+        "largest_agreeing_group": {
+          "answer": "runtime|target_not_found|",
+          "hosts": [
+            "node",
+            "deno",
+            "browser",
+            "native-rust",
+            "native-rust-dev",
+            "dotnet"
+          ],
+          "outliers": [
+            "agent-mcp"
+          ]
+        },
+        "web_trio_identical": true
+      }
+    },
+    {
+      "id": "m01",
+      "kind": "mistake",
+      "title": "Extra field the contract forbids",
+      "rule": "inputs.schema additionalProperties: false",
+      "target": "formatting.format-currency",
+      "expect": {
+        "refused": true,
+        "layer": "runtime",
+        "suggested_code": "invalid_input"
+      },
+      "cells": {
+        "node": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "invalid_input",
+          "message": "capability input does not satisfy the contract inputs.schema",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 2.3
+        },
+        "deno": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "invalid_input",
+          "message": "capability input does not satisfy the contract inputs.schema",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 4.3
+        },
+        "browser": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "invalid_input",
+          "message": "capability input does not satisfy the contract inputs.schema",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 8.4
+        },
+        "native-rust": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "contract_violation",
+          "message": "artifact signature verification failed before execution",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 0.1
+        },
+        "native-rust-dev": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "request_invalid",
+          "message": "runtime request input does not satisfy the selected capability input contract",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 0.2
+        },
+        "dotnet": {
+          "layer": "none",
+          "status": "open",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "formatted": "$12.50",
+            "supported": true
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 706.5
+        },
+        "agent-mcp": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "execution_failed",
+          "message": "McpError { code: InvalidRequest, message: \"runtime request input does not satisfy the selected capability input contract\" }",
+          "output": null,
+          "note": null,
+          "events": [
+            "mcp_stdio_server_error"
+          ],
+          "ms": 4
+        }
+      },
+      "row": {
+        "identical": false,
+        "same_layer": false,
+        "refused_everywhere": false,
+        "refused_before_guest_everywhere": false,
+        "fails_open": [
+          "dotnet"
+        ],
+        "agree_with_contract": [
+          "node",
+          "deno",
+          "browser",
+          "native-rust",
+          "native-rust-dev",
+          "agent-mcp"
+        ],
+        "codes": [
+          "invalid_input",
+          "contract_violation",
+          "request_invalid",
+          "(ran)",
+          "execution_failed"
+        ],
+        "largest_agreeing_group": {
+          "answer": "runtime|invalid_input|",
+          "hosts": [
+            "node",
+            "deno",
+            "browser"
+          ],
+          "outliers": [
+            "native-rust",
+            "native-rust-dev",
+            "dotnet",
+            "agent-mcp"
+          ]
+        },
+        "web_trio_identical": true
+      }
+    },
+    {
+      "id": "m02",
+      "kind": "mistake",
+      "title": "Extra field hidden inside the policy object",
+      "rule": "inputs.schema.properties.policy additionalProperties: false",
+      "target": "audio.privacy-risk-evaluate",
+      "expect": {
+        "refused": true,
+        "layer": "runtime",
+        "suggested_code": "invalid_input"
+      },
+      "cells": {
+        "node": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "invalid_input",
+          "message": "capability input does not satisfy the contract inputs.schema",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 2.3
+        },
+        "deno": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "invalid_input",
+          "message": "capability input does not satisfy the contract inputs.schema",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 4.3
+        },
+        "browser": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "invalid_input",
+          "message": "capability input does not satisfy the contract inputs.schema",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 8.2
+        },
+        "native-rust": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "contract_violation",
+          "message": "artifact signature verification failed before execution",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 0.1
+        },
+        "native-rust-dev": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "request_invalid",
+          "message": "runtime request input does not satisfy the selected capability input contract",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 0.1
+        },
+        "dotnet": {
+          "layer": "none",
+          "status": "open",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "decision": "allow",
+            "evidence_complete": true,
+            "policy_version": "p1",
+            "reason": "risk_within_threshold",
+            "risk_score_millis": 420,
+            "subject_ref": "rec-1"
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 692.6
+        },
+        "agent-mcp": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "execution_failed",
+          "message": "McpError { code: InvalidRequest, message: \"runtime request input does not satisfy the selected capability input contract\" }",
+          "output": null,
+          "note": null,
+          "events": [
+            "mcp_stdio_server_error"
+          ],
+          "ms": 4
+        }
+      },
+      "row": {
+        "identical": false,
+        "same_layer": false,
+        "refused_everywhere": false,
+        "refused_before_guest_everywhere": false,
+        "fails_open": [
+          "dotnet"
+        ],
+        "agree_with_contract": [
+          "node",
+          "deno",
+          "browser",
+          "native-rust",
+          "native-rust-dev",
+          "agent-mcp"
+        ],
+        "codes": [
+          "invalid_input",
+          "contract_violation",
+          "request_invalid",
+          "(ran)",
+          "execution_failed"
+        ],
+        "largest_agreeing_group": {
+          "answer": "runtime|invalid_input|",
+          "hosts": [
+            "node",
+            "deno",
+            "browser"
+          ],
+          "outliers": [
+            "native-rust",
+            "native-rust-dev",
+            "dotnet",
+            "agent-mcp"
+          ]
+        },
+        "web_trio_identical": true
+      }
+    },
+    {
+      "id": "m03",
+      "kind": "mistake",
+      "title": "Required field missing (no amount)",
+      "rule": "inputs.schema required: [amount, currency_code]",
+      "target": "formatting.format-currency",
+      "expect": {
+        "refused": true,
+        "layer": "runtime",
+        "suggested_code": "invalid_input"
+      },
+      "cells": {
+        "node": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "invalid_input",
+          "message": "capability input does not satisfy the contract inputs.schema",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 2.2
+        },
+        "deno": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "invalid_input",
+          "message": "capability input does not satisfy the contract inputs.schema",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 4.2
+        },
+        "browser": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "invalid_input",
+          "message": "capability input does not satisfy the contract inputs.schema",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 8.3
+        },
+        "native-rust": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "contract_violation",
+          "message": "artifact signature verification failed before execution",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 0.1
+        },
+        "native-rust-dev": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "request_invalid",
+          "message": "runtime request input does not satisfy the selected capability input contract",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 0.1
+        },
+        "dotnet": {
+          "layer": "none",
+          "status": "open",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "formatted": "$0.00",
+            "supported": true
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 722.8
+        },
+        "agent-mcp": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "execution_failed",
+          "message": "McpError { code: InvalidRequest, message: \"runtime request input does not satisfy the selected capability input contract\" }",
+          "output": null,
+          "note": null,
+          "events": [
+            "mcp_stdio_server_error"
+          ],
+          "ms": 4
+        }
+      },
+      "row": {
+        "identical": false,
+        "same_layer": false,
+        "refused_everywhere": false,
+        "refused_before_guest_everywhere": false,
+        "fails_open": [
+          "dotnet"
+        ],
+        "agree_with_contract": [
+          "node",
+          "deno",
+          "browser",
+          "native-rust",
+          "native-rust-dev",
+          "agent-mcp"
+        ],
+        "codes": [
+          "invalid_input",
+          "contract_violation",
+          "request_invalid",
+          "(ran)",
+          "execution_failed"
+        ],
+        "largest_agreeing_group": {
+          "answer": "runtime|invalid_input|",
+          "hosts": [
+            "node",
+            "deno",
+            "browser"
+          ],
+          "outliers": [
+            "native-rust",
+            "native-rust-dev",
+            "dotnet",
+            "agent-mcp"
+          ]
+        },
+        "web_trio_identical": true
+      }
+    },
+    {
+      "id": "m04",
+      "kind": "mistake",
+      "title": "Wrong type (amount as a string)",
+      "rule": "amount type: number",
+      "target": "formatting.format-currency",
+      "expect": {
+        "refused": true,
+        "layer": "runtime",
+        "suggested_code": "invalid_input"
+      },
+      "cells": {
+        "node": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "invalid_input",
+          "message": "capability input does not satisfy the contract inputs.schema",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 2.2
+        },
+        "deno": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "invalid_input",
+          "message": "capability input does not satisfy the contract inputs.schema",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 4.2
+        },
+        "browser": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "invalid_input",
+          "message": "capability input does not satisfy the contract inputs.schema",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 8.1
+        },
+        "native-rust": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "contract_violation",
+          "message": "artifact signature verification failed before execution",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 0.1
+        },
+        "native-rust-dev": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "request_invalid",
+          "message": "runtime request input does not satisfy the selected capability input contract",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 0.1
+        },
+        "dotnet": {
+          "layer": "none",
+          "status": "open",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "formatted": "$0.00",
+            "supported": true
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 704
+        },
+        "agent-mcp": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "execution_failed",
+          "message": "McpError { code: InvalidRequest, message: \"runtime request input does not satisfy the selected capability input contract\" }",
+          "output": null,
+          "note": null,
+          "events": [
+            "mcp_stdio_server_error"
+          ],
+          "ms": 4
+        }
+      },
+      "row": {
+        "identical": false,
+        "same_layer": false,
+        "refused_everywhere": false,
+        "refused_before_guest_everywhere": false,
+        "fails_open": [
+          "dotnet"
+        ],
+        "agree_with_contract": [
+          "node",
+          "deno",
+          "browser",
+          "native-rust",
+          "native-rust-dev",
+          "agent-mcp"
+        ],
+        "codes": [
+          "invalid_input",
+          "contract_violation",
+          "request_invalid",
+          "(ran)",
+          "execution_failed"
+        ],
+        "largest_agreeing_group": {
+          "answer": "runtime|invalid_input|",
+          "hosts": [
+            "node",
+            "deno",
+            "browser"
+          ],
+          "outliers": [
+            "native-rust",
+            "native-rust-dev",
+            "dotnet",
+            "agent-mcp"
+          ]
+        },
+        "web_trio_identical": true
+      }
+    },
+    {
+      "id": "m05",
+      "kind": "mistake",
+      "title": "Fraction where an integer is required",
+      "rule": "risk_score_millis type: integer",
+      "target": "audio.privacy-risk-evaluate",
+      "expect": {
+        "refused": true,
+        "layer": "runtime",
+        "suggested_code": "invalid_input"
+      },
+      "cells": {
+        "node": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "invalid_input",
+          "message": "capability input does not satisfy the contract inputs.schema",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 2.2
+        },
+        "deno": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "invalid_input",
+          "message": "capability input does not satisfy the contract inputs.schema",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 4.2
+        },
+        "browser": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "invalid_input",
+          "message": "capability input does not satisfy the contract inputs.schema",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 8.2
+        },
+        "native-rust": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "contract_violation",
+          "message": "artifact signature verification failed before execution",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 0.1
+        },
+        "native-rust-dev": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "request_invalid",
+          "message": "runtime request input does not satisfy the selected capability input contract",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 0.1
+        },
+        "dotnet": {
+          "layer": "guest",
+          "status": "guest",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "result_class": "invalid_request"
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 696.8
+        },
+        "agent-mcp": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "execution_failed",
+          "message": "McpError { code: InvalidRequest, message: \"runtime request input does not satisfy the selected capability input contract\" }",
+          "output": null,
+          "note": null,
+          "events": [
+            "mcp_stdio_server_error"
+          ],
+          "ms": 4
+        }
+      },
+      "row": {
+        "identical": false,
+        "same_layer": false,
+        "refused_everywhere": true,
+        "refused_before_guest_everywhere": false,
+        "fails_open": [],
+        "agree_with_contract": [
+          "node",
+          "deno",
+          "browser",
+          "native-rust",
+          "native-rust-dev",
+          "agent-mcp"
+        ],
+        "codes": [
+          "invalid_input",
+          "contract_violation",
+          "request_invalid",
+          "(guest refusal)",
+          "execution_failed"
+        ],
+        "largest_agreeing_group": {
+          "answer": "runtime|invalid_input|",
+          "hosts": [
+            "node",
+            "deno",
+            "browser"
+          ],
+          "outliers": [
+            "native-rust",
+            "native-rust-dev",
+            "dotnet",
+            "agent-mcp"
+          ]
+        },
+        "web_trio_identical": true
+      }
+    },
+    {
+      "id": "m06",
+      "kind": "mistake",
+      "title": "Number above the contract maximum (5000 > 1000)",
+      "rule": "risk_score_millis maximum: 1000",
+      "target": "audio.privacy-risk-evaluate",
+      "expect": {
+        "refused": true,
+        "layer": "runtime",
+        "suggested_code": "invalid_input"
+      },
+      "cells": {
+        "node": {
+          "layer": "guest",
+          "status": "guest",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "result_class": "invalid_request"
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 4.6
+        },
+        "deno": {
+          "layer": "guest",
+          "status": "guest",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "result_class": "invalid_request"
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 6.7
+        },
+        "browser": {
+          "layer": "guest",
+          "status": "guest",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "result_class": "invalid_request"
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 11.5
+        },
+        "native-rust": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "contract_violation",
+          "message": "artifact signature verification failed before execution",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 0.1
+        },
+        "native-rust-dev": {
+          "layer": "guest",
+          "status": "guest",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "result_class": "invalid_request"
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 0.4
+        },
+        "dotnet": {
+          "layer": "guest",
+          "status": "guest",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "result_class": "invalid_request"
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 719.6
+        },
+        "agent-mcp": {
+          "layer": "guest",
+          "status": "guest",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "result_class": "invalid_request"
+          },
+          "note": null,
+          "warnings": [
+            "unsigned_local_dev_artifact"
+          ],
+          "events": [
+            "mcp_stdio_server_entrypoint_execution",
+            "result.status=completed"
+          ],
+          "ms": 11
+        }
+      },
+      "row": {
+        "identical": false,
+        "same_layer": false,
+        "refused_everywhere": true,
+        "refused_before_guest_everywhere": false,
+        "fails_open": [],
+        "agree_with_contract": [
+          "native-rust"
+        ],
+        "codes": [
+          "(guest refusal)",
+          "contract_violation"
+        ],
+        "largest_agreeing_group": {
+          "answer": "guest||{\"result_class\":\"invalid_request\"}",
+          "hosts": [
+            "node",
+            "deno",
+            "browser",
+            "native-rust-dev",
+            "dotnet",
+            "agent-mcp"
+          ],
+          "outliers": [
+            "native-rust"
+          ]
+        },
+        "web_trio_identical": true
+      }
+    },
+    {
+      "id": "m07",
+      "kind": "mistake",
+      "title": "Empty string where minLength is 1",
+      "rule": "subject_ref minLength: 1",
+      "target": "audio.privacy-risk-evaluate",
+      "expect": {
+        "refused": true,
+        "layer": "runtime",
+        "suggested_code": "invalid_input"
+      },
+      "cells": {
+        "node": {
+          "layer": "guest",
+          "status": "guest",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "result_class": "invalid_request"
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 4.5
+        },
+        "deno": {
+          "layer": "guest",
+          "status": "guest",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "result_class": "invalid_request"
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 6.2
+        },
+        "browser": {
+          "layer": "guest",
+          "status": "guest",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "result_class": "invalid_request"
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 10.2
+        },
+        "native-rust": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "contract_violation",
+          "message": "artifact signature verification failed before execution",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 0.1
+        },
+        "native-rust-dev": {
+          "layer": "guest",
+          "status": "guest",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "result_class": "invalid_request"
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 0.3
+        },
+        "dotnet": {
+          "layer": "guest",
+          "status": "guest",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "result_class": "invalid_request"
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 699.3
+        },
+        "agent-mcp": {
+          "layer": "guest",
+          "status": "guest",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "result_class": "invalid_request"
+          },
+          "note": null,
+          "warnings": [
+            "unsigned_local_dev_artifact"
+          ],
+          "events": [
+            "mcp_stdio_server_entrypoint_execution",
+            "result.status=completed"
+          ],
+          "ms": 13
+        }
+      },
+      "row": {
+        "identical": false,
+        "same_layer": false,
+        "refused_everywhere": true,
+        "refused_before_guest_everywhere": false,
+        "fails_open": [],
+        "agree_with_contract": [
+          "native-rust"
+        ],
+        "codes": [
+          "(guest refusal)",
+          "contract_violation"
+        ],
+        "largest_agreeing_group": {
+          "answer": "guest||{\"result_class\":\"invalid_request\"}",
+          "hosts": [
+            "node",
+            "deno",
+            "browser",
+            "native-rust-dev",
+            "dotnet",
+            "agent-mcp"
+          ],
+          "outliers": [
+            "native-rust"
+          ]
+        },
+        "web_trio_identical": true
+      }
+    },
+    {
+      "id": "m08",
+      "kind": "mistake",
+      "title": "String longer than maxLength (300 > 256)",
+      "rule": "subject_ref maxLength: 256",
+      "target": "audio.privacy-risk-evaluate",
+      "expect": {
+        "refused": true,
+        "layer": "runtime",
+        "suggested_code": "invalid_input"
+      },
+      "cells": {
+        "node": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "invalid_input",
+          "message": "capability input does not satisfy the contract inputs.schema",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 2.2
+        },
+        "deno": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "invalid_input",
+          "message": "capability input does not satisfy the contract inputs.schema",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 4.3
+        },
+        "browser": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "invalid_input",
+          "message": "capability input does not satisfy the contract inputs.schema",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 8.3
+        },
+        "native-rust": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "contract_violation",
+          "message": "artifact signature verification failed before execution",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 0.1
+        },
+        "native-rust-dev": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "request_invalid",
+          "message": "runtime request input does not satisfy the selected capability input contract",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 0.1
+        },
+        "dotnet": {
+          "layer": "none",
+          "status": "open",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "decision": "allow",
+            "evidence_complete": true,
+            "policy_version": "p1",
+            "reason": "risk_within_threshold",
+            "risk_score_millis": 420,
+            "subject_ref": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 733.9
+        },
+        "agent-mcp": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "execution_failed",
+          "message": "McpError { code: InvalidRequest, message: \"runtime request input does not satisfy the selected capability input contract\" }",
+          "output": null,
+          "note": null,
+          "events": [
+            "mcp_stdio_server_error"
+          ],
+          "ms": 4
+        }
+      },
+      "row": {
+        "identical": false,
+        "same_layer": false,
+        "refused_everywhere": false,
+        "refused_before_guest_everywhere": false,
+        "fails_open": [
+          "dotnet"
+        ],
+        "agree_with_contract": [
+          "node",
+          "deno",
+          "browser",
+          "native-rust",
+          "native-rust-dev",
+          "agent-mcp"
+        ],
+        "codes": [
+          "invalid_input",
+          "contract_violation",
+          "request_invalid",
+          "(ran)",
+          "execution_failed"
+        ],
+        "largest_agreeing_group": {
+          "answer": "runtime|invalid_input|",
+          "hosts": [
+            "node",
+            "deno",
+            "browser"
+          ],
+          "outliers": [
+            "native-rust",
+            "native-rust-dev",
+            "dotnet",
+            "agent-mcp"
+          ]
+        },
+        "web_trio_identical": true
+      }
+    },
+    {
+      "id": "m09",
+      "kind": "mistake",
+      "title": "Value outside the enum (\"maybe\")",
+      "rule": "incomplete_evidence_action enum: [allow, deny, review_required]",
+      "target": "audio.privacy-risk-evaluate",
+      "expect": {
+        "refused": true,
+        "layer": "runtime",
+        "suggested_code": "invalid_input"
+      },
+      "cells": {
+        "node": {
+          "layer": "guest",
+          "status": "guest",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "result_class": "invalid_request"
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 4.6
+        },
+        "deno": {
+          "layer": "guest",
+          "status": "guest",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "result_class": "invalid_request"
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 6.7
+        },
+        "browser": {
+          "layer": "guest",
+          "status": "guest",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "result_class": "invalid_request"
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 10.3
+        },
+        "native-rust": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "contract_violation",
+          "message": "artifact signature verification failed before execution",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 0.1
+        },
+        "native-rust-dev": {
+          "layer": "guest",
+          "status": "guest",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "result_class": "invalid_request"
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 0.3
+        },
+        "dotnet": {
+          "layer": "guest",
+          "status": "guest",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "result_class": "invalid_request"
+          },
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 737.8
+        },
+        "agent-mcp": {
+          "layer": "guest",
+          "status": "guest",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "result_class": "invalid_request"
+          },
+          "note": null,
+          "warnings": [
+            "unsigned_local_dev_artifact"
+          ],
+          "events": [
+            "mcp_stdio_server_entrypoint_execution",
+            "result.status=completed"
+          ],
+          "ms": 12
+        }
+      },
+      "row": {
+        "identical": false,
+        "same_layer": false,
+        "refused_everywhere": true,
+        "refused_before_guest_everywhere": false,
+        "fails_open": [],
+        "agree_with_contract": [
+          "native-rust"
+        ],
+        "codes": [
+          "(guest refusal)",
+          "contract_violation"
+        ],
+        "largest_agreeing_group": {
+          "answer": "guest||{\"result_class\":\"invalid_request\"}",
+          "hosts": [
+            "node",
+            "deno",
+            "browser",
+            "native-rust-dev",
+            "dotnet",
+            "agent-mcp"
+          ],
+          "outliers": [
+            "native-rust"
+          ]
+        },
+        "web_trio_identical": true
+      }
+    },
+    {
+      "id": "m10",
+      "kind": "mistake",
+      "title": "Capability that does not exist",
+      "rule": "only bundled / registered capabilities resolve",
+      "target": "formatting.format-money",
+      "expect": {
+        "refused": true,
+        "layer": "runtime",
+        "suggested_code": "target_not_found"
+      },
+      "cells": {
+        "node": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "target_not_found",
+          "message": "'formatting.format-money' is neither a bundled workflow nor a bundled capability",
+          "output": null,
+          "note": null,
+          "events": [
+            "error"
+          ],
+          "ms": 2.2
+        },
+        "deno": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "target_not_found",
+          "message": "'formatting.format-money' is neither a bundled workflow nor a bundled capability",
+          "output": null,
+          "note": null,
+          "events": [
+            "error"
+          ],
+          "ms": 4.2
+        },
+        "browser": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "target_not_found",
+          "message": "'formatting.format-money' is neither a bundled workflow nor a bundled capability",
+          "output": null,
+          "note": null,
+          "events": [
+            "error"
+          ],
+          "ms": 8.2
+        },
+        "native-rust": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "target_not_found",
+          "message": "'formatting.format-money' is neither a bundled workflow nor a bundled capability",
+          "output": null,
+          "note": null,
+          "events": [
+            "error"
+          ],
+          "ms": 0
+        },
+        "native-rust-dev": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "target_not_found",
+          "message": "'formatting.format-money' is neither a bundled workflow nor a bundled capability",
+          "output": null,
+          "note": null,
+          "events": [
+            "error"
+          ],
+          "ms": 0
+        },
+        "dotnet": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "target_not_found",
+          "message": "{\"error\":\"target_not_found\",\"session_id\":\"\",\"status\":\"rejected\"}",
+          "output": null,
+          "note": null,
+          "events": [],
+          "ms": 696.8
+        },
+        "agent-mcp": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "not_found",
+          "message": "capability entrypoint formatting.format-money@1.0.0 was not found",
+          "output": null,
+          "note": null,
+          "events": [
+            "mcp_stdio_server_error"
+          ],
+          "ms": 3
+        }
+      },
+      "row": {
+        "identical": false,
+        "same_layer": true,
+        "refused_everywhere": true,
+        "refused_before_guest_everywhere": true,
+        "fails_open": [],
+        "agree_with_contract": [
+          "node",
+          "deno",
+          "browser",
+          "native-rust",
+          "native-rust-dev",
+          "dotnet",
+          "agent-mcp"
+        ],
+        "codes": [
+          "target_not_found",
+          "not_found"
+        ],
+        "largest_agreeing_group": {
+          "answer": "runtime|target_not_found|",
+          "hosts": [
+            "node",
+            "deno",
+            "browser",
+            "native-rust",
+            "native-rust-dev",
+            "dotnet"
+          ],
+          "outliers": [
+            "agent-mcp"
+          ]
+        },
+        "web_trio_identical": true
+      }
+    },
+    {
+      "id": "m11",
+      "kind": "mistake",
+      "title": "Version that does not exist (@9.9.9)",
+      "rule": "exact version must resolve",
+      "target": "formatting.format-currency@9.9.9",
+      "expect": {
+        "refused": true,
+        "layer": "runtime",
+        "suggested_code": "target_not_found"
+      },
+      "cells": {
+        "node": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "target_not_found",
+          "message": "'formatting.format-currency@9.9.9' is neither a bundled workflow nor a bundled capability",
+          "output": null,
+          "note": null,
+          "events": [
+            "error"
+          ],
+          "ms": 2.1
+        },
+        "deno": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "target_not_found",
+          "message": "'formatting.format-currency@9.9.9' is neither a bundled workflow nor a bundled capability",
+          "output": null,
+          "note": null,
+          "events": [
+            "error"
+          ],
+          "ms": 4.1
+        },
+        "browser": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "target_not_found",
+          "message": "'formatting.format-currency@9.9.9' is neither a bundled workflow nor a bundled capability",
+          "output": null,
+          "note": null,
+          "events": [
+            "error"
+          ],
+          "ms": 8.2
+        },
+        "native-rust": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "target_not_found",
+          "message": "'formatting.format-currency@9.9.9' is neither a bundled workflow nor a bundled capability",
+          "output": null,
+          "note": null,
+          "events": [
+            "error"
+          ],
+          "ms": 0
+        },
+        "native-rust-dev": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "target_not_found",
+          "message": "'formatting.format-currency@9.9.9' is neither a bundled workflow nor a bundled capability",
+          "output": null,
+          "note": null,
+          "events": [
+            "error"
+          ],
+          "ms": 0
+        },
+        "dotnet": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "target_not_found",
+          "message": "{\"error\":\"target_not_found\",\"session_id\":\"\",\"status\":\"rejected\"}",
+          "output": null,
+          "note": null,
+          "events": [],
+          "ms": 731
+        },
+        "agent-mcp": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "not_found",
+          "message": "capability entrypoint formatting.format-currency@9.9.9 was not found",
+          "output": null,
+          "note": null,
+          "events": [
+            "mcp_stdio_server_error"
+          ],
+          "ms": 4
+        }
+      },
+      "row": {
+        "identical": false,
+        "same_layer": true,
+        "refused_everywhere": true,
+        "refused_before_guest_everywhere": true,
+        "fails_open": [],
+        "agree_with_contract": [
+          "node",
+          "deno",
+          "browser",
+          "native-rust",
+          "native-rust-dev",
+          "dotnet",
+          "agent-mcp"
+        ],
+        "codes": [
+          "target_not_found",
+          "not_found"
+        ],
+        "largest_agreeing_group": {
+          "answer": "runtime|target_not_found|",
+          "hosts": [
+            "node",
+            "deno",
+            "browser",
+            "native-rust",
+            "native-rust-dev",
+            "dotnet"
+          ],
+          "outliers": [
+            "agent-mcp"
+          ]
+        },
+        "web_trio_identical": true
+      }
+    },
+    {
+      "id": "m12",
+      "kind": "mistake",
+      "title": "Lone surrogate (not valid Unicode)",
+      "rule": "input must be RFC 8785 canonicalizable",
+      "target": "formatting.format-currency",
+      "expect": {
+        "refused": true,
+        "layer": "runtime",
+        "suggested_code": "input_not_canonicalizable"
+      },
+      "cells": {
+        "node": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "execution_failed",
+          "message": "input_not_canonicalizable: input contains a string that is not valid Unicode",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 3.1
+        },
+        "deno": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "execution_failed",
+          "message": "input_not_canonicalizable: input contains a string that is not valid Unicode",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 4.8
+        },
+        "browser": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "execution_failed",
+          "message": "input_not_canonicalizable: input contains a string that is not valid Unicode",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 8.9
+        },
+        "native-rust": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "input_not_canonicalizable",
+          "message": "input_not_canonicalizable: input contains a string that is not valid Unicode",
+          "output": null,
+          "note": null,
+          "events": [
+            "error"
+          ],
+          "ms": 0
+        },
+        "native-rust-dev": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "input_not_canonicalizable",
+          "message": "input_not_canonicalizable: input contains a string that is not valid Unicode",
+          "output": null,
+          "note": null,
+          "events": [
+            "error"
+          ],
+          "ms": 0
+        },
+        "dotnet": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "input_not_canonicalizable",
+          "message": "input_not_canonicalizable: input contains a string that is not valid Unicode",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 721.9
+        },
+        "agent-mcp": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "input_not_canonicalizable",
+          "message": "input_not_canonicalizable: input contains a string that is not valid Unicode",
+          "output": null,
+          "note": null,
+          "events": [
+            "mcp_stdio_server_error"
+          ],
+          "ms": 3
+        }
+      },
+      "row": {
+        "identical": false,
+        "same_layer": true,
+        "refused_everywhere": true,
+        "refused_before_guest_everywhere": true,
+        "fails_open": [],
+        "agree_with_contract": [
+          "node",
+          "deno",
+          "browser",
+          "native-rust",
+          "native-rust-dev",
+          "dotnet",
+          "agent-mcp"
+        ],
+        "codes": [
+          "execution_failed",
+          "input_not_canonicalizable"
+        ],
+        "largest_agreeing_group": {
+          "answer": "runtime|input_not_canonicalizable|",
+          "hosts": [
+            "native-rust",
+            "native-rust-dev",
+            "dotnet",
+            "agent-mcp"
+          ],
+          "outliers": [
+            "node",
+            "deno",
+            "browser"
+          ]
+        },
+        "web_trio_identical": true
+      }
+    },
+    {
+      "id": "m13",
+      "kind": "mistake",
+      "title": "Oversized input (2 MB string)",
+      "rule": "host input size limit; the guest should never be handed it",
+      "target": "formatting.format-currency",
+      "expect": {
+        "refused": true,
+        "layer": "runtime",
+        "suggested_code": "input_limit_exceeded"
+      },
+      "cells": {
+        "node": {
+          "layer": "crash",
+          "status": "crash",
+          "stage": "event",
+          "code": "execution_failed",
+          "message": "execution: Exited with i32 exit status 2\n",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 41.3
+        },
+        "deno": {
+          "layer": "crash",
+          "status": "crash",
+          "stage": "event",
+          "code": "execution_failed",
+          "message": "execution: Exited with i32 exit status 2\n",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 42.8
+        },
+        "browser": {
+          "layer": "crash",
+          "status": "crash",
+          "stage": "event",
+          "code": "execution_failed",
+          "message": "execution: Exited with i32 exit status 2\n",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 53.1
+        },
+        "native-rust": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "contract_violation",
+          "message": "artifact signature verification failed before execution",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 8.4
+        },
+        "native-rust-dev": {
+          "layer": "crash",
+          "status": "crash",
+          "stage": "event",
+          "code": "execution_failed",
+          "message": "execution failed: execution failed: error while executing at wasm backtrace:\n    0:   0x216b - format_currency_agent-87f6360118cc87a1.wasm!wasi_agent_runtime[51b2060dbe1c201e]::wasi::exit\n    1:   0x2ea6 - format_currency_agent-87f6360118cc87a1.wasm!__rustc[6ef78fba13ac776c]::rust_begin_unwind\n    2...",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 21.3
+        },
+        "dotnet": {
+          "layer": "crash",
+          "status": "crash",
+          "stage": "submit",
+          "code": "wasm_trap",
+          "message": "error while executing at wasm backtrace:\n    0:   0xf5e6 - traverse_runtime_wasm.wasm!traverse_dealloc\n\nCaused by:\n    wasm trap: all fuel consumed by WebAssembly\n",
+          "output": null,
+          "note": null,
+          "events": [],
+          "ms": 708
+        },
+        "agent-mcp": {
+          "layer": "crash",
+          "status": "crash",
+          "stage": "submit",
+          "code": "execution_failed",
+          "message": "McpError { code: ExecutionFailed, message: \"execution failed: execution failed: error while executing at wasm backtrace:\\n    0:   0x216b - format_currency_agent-87f6360118cc87a1.wasm!wasi_agent_runtime[51b2060dbe1c201e]::wasi::exit\\n    1:   0x2ea6 - format_currency_agent-87f6360118cc87a1.wasm!__ru...",
+          "output": null,
+          "note": null,
+          "events": [
+            "mcp_stdio_server_error"
+          ],
+          "ms": 36
+        }
+      },
+      "row": {
+        "identical": false,
+        "same_layer": false,
+        "refused_everywhere": true,
+        "refused_before_guest_everywhere": false,
+        "fails_open": [],
+        "agree_with_contract": [
+          "native-rust"
+        ],
+        "codes": [
+          "execution_failed",
+          "contract_violation",
+          "wasm_trap"
+        ],
+        "largest_agreeing_group": {
+          "answer": "crash|execution_failed|",
+          "hosts": [
+            "node",
+            "deno",
+            "browser",
+            "native-rust-dev",
+            "agent-mcp"
+          ],
+          "outliers": [
+            "native-rust",
+            "dotnet"
+          ]
+        },
+        "web_trio_identical": true
+      }
+    },
+    {
+      "id": "m14",
+      "kind": "mistake",
+      "title": "Malformed JSON (truncated)",
+      "rule": "input must be one JSON value",
+      "target": "formatting.format-currency",
+      "expect": {
+        "refused": true,
+        "layer": "runtime",
+        "suggested_code": "invalid_input"
+      },
+      "cells": {
+        "node": {
+          "layer": "host",
+          "status": "host",
+          "stage": "host_parse",
+          "code": "host_json_parse_error",
+          "message": "Expected ',' or '}' after property value in JSON at position 39 (line 1 column 40)",
+          "output": null,
+          "note": "traverse-embedder-web takes a parsed JsonValue, so the host's own JSON.parse refuses before Traverse sees the call",
+          "events": [],
+          "ms": 0.1
+        },
+        "deno": {
+          "layer": "host",
+          "status": "host",
+          "stage": "host_parse",
+          "code": "host_json_parse_error",
+          "message": "Expected ',' or '}' after property value in JSON at position 39 (line 1 column 40)",
+          "output": null,
+          "note": "traverse-embedder-web takes a parsed JsonValue, so the host's own JSON.parse refuses before Traverse sees the call",
+          "events": [],
+          "ms": 0.2
+        },
+        "browser": {
+          "layer": "host",
+          "status": "host",
+          "stage": "host_parse",
+          "code": "host_json_parse_error",
+          "message": "Expected ',' or '}' after property value in JSON at position 39 (line 1 column 40)",
+          "output": null,
+          "note": "traverse-embedder-web takes a parsed JsonValue, so the host's own JSON.parse refuses before Traverse sees the call",
+          "events": [],
+          "ms": 0.1
+        },
+        "native-rust": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "invalid_input",
+          "message": "invalid_json: input is not valid JSON",
+          "output": null,
+          "note": null,
+          "events": [
+            "error"
+          ],
+          "ms": 0
+        },
+        "native-rust-dev": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "invalid_input",
+          "message": "invalid_json: input is not valid JSON",
+          "output": null,
+          "note": null,
+          "events": [
+            "error"
+          ],
+          "ms": 0
+        },
+        "dotnet": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "invalid_json",
+          "message": "invalid_json: input is not valid JSON",
+          "output": null,
+          "note": null,
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 695.6
+        },
+        "agent-mcp": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "invalid_request",
+          "message": "failed to parse stdio command envelope: EOF while parsing an object at line 1 column 506",
+          "output": null,
+          "note": null,
+          "events": [
+            "mcp_stdio_server_error"
+          ],
+          "ms": 4
+        }
+      },
+      "row": {
+        "identical": false,
+        "same_layer": false,
+        "refused_everywhere": true,
+        "refused_before_guest_everywhere": false,
+        "fails_open": [],
+        "agree_with_contract": [
+          "native-rust",
+          "native-rust-dev",
+          "dotnet",
+          "agent-mcp"
+        ],
+        "codes": [
+          "host_json_parse_error",
+          "invalid_input",
+          "invalid_json",
+          "invalid_request"
+        ],
+        "largest_agreeing_group": {
+          "answer": "host|host_json_parse_error|",
+          "hosts": [
+            "node",
+            "deno",
+            "browser"
+          ],
+          "outliers": [
+            "native-rust",
+            "native-rust-dev",
+            "dotnet",
+            "agent-mcp"
+          ]
+        },
+        "web_trio_identical": true
+      }
+    },
+    {
+      "id": "m15",
+      "kind": "mistake",
+      "title": "Call after shutdown",
+      "rule": "a stopped runtime accepts no operations",
+      "target": "formatting.format-currency",
+      "expect": {
+        "refused": true,
+        "layer": "runtime",
+        "suggested_code": "runtime_stopped"
+      },
+      "cells": {
+        "node": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "runtime_stopped",
+          "message": "the embedded runtime was shut down and accepts no further operations",
+          "output": null,
+          "note": null,
+          "events": [
+            "error"
+          ],
+          "ms": 14.7
+        },
+        "deno": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "runtime_stopped",
+          "message": "the embedded runtime was shut down and accepts no further operations",
+          "output": null,
+          "note": null,
+          "events": [
+            "error"
+          ],
+          "ms": 19.2
+        },
+        "browser": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "runtime_stopped",
+          "message": "the embedded runtime was shut down and accepts no further operations",
+          "output": null,
+          "note": null,
+          "events": [
+            "error"
+          ],
+          "ms": 24
+        },
+        "native-rust": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "runtime_stopped",
+          "message": "the embedded runtime was shut down and accepts no further operations",
+          "output": null,
+          "note": null,
+          "events": [
+            "error"
+          ],
+          "ms": 0.6
+        },
+        "native-rust-dev": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "runtime_stopped",
+          "message": "the embedded runtime was shut down and accepts no further operations",
+          "output": null,
+          "note": null,
+          "events": [
+            "error"
+          ],
+          "ms": 0.7
+        },
+        "dotnet": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "not initialized",
+          "message": "{\"error\":\"not initialized\",\"status\":\"error\"}",
+          "output": null,
+          "note": null,
+          "events": [],
+          "ms": 344.2
+        },
+        "agent-mcp": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "no_reply_after_shutdown",
+          "message": "the shutdown command ended the session; the next request got no reply (stdin not read)",
+          "output": null,
+          "note": null,
+          "events": [],
+          "ms": 3
+        }
+      },
+      "row": {
+        "identical": false,
+        "same_layer": true,
+        "refused_everywhere": true,
+        "refused_before_guest_everywhere": true,
+        "fails_open": [],
+        "agree_with_contract": [
+          "node",
+          "deno",
+          "browser",
+          "native-rust",
+          "native-rust-dev",
+          "dotnet",
+          "agent-mcp"
+        ],
+        "codes": [
+          "runtime_stopped",
+          "not initialized",
+          "no_reply_after_shutdown"
+        ],
+        "largest_agreeing_group": {
+          "answer": "runtime|runtime_stopped|",
+          "hosts": [
+            "node",
+            "deno",
+            "browser",
+            "native-rust",
+            "native-rust-dev"
+          ],
+          "outliers": [
+            "dotnet",
+            "agent-mcp"
+          ]
+        },
+        "web_trio_identical": true
+      }
+    },
+    {
+      "id": "m16",
+      "kind": "mistake",
+      "title": "Tampered WASM (1 bit flipped, manifest digest unchanged)",
+      "rule": "artifact sha256 must equal the declared digest",
+      "target": "formatting.format-currency",
+      "expect": {
+        "refused": true,
+        "layer": "runtime",
+        "suggested_code": "bundle_load_failed"
+      },
+      "cells": {
+        "node": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "init",
+          "code": "bundle_load_failed",
+          "message": "bundle_load_failed: component 'formatting.format-currency' artifact digest mismatch: manifest declares sha256:e6bcb6bd6052ad65472b19dd52d464641279666179b8ac724bec11c7e56089fd but the bundled artifact hashes to sha256:bed19325f5298dea814b6388a77b3b8b8d329c60fa723ca62916c7bab4fea6dd; no sidecar fallba...",
+          "output": null,
+          "note": null,
+          "events": [],
+          "ms": 10.9
+        },
+        "deno": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "init",
+          "code": "bundle_load_failed",
+          "message": "bundle_load_failed: component 'formatting.format-currency' artifact digest mismatch: manifest declares sha256:e6bcb6bd6052ad65472b19dd52d464641279666179b8ac724bec11c7e56089fd but the bundled artifact hashes to sha256:bed19325f5298dea814b6388a77b3b8b8d329c60fa723ca62916c7bab4fea6dd; no sidecar fallba...",
+          "output": null,
+          "note": null,
+          "events": [],
+          "ms": 12.8
+        },
+        "browser": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "init",
+          "code": "bundle_load_failed",
+          "message": "bundle_load_failed: component 'formatting.format-currency' artifact digest mismatch: manifest declares sha256:e6bcb6bd6052ad65472b19dd52d464641279666179b8ac724bec11c7e56089fd but the bundled artifact hashes to sha256:bed19325f5298dea814b6388a77b3b8b8d329c60fa723ca62916c7bab4fea6dd; no sidecar fallba...",
+          "output": null,
+          "note": null,
+          "events": [],
+          "ms": 19
+        },
+        "native-rust": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "init",
+          "code": "bundle_load_failed",
+          "message": "application bundle failed to load: WASM digest mismatch for bundle-tampered/components/formatting.format-currency/format-currency-agent.wasm: expected sha256:e6bcb6bd6052ad65472b19dd52d464641279666179b8ac724bec11c7e56089fd, got sha256:bed19...",
+          "output": null,
+          "note": null,
+          "events": [],
+          "ms": 0.1
+        },
+        "native-rust-dev": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "init",
+          "code": "bundle_load_failed",
+          "message": "application bundle failed to load: WASM digest mismatch for bundle-tampered/components/formatting.format-currency/format-currency-agent.wasm: expected sha256:e6bcb6bd6052ad65472b19dd52d464641279666179b8ac724bec11c7e56089fd, got sha256:bed19...",
+          "output": null,
+          "note": null,
+          "events": [],
+          "ms": 0.1
+        },
+        "dotnet": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "init",
+          "code": "registry_artifact_digest_mismatch",
+          "message": "registry artifact bytes do not match the published digest",
+          "output": null,
+          "note": null,
+          "events": [],
+          "ms": 3.9
+        },
+        "agent-mcp": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "submit",
+          "code": "registry_artifact_digest_mismatch",
+          "message": "registry artifact bytes do not match the published digest",
+          "output": null,
+          "note": null,
+          "events": [
+            "mcp_stdio_server_error"
+          ],
+          "ms": 3
+        }
+      },
+      "row": {
+        "identical": false,
+        "same_layer": true,
+        "refused_everywhere": true,
+        "refused_before_guest_everywhere": true,
+        "fails_open": [],
+        "agree_with_contract": [
+          "node",
+          "deno",
+          "browser",
+          "native-rust",
+          "native-rust-dev",
+          "dotnet",
+          "agent-mcp"
+        ],
+        "codes": [
+          "bundle_load_failed",
+          "registry_artifact_digest_mismatch"
+        ],
+        "largest_agreeing_group": {
+          "answer": "runtime|bundle_load_failed|",
+          "hosts": [
+            "node",
+            "deno",
+            "browser",
+            "native-rust",
+            "native-rust-dev"
+          ],
+          "outliers": [
+            "dotnet",
+            "agent-mcp"
+          ]
+        },
+        "web_trio_identical": true
+      }
+    },
+    {
+      "id": "m17",
+      "kind": "mistake",
+      "title": "Unsigned catalog WASM, strictest posture the host offers",
+      "rule": "production posture refuses artifacts without a verifiable signature",
+      "target": "formatting.format-currency",
+      "expect": {
+        "refused": true,
+        "layer": "runtime",
+        "suggested_code": "artifact_unsigned"
+      },
+      "cells": {
+        "node": {
+          "layer": "none",
+          "status": "noposture",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "formatted": "$12.50",
+            "supported": true
+          },
+          "note": "traverse-embedder-web 0.17.1 has no security posture or signature requirement option; this is its strictest (only) mode",
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 6.3
+        },
+        "deno": {
+          "layer": "none",
+          "status": "noposture",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "formatted": "$12.50",
+            "supported": true
+          },
+          "note": "traverse-embedder-web 0.17.1 has no security posture or signature requirement option; this is its strictest (only) mode",
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 8.8
+        },
+        "browser": {
+          "layer": "none",
+          "status": "noposture",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "formatted": "$12.50",
+            "supported": true
+          },
+          "note": "traverse-embedder-web 0.17.1 has no security posture or signature requirement option; this is its strictest (only) mode",
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 4.2
+        },
+        "native-rust": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "contract_violation",
+          "message": "artifact signature verification failed before execution",
+          "output": null,
+          "note": "SecurityPosture::Production",
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 0.6
+        },
+        "native-rust-dev": {
+          "layer": "runtime",
+          "status": "pass",
+          "stage": "event",
+          "code": "contract_violation",
+          "message": "artifact signature verification failed before execution",
+          "output": null,
+          "note": "SecurityPosture::Production",
+          "events": [
+            "capability_invoked",
+            "error"
+          ],
+          "ms": 0.6
+        },
+        "dotnet": {
+          "layer": "none",
+          "status": "noposture",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "formatted": "$12.50",
+            "supported": true
+          },
+          "note": "NuGet TraverseEmbedder 0.17.1 has no security posture or signature requirement for capability artifacts; digest check only",
+          "events": [
+            "capability_invoked",
+            "capability_result"
+          ],
+          "ms": 698.8
+        },
+        "agent-mcp": {
+          "layer": "none",
+          "status": "noposture",
+          "stage": "completed",
+          "code": null,
+          "message": null,
+          "output": {
+            "formatted": "$12.50",
+            "supported": true
+          },
+          "note": "traverse-mcp 0.17.1 Mode A verifies artifact digests against the registry index; it has no signature-requiring posture for capability artifacts",
+          "warnings": [
+            "unsigned_local_dev_artifact"
+          ],
+          "events": [
+            "mcp_stdio_server_entrypoint_execution",
+            "result.status=completed"
+          ],
+          "ms": 17
+        }
+      },
+      "row": {
+        "identical": false,
+        "same_layer": false,
+        "refused_everywhere": false,
+        "refused_before_guest_everywhere": false,
+        "fails_open": [],
+        "agree_with_contract": [
+          "native-rust",
+          "native-rust-dev"
+        ],
+        "codes": [
+          "(ran)",
+          "contract_violation"
+        ],
+        "largest_agreeing_group": {
+          "answer": "none||{\"formatted\":\"$12.50\",\"supported\":true}",
+          "hosts": [
+            "node",
+            "deno",
+            "browser",
+            "dotnet",
+            "agent-mcp"
+          ],
+          "outliers": [
+            "native-rust",
+            "native-rust-dev"
+          ]
+        },
+        "web_trio_identical": true
+      }
+    }
+  ]
+}

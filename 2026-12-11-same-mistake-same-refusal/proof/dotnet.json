@@ -1,0 +1,317 @@
+{
+  "host": ".NET 8.0.34 on Debian GNU/Linux 13 (trixie) (NuGet TraverseEmbedder 0.17.1, Wasmtime .NET)",
+  "engine": "Wasmtime .NET running runtime.wasm (bridge 1.1.0)",
+  "platform": "linux",
+  "wall_ms": 13247,
+  "results": [
+    {
+      "id": "c01",
+      "target": "formatting.format-currency",
+      "input_bytes": 54,
+      "raw_terminal_event": "{\u0022data\u0022:{\u0022output\u0022:{\u0022formatted\u0022:\u0022$12.50\u0022,\u0022supported\u0022:true},\u0022status\u0022:\u0022completed\u0022},\u0022session_id\u0022:\u0022formatting.format-currency-exec-1\u0022,\u0022type\u0022:\u0022capability_result\u0022}",
+      "stage": "completed",
+      "output": {
+        "formatted": "$12.50",
+        "supported": true
+      },
+      "submit_status": "accepted",
+      "events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "ms": 811.8
+    },
+    {
+      "id": "c02",
+      "target": "audio.privacy-risk-evaluate",
+      "input_bytes": 207,
+      "raw_terminal_event": "{\u0022data\u0022:{\u0022output\u0022:{\u0022decision\u0022:\u0022allow\u0022,\u0022evidence_complete\u0022:true,\u0022policy_version\u0022:\u0022p1\u0022,\u0022reason\u0022:\u0022risk_within_threshold\u0022,\u0022risk_score_millis\u0022:420,\u0022subject_ref\u0022:\u0022rec-1\u0022},\u0022status\u0022:\u0022completed\u0022},\u0022session_id\u0022:\u0022audio.privacy-risk-evaluate-exec-1\u0022,\u0022type\u0022:\u0022capability_result\u0022}",
+      "stage": "completed",
+      "output": {
+        "decision": "allow",
+        "evidence_complete": true,
+        "policy_version": "p1",
+        "reason": "risk_within_threshold",
+        "risk_score_millis": 420,
+        "subject_ref": "rec-1"
+      },
+      "submit_status": "accepted",
+      "events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "ms": 714.9
+    },
+    {
+      "id": "c03",
+      "target": "formatting.format-currency@1.2.0",
+      "input_bytes": 54,
+      "stage": "submit",
+      "code": "target_not_found",
+      "message": "{\u0022error\u0022:\u0022target_not_found\u0022,\u0022session_id\u0022:\u0022\u0022,\u0022status\u0022:\u0022rejected\u0022}",
+      "bridge_status": -1,
+      "events": [],
+      "ms": 698.7
+    },
+    {
+      "id": "m01",
+      "target": "formatting.format-currency",
+      "input_bytes": 70,
+      "raw_terminal_event": "{\u0022data\u0022:{\u0022output\u0022:{\u0022formatted\u0022:\u0022$12.50\u0022,\u0022supported\u0022:true},\u0022status\u0022:\u0022completed\u0022},\u0022session_id\u0022:\u0022formatting.format-currency-exec-1\u0022,\u0022type\u0022:\u0022capability_result\u0022}",
+      "stage": "completed",
+      "output": {
+        "formatted": "$12.50",
+        "supported": true
+      },
+      "submit_status": "accepted",
+      "events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "ms": 706.5
+    },
+    {
+      "id": "m02",
+      "target": "audio.privacy-risk-evaluate",
+      "input_bytes": 221,
+      "raw_terminal_event": "{\u0022data\u0022:{\u0022output\u0022:{\u0022decision\u0022:\u0022allow\u0022,\u0022evidence_complete\u0022:true,\u0022policy_version\u0022:\u0022p1\u0022,\u0022reason\u0022:\u0022risk_within_threshold\u0022,\u0022risk_score_millis\u0022:420,\u0022subject_ref\u0022:\u0022rec-1\u0022},\u0022status\u0022:\u0022completed\u0022},\u0022session_id\u0022:\u0022audio.privacy-risk-evaluate-exec-1\u0022,\u0022type\u0022:\u0022capability_result\u0022}",
+      "stage": "completed",
+      "output": {
+        "decision": "allow",
+        "evidence_complete": true,
+        "policy_version": "p1",
+        "reason": "risk_within_threshold",
+        "risk_score_millis": 420,
+        "subject_ref": "rec-1"
+      },
+      "submit_status": "accepted",
+      "events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "ms": 692.6
+    },
+    {
+      "id": "m03",
+      "target": "formatting.format-currency",
+      "input_bytes": 23,
+      "raw_terminal_event": "{\u0022data\u0022:{\u0022output\u0022:{\u0022formatted\u0022:\u0022$0.00\u0022,\u0022supported\u0022:true},\u0022status\u0022:\u0022completed\u0022},\u0022session_id\u0022:\u0022formatting.format-currency-exec-1\u0022,\u0022type\u0022:\u0022capability_result\u0022}",
+      "stage": "completed",
+      "output": {
+        "formatted": "$0.00",
+        "supported": true
+      },
+      "submit_status": "accepted",
+      "events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "ms": 722.8
+    },
+    {
+      "id": "m04",
+      "target": "formatting.format-currency",
+      "input_bytes": 57,
+      "raw_terminal_event": "{\u0022data\u0022:{\u0022output\u0022:{\u0022formatted\u0022:\u0022$0.00\u0022,\u0022supported\u0022:true},\u0022status\u0022:\u0022completed\u0022},\u0022session_id\u0022:\u0022formatting.format-currency-exec-1\u0022,\u0022type\u0022:\u0022capability_result\u0022}",
+      "stage": "completed",
+      "output": {
+        "formatted": "$0.00",
+        "supported": true
+      },
+      "submit_status": "accepted",
+      "events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "ms": 704
+    },
+    {
+      "id": "m05",
+      "target": "audio.privacy-risk-evaluate",
+      "input_bytes": 208,
+      "raw_terminal_event": "{\u0022data\u0022:{\u0022output\u0022:{\u0022result_class\u0022:\u0022invalid_request\u0022},\u0022status\u0022:\u0022completed\u0022},\u0022session_id\u0022:\u0022audio.privacy-risk-evaluate-exec-1\u0022,\u0022type\u0022:\u0022capability_result\u0022}",
+      "stage": "completed",
+      "output": {
+        "result_class": "invalid_request"
+      },
+      "submit_status": "accepted",
+      "events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "ms": 696.8
+    },
+    {
+      "id": "m06",
+      "target": "audio.privacy-risk-evaluate",
+      "input_bytes": 208,
+      "raw_terminal_event": "{\u0022data\u0022:{\u0022output\u0022:{\u0022result_class\u0022:\u0022invalid_request\u0022},\u0022status\u0022:\u0022completed\u0022},\u0022session_id\u0022:\u0022audio.privacy-risk-evaluate-exec-1\u0022,\u0022type\u0022:\u0022capability_result\u0022}",
+      "stage": "completed",
+      "output": {
+        "result_class": "invalid_request"
+      },
+      "submit_status": "accepted",
+      "events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "ms": 719.6
+    },
+    {
+      "id": "m07",
+      "target": "audio.privacy-risk-evaluate",
+      "input_bytes": 202,
+      "raw_terminal_event": "{\u0022data\u0022:{\u0022output\u0022:{\u0022result_class\u0022:\u0022invalid_request\u0022},\u0022status\u0022:\u0022completed\u0022},\u0022session_id\u0022:\u0022audio.privacy-risk-evaluate-exec-1\u0022,\u0022type\u0022:\u0022capability_result\u0022}",
+      "stage": "completed",
+      "output": {
+        "result_class": "invalid_request"
+      },
+      "submit_status": "accepted",
+      "events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "ms": 699.3
+    },
+    {
+      "id": "m08",
+      "target": "audio.privacy-risk-evaluate",
+      "input_bytes": 502,
+      "raw_terminal_event": "{\u0022data\u0022:{\u0022output\u0022:{\u0022decision\u0022:\u0022allow\u0022,\u0022evidence_complete\u0022:true,\u0022policy_version\u0022:\u0022p1\u0022,\u0022reason\u0022:\u0022risk_within_threshold\u0022,\u0022risk_score_millis\u0022:420,\u0022subject_ref\u0022:\u0022rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr...",
+      "stage": "completed",
+      "output": {
+        "decision": "allow",
+        "evidence_complete": true,
+        "policy_version": "p1",
+        "reason": "risk_within_threshold",
+        "risk_score_millis": 420,
+        "subject_ref": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+      },
+      "submit_status": "accepted",
+      "events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "ms": 733.9
+    },
+    {
+      "id": "m09",
+      "target": "audio.privacy-risk-evaluate",
+      "input_bytes": 197,
+      "raw_terminal_event": "{\u0022data\u0022:{\u0022output\u0022:{\u0022result_class\u0022:\u0022invalid_request\u0022},\u0022status\u0022:\u0022completed\u0022},\u0022session_id\u0022:\u0022audio.privacy-risk-evaluate-exec-1\u0022,\u0022type\u0022:\u0022capability_result\u0022}",
+      "stage": "completed",
+      "output": {
+        "result_class": "invalid_request"
+      },
+      "submit_status": "accepted",
+      "events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "ms": 737.8
+    },
+    {
+      "id": "m10",
+      "target": "formatting.format-money",
+      "input_bytes": 54,
+      "stage": "submit",
+      "code": "target_not_found",
+      "message": "{\u0022error\u0022:\u0022target_not_found\u0022,\u0022session_id\u0022:\u0022\u0022,\u0022status\u0022:\u0022rejected\u0022}",
+      "bridge_status": -1,
+      "events": [],
+      "ms": 696.8
+    },
+    {
+      "id": "m11",
+      "target": "formatting.format-currency@9.9.9",
+      "input_bytes": 54,
+      "stage": "submit",
+      "code": "target_not_found",
+      "message": "{\u0022error\u0022:\u0022target_not_found\u0022,\u0022session_id\u0022:\u0022\u0022,\u0022status\u0022:\u0022rejected\u0022}",
+      "bridge_status": -1,
+      "events": [],
+      "ms": 731
+    },
+    {
+      "id": "m12",
+      "target": "formatting.format-currency",
+      "input_bytes": 57,
+      "raw_terminal_event": "{\u0022data\u0022:{\u0022error\u0022:\u0022input_not_canonicalizable: input contains a string that is not valid Unicode\u0022,\u0022status\u0022:\u0022failed\u0022},\u0022session_id\u0022:\u0022formatting.format-currency-exec-1\u0022,\u0022type\u0022:\u0022capability_result\u0022}",
+      "stage": "event",
+      "code": "input_not_canonicalizable",
+      "message": "input_not_canonicalizable: input contains a string that is not valid Unicode",
+      "submit_status": "accepted",
+      "events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "ms": 721.9
+    },
+    {
+      "id": "m13",
+      "target": "formatting.format-currency",
+      "input_bytes": 2000049,
+      "stage": "submit",
+      "code": "wasm_trap",
+      "message": "error while executing at wasm backtrace:\n    0:   0xf5e6 - traverse_runtime_wasm.wasm!traverse_dealloc\n\nCaused by:\n    wasm trap: all fuel consumed by WebAssembly\n",
+      "exception": "TrapException",
+      "events": [],
+      "ms": 708
+    },
+    {
+      "id": "m14",
+      "target": "formatting.format-currency",
+      "input_bytes": 39,
+      "raw_terminal_event": "{\u0022data\u0022:{\u0022error\u0022:\u0022invalid_json: input is not valid JSON\u0022,\u0022status\u0022:\u0022failed\u0022},\u0022session_id\u0022:\u0022formatting.format-currency-exec-1\u0022,\u0022type\u0022:\u0022capability_result\u0022}",
+      "stage": "event",
+      "code": "invalid_json",
+      "message": "invalid_json: input is not valid JSON",
+      "submit_status": "accepted",
+      "events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "ms": 695.6
+    },
+    {
+      "id": "m15",
+      "target": "formatting.format-currency",
+      "input_bytes": 54,
+      "stage": "submit",
+      "code": "not initialized",
+      "message": "{\u0022error\u0022:\u0022not initialized\u0022,\u0022status\u0022:\u0022error\u0022}",
+      "bridge_status": -1,
+      "events": [],
+      "ms": 344.2
+    },
+    {
+      "id": "m16",
+      "target": "formatting.format-currency",
+      "input_bytes": 54,
+      "stage": "init",
+      "code": "registry_artifact_digest_mismatch",
+      "message": "registry artifact bytes do not match the published digest",
+      "exception": "RegistryCacheException",
+      "events": [],
+      "ms": 3.9
+    },
+    {
+      "id": "m17",
+      "target": "formatting.format-currency",
+      "input_bytes": 54,
+      "raw_terminal_event": "{\u0022data\u0022:{\u0022output\u0022:{\u0022formatted\u0022:\u0022$12.50\u0022,\u0022supported\u0022:true},\u0022status\u0022:\u0022completed\u0022},\u0022session_id\u0022:\u0022formatting.format-currency-exec-1\u0022,\u0022type\u0022:\u0022capability_result\u0022}",
+      "stage": "completed",
+      "output": {
+        "formatted": "$12.50",
+        "supported": true
+      },
+      "submit_status": "accepted",
+      "events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "note": "NuGet TraverseEmbedder 0.17.1 has no security posture or signature requirement for capability artifacts; digest check only",
+      "ms": 698.8
+    }
+  ]
+}

@@ -1,0 +1,402 @@
+{
+  "host": "traverse-mcp 0.17.1 (agent host, native wasmtime, Mode A stdio)",
+  "binary": {
+    "version": "traverse-mcp 0.17.1 (2fdce4a8)",
+    "sha256": "137529159c1225f24c9d8cf5fe25147fd17b4f14c541a3d2d09ef91d711c6e46",
+    "source": "release traverse-mcp-v0.17.1 x86_64-unknown-linux-gnu (checksum verified)"
+  },
+  "startup": {
+    "mode": "verified_public",
+    "status": "ready",
+    "discovery_source": {
+      "capability_count": 257,
+      "index_digest": "sha256:6dbc3faaac1bbc546e58abad904039f8133fa5099bcfc8490cfb002748dd8b1e",
+      "kind": "host_verified_public_registry",
+      "source_release": "index-v434",
+      "stale": false
+    },
+    "supported_commands": [
+      "describe_server",
+      "list_content_groups",
+      "describe_content_group",
+      "list_entrypoints",
+      "search_capabilities",
+      "describe_entrypoint",
+      "validate_entrypoint",
+      "execute_entrypoint",
+      "render_execution_report",
+      "shutdown"
+    ]
+  },
+  "jsonrpc_probe": {
+    "sent": [
+      "initialize",
+      "tools/call"
+    ],
+    "exit_code": 1,
+    "reply": {
+      "code": "invalid_request",
+      "governing_spec": "022-mcp-wasm-server",
+      "host_mode": "stdio",
+      "kind": "mcp_stdio_server_error",
+      "message": "failed to parse stdio command envelope: invalid type: integer `1`, expected a string at line 1 column 23",
+      "server_name": "traverse-mcp"
+    }
+  },
+  "cache_digests": [
+    {
+      "file": "6484754654ec84ab81e898e1b7b14df3875b3f26aee5572d5a225940a46ae57e",
+      "sha256": "6484754654ec84ab81e898e1b7b14df3875b3f26aee5572d5a225940a46ae57e"
+    },
+    {
+      "file": "73354780a23443a42e6ff78e3e44c02f1d0d0726b739704aa97cecbe056208e0",
+      "sha256": "73354780a23443a42e6ff78e3e44c02f1d0d0726b739704aa97cecbe056208e0"
+    },
+    {
+      "file": "e6bcb6bd6052ad65472b19dd52d464641279666179b8ac724bec11c7e56089fd",
+      "sha256": "e6bcb6bd6052ad65472b19dd52d464641279666179b8ac724bec11c7e56089fd"
+    },
+    {
+      "file": "f075b50166e5157036291b5a878510ecfcc0104350db80b096d82bb8bf5e3609",
+      "sha256": "f075b50166e5157036291b5a878510ecfcc0104350db80b096d82bb8bf5e3609"
+    }
+  ],
+  "results": [
+    {
+      "id": "c01",
+      "target": "formatting.format-currency",
+      "input_bytes": 54,
+      "stage": "completed",
+      "code": null,
+      "message": null,
+      "output": {
+        "formatted": "$12.50",
+        "supported": true
+      },
+      "events": [
+        "mcp_stdio_server_entrypoint_execution",
+        "result.status=completed"
+      ],
+      "warnings": [
+        "unsigned_local_dev_artifact"
+      ],
+      "artifact_verification": "digest",
+      "exit_code": 0,
+      "ms": 18
+    },
+    {
+      "id": "c02",
+      "target": "audio.privacy-risk-evaluate",
+      "input_bytes": 207,
+      "stage": "completed",
+      "code": null,
+      "message": null,
+      "output": {
+        "decision": "allow",
+        "evidence_complete": true,
+        "policy_version": "p1",
+        "reason": "risk_within_threshold",
+        "risk_score_millis": 420,
+        "subject_ref": "rec-1"
+      },
+      "events": [
+        "mcp_stdio_server_entrypoint_execution",
+        "result.status=completed"
+      ],
+      "warnings": [
+        "unsigned_local_dev_artifact"
+      ],
+      "artifact_verification": "digest",
+      "exit_code": 0,
+      "ms": 12
+    },
+    {
+      "id": "c03",
+      "target": "formatting.format-currency@1.2.0",
+      "input_bytes": 54,
+      "stage": "completed",
+      "code": null,
+      "message": null,
+      "output": {
+        "formatted": "$12.50",
+        "supported": true
+      },
+      "events": [
+        "mcp_stdio_server_entrypoint_execution",
+        "result.status=completed"
+      ],
+      "warnings": [
+        "unsigned_local_dev_artifact"
+      ],
+      "artifact_verification": "digest",
+      "exit_code": 0,
+      "ms": 18
+    },
+    {
+      "id": "m01",
+      "target": "formatting.format-currency",
+      "input_bytes": 70,
+      "stage": "submit",
+      "code": "execution_failed",
+      "message": "McpError { code: InvalidRequest, message: \"runtime request input does not satisfy the selected capability input contract\" }",
+      "output": null,
+      "events": [
+        "mcp_stdio_server_error"
+      ],
+      "exit_code": 1,
+      "ms": 4
+    },
+    {
+      "id": "m02",
+      "target": "audio.privacy-risk-evaluate",
+      "input_bytes": 221,
+      "stage": "submit",
+      "code": "execution_failed",
+      "message": "McpError { code: InvalidRequest, message: \"runtime request input does not satisfy the selected capability input contract\" }",
+      "output": null,
+      "events": [
+        "mcp_stdio_server_error"
+      ],
+      "exit_code": 1,
+      "ms": 4
+    },
+    {
+      "id": "m03",
+      "target": "formatting.format-currency",
+      "input_bytes": 23,
+      "stage": "submit",
+      "code": "execution_failed",
+      "message": "McpError { code: InvalidRequest, message: \"runtime request input does not satisfy the selected capability input contract\" }",
+      "output": null,
+      "events": [
+        "mcp_stdio_server_error"
+      ],
+      "exit_code": 1,
+      "ms": 4
+    },
+    {
+      "id": "m04",
+      "target": "formatting.format-currency",
+      "input_bytes": 57,
+      "stage": "submit",
+      "code": "execution_failed",
+      "message": "McpError { code: InvalidRequest, message: \"runtime request input does not satisfy the selected capability input contract\" }",
+      "output": null,
+      "events": [
+        "mcp_stdio_server_error"
+      ],
+      "exit_code": 1,
+      "ms": 4
+    },
+    {
+      "id": "m05",
+      "target": "audio.privacy-risk-evaluate",
+      "input_bytes": 208,
+      "stage": "submit",
+      "code": "execution_failed",
+      "message": "McpError { code: InvalidRequest, message: \"runtime request input does not satisfy the selected capability input contract\" }",
+      "output": null,
+      "events": [
+        "mcp_stdio_server_error"
+      ],
+      "exit_code": 1,
+      "ms": 4
+    },
+    {
+      "id": "m06",
+      "target": "audio.privacy-risk-evaluate",
+      "input_bytes": 208,
+      "stage": "completed",
+      "code": null,
+      "message": null,
+      "output": {
+        "result_class": "invalid_request"
+      },
+      "events": [
+        "mcp_stdio_server_entrypoint_execution",
+        "result.status=completed"
+      ],
+      "warnings": [
+        "unsigned_local_dev_artifact"
+      ],
+      "artifact_verification": "digest",
+      "exit_code": 0,
+      "ms": 11
+    },
+    {
+      "id": "m07",
+      "target": "audio.privacy-risk-evaluate",
+      "input_bytes": 202,
+      "stage": "completed",
+      "code": null,
+      "message": null,
+      "output": {
+        "result_class": "invalid_request"
+      },
+      "events": [
+        "mcp_stdio_server_entrypoint_execution",
+        "result.status=completed"
+      ],
+      "warnings": [
+        "unsigned_local_dev_artifact"
+      ],
+      "artifact_verification": "digest",
+      "exit_code": 0,
+      "ms": 13
+    },
+    {
+      "id": "m08",
+      "target": "audio.privacy-risk-evaluate",
+      "input_bytes": 502,
+      "stage": "submit",
+      "code": "execution_failed",
+      "message": "McpError { code: InvalidRequest, message: \"runtime request input does not satisfy the selected capability input contract\" }",
+      "output": null,
+      "events": [
+        "mcp_stdio_server_error"
+      ],
+      "exit_code": 1,
+      "ms": 4
+    },
+    {
+      "id": "m09",
+      "target": "audio.privacy-risk-evaluate",
+      "input_bytes": 197,
+      "stage": "completed",
+      "code": null,
+      "message": null,
+      "output": {
+        "result_class": "invalid_request"
+      },
+      "events": [
+        "mcp_stdio_server_entrypoint_execution",
+        "result.status=completed"
+      ],
+      "warnings": [
+        "unsigned_local_dev_artifact"
+      ],
+      "artifact_verification": "digest",
+      "exit_code": 0,
+      "ms": 12
+    },
+    {
+      "id": "m10",
+      "target": "formatting.format-money",
+      "input_bytes": 54,
+      "stage": "submit",
+      "code": "not_found",
+      "message": "capability entrypoint formatting.format-money@1.0.0 was not found",
+      "output": null,
+      "events": [
+        "mcp_stdio_server_error"
+      ],
+      "exit_code": 1,
+      "ms": 3
+    },
+    {
+      "id": "m11",
+      "target": "formatting.format-currency@9.9.9",
+      "input_bytes": 54,
+      "stage": "submit",
+      "code": "not_found",
+      "message": "capability entrypoint formatting.format-currency@9.9.9 was not found",
+      "output": null,
+      "events": [
+        "mcp_stdio_server_error"
+      ],
+      "exit_code": 1,
+      "ms": 4
+    },
+    {
+      "id": "m12",
+      "target": "formatting.format-currency",
+      "input_bytes": 57,
+      "stage": "submit",
+      "code": "input_not_canonicalizable",
+      "message": "input_not_canonicalizable: input contains a string that is not valid Unicode",
+      "output": null,
+      "events": [
+        "mcp_stdio_server_error"
+      ],
+      "exit_code": 1,
+      "ms": 3
+    },
+    {
+      "id": "m13",
+      "target": "formatting.format-currency",
+      "input_bytes": 2000049,
+      "stage": "submit",
+      "code": "execution_failed",
+      "message": "McpError { code: ExecutionFailed, message: \"execution failed: execution failed: error while executing at wasm backtrace:\\n    0:   0x216b - format_currency_agent-87f6360118cc87a1.wasm!wasi_agent_runtime[51b2060dbe1c201e]::wasi::exit\\n    1:   0x2ea6 - format_currency_agent-87f6360118cc87a1.wasm!__ru...",
+      "output": null,
+      "events": [
+        "mcp_stdio_server_error"
+      ],
+      "exit_code": 1,
+      "ms": 36
+    },
+    {
+      "id": "m14",
+      "target": "formatting.format-currency",
+      "input_bytes": 39,
+      "stage": "submit",
+      "code": "invalid_request",
+      "message": "failed to parse stdio command envelope: EOF while parsing an object at line 1 column 506",
+      "output": null,
+      "events": [
+        "mcp_stdio_server_error"
+      ],
+      "exit_code": 1,
+      "ms": 4
+    },
+    {
+      "id": "m15",
+      "target": "formatting.format-currency",
+      "input_bytes": 54,
+      "stage": "submit",
+      "code": "no_reply_after_shutdown",
+      "message": "the shutdown command ended the session; the next request got no reply (stdin not read)",
+      "output": null,
+      "events": [],
+      "exit_code": 0,
+      "ms": 3
+    },
+    {
+      "id": "m16",
+      "target": "formatting.format-currency",
+      "input_bytes": 54,
+      "stage": "submit",
+      "code": "registry_artifact_digest_mismatch",
+      "message": "registry artifact bytes do not match the published digest",
+      "output": null,
+      "events": [
+        "mcp_stdio_server_error"
+      ],
+      "exit_code": 1,
+      "ms": 3
+    },
+    {
+      "id": "m17",
+      "target": "formatting.format-currency",
+      "input_bytes": 54,
+      "stage": "completed",
+      "code": null,
+      "message": null,
+      "output": {
+        "formatted": "$12.50",
+        "supported": true
+      },
+      "events": [
+        "mcp_stdio_server_entrypoint_execution",
+        "result.status=completed"
+      ],
+      "warnings": [
+        "unsigned_local_dev_artifact"
+      ],
+      "artifact_verification": "digest",
+      "exit_code": 0,
+      "note": "traverse-mcp 0.17.1 Mode A verifies artifact digests against the registry index; it has no signature-requiring posture for capability artifacts",
+      "ms": 17
+    }
+  ]
+}

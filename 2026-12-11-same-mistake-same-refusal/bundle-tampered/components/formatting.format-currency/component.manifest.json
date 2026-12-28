@@ -1,0 +1,19 @@
+{
+  "component_id": "catalog.formatting.format-currency",
+  "version": "1.2.0",
+  "schema_version": "1.0.0",
+  "capability_id": "formatting.format-currency",
+  "capability_version": "1.2.0",
+  "execution_mode": "wasm",
+  "contract_path": "contract.json",
+  "wasm_binary_path": "format-currency-agent.wasm",
+  "wasm_digest": "sha256:e6bcb6bd6052ad65472b19dd52d464641279666179b8ac724bec11c7e56089fd",
+  "runtime_constraints": {},
+  "permitted_targets": [
+    "local",
+    "browser"
+  ],
+  "dependencies": [],
+  "connector_requirements": [],
+  "validation_evidence": []
+}
