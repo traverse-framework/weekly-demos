@@ -8,29 +8,38 @@ Each week shows a concrete capability path you can clone, install, and run local
 
 ## How to run a week
 
+You need Node (22 or newer for the one-command weeks). Clone once, then pick a folder:
+
 ```bash
 git clone https://github.com/traverse-framework/weekly-demos.git
 cd weekly-demos/<week-folder>
-npm install
-node server.mjs
-# open the URL printed by the server (often http://127.0.0.1:8767)
-
-# Node-only smoke (no browser):
-node smoke.mjs
 ```
 
-See that week’s `README.md` for ports, screenshots, and honest gaps.
+From 2026-11-27 on, each week is one command (Node 22+ required). It runs on every host it finds on your machine (Node, Deno, headless Chromium, native Rust, .NET 8, `traverse-mcp`, depending on the week), skips the ones you don't have, and writes `docs/report.html`:
+
+```bash
+./run.sh        # or: npm run demo
+```
+
+Earlier weeks (2026-09-18 to 2026-11-13) start a local server instead:
+
+```bash
+npm install
+npm start       # open the URL it prints; each week uses its own port
+```
+
+Most of the earlier weeks also have `npm run smoke` for a Node-only check without a browser. Ports, extra host steps, screenshots, and honest gaps are in that week's `README.md`.
 
 ## Table of contents
 
 | Date | Folder | One-line | Capability | Blog |
 |------|--------|----------|------------|------|
-| 2026-09-18 | [`2026-09-18-agent-blocked`](2026-09-18-agent-blocked/) | Agent freestyle → blocked (junior_analyst $2.4M wire deny) | `core.authorize@1.2.0` | [agent-freestyle-blocked](https://traverse-framework.com/blog/agent-freestyle-blocked.html) |
+| 2026-09-18 | [`2026-09-18-agent-blocked`](2026-09-18-agent-blocked/) | Agent freestyle gets blocked (junior_analyst $2.4M wire deny) | `core.authorize@1.2.0` | [agent-freestyle-blocked](https://traverse-framework.com/blog/agent-freestyle-blocked.html) |
 | 2026-09-25 | [`2026-09-25-same-wasm-hosts`](2026-09-25-same-wasm-hosts/) | Same `core.authorize` WASM on Browser + Node (+ digest fingerprint); $2.4M wire cheat denied, Traverse v0.13.0 multi-host | `core.authorize@1.2.0` | [same-wasm-multi-host](https://traverse-framework.com/blog/same-wasm-multi-host.html) |
 | 2026-10-02 | [`2026-10-02-signed-exact-ref`](2026-10-02-signed-exact-ref/) | Signed exact-ref `digits-mlp-1.0.0` bit-identical on Browser+Node; tamper fail-closed, Traverse v0.14.0 Spec 138 | `traverse.digits-mlp@1.0.0` | [signed-exact-ref-digits](https://traverse-framework.com/blog/signed-exact-ref-digits.html) |
-| 2026-10-09 | [`2026-10-09-agent-mcp-exact-ref`](2026-10-09-agent-mcp-exact-ref/) | Agent MCP tools over signed exact-ref `digits-mlp`; freestyle → `digest_mismatch` / `key_untrusted` / `rights_mismatch`; Browser+Node bit-identical, Traverse v0.14.0 Spec 138 | `traverse.digits-mlp@1.0.0` | [agent-mcp-exact-ref](https://traverse-framework.com/blog/agent-mcp-exact-ref.html) |
+| 2026-10-09 | [`2026-10-09-agent-mcp-exact-ref`](2026-10-09-agent-mcp-exact-ref/) | Agent MCP tools over signed exact-ref `digits-mlp`; freestyle fails with `digest_mismatch` / `key_untrusted` / `rights_mismatch`; Browser+Node bit-identical, Traverse v0.14.0 Spec 138 | `traverse.digits-mlp@1.0.0` | [agent-mcp-exact-ref](https://traverse-framework.com/blog/agent-mcp-exact-ref.html) |
 | 2026-10-16 | [`2026-10-16-catalog-model-execute`](2026-10-16-catalog-model-execute/) | Catalog `model.execute@1.0.0` runs a signed ONNX `mnist-12` package bit-identically on Browser + Node + Native; agent freestyle fails closed, Traverse v0.15.0 | `model/model.execute@1.0.0` | [catalog-model-execute](https://traverse-framework.com/blog/catalog-model-execute.html) |
-| 2026-10-23 | [`2026-10-23-agent-mcp`](2026-10-23-agent-mcp/) | Agent talks to the real published `traverse-mcp` 0.15.0 (built from crates.io, Mode A over a digest-verified cache); $2.4M wire cheat denied on Browser + Node + Agent; five MCP freestyle moves → typed refusals; `policy_hash` split found (traverse#1722), Traverse v0.15.0 | `core.authorize@1.2.0` | [agent-mcp-real-server](https://traverse-framework.com/blog/agent-mcp-real-server.html) |
+| 2026-10-23 | [`2026-10-23-agent-mcp`](2026-10-23-agent-mcp/) | Agent talks to the real published `traverse-mcp` 0.15.0 (built from crates.io, Mode A over a digest-verified cache); $2.4M wire cheat denied on Browser + Node + Agent; five MCP freestyle moves get typed refusals; `policy_hash` split found (traverse#1722), Traverse v0.15.0 | `core.authorize@1.2.0` | [agent-mcp-real-server](https://traverse-framework.com/blog/agent-mcp-real-server.html) |
 | 2026-10-30 | [`2026-10-30-hash-converges`](2026-10-30-hash-converges/) | Before/after: same `core.authorize` WASM now gives one `policy_hash` on Browser + Node + `traverse-mcp` (RFC 8785 canonical input, #1739); agent syncs live registry with `traverse-mcp sync`; freestyle still fails closed, traverse main 70f3ee7 (unreleased, after v0.15.0) | `core.authorize@1.2.0` | [hash-converges](https://traverse-framework.com/blog/hash-converges.html) |
 | 2026-11-06 | [`2026-11-06-product-path-model-execute`](2026-11-06-product-path-model-execute/) | Oct 16 red badge gone: catalog `model.execute@1.0.0` on published BundleEmbedder Browser+Node via `activateMediatedConnector` + `submitAsync`, Traverse v0.16.2 | `model/model.execute@1.0.0` | [product-path-model-execute](https://traverse-framework.com/blog/product-path-model-execute.html) |
 | 2026-11-13 | [`2026-11-13-kill-switch`](2026-11-13-kill-switch/) | Kill switch: catalog `model.execute@1.0.0` runaway guest terminated mid-run (deadline 1.5 s, abort ~0.3 s) vs inline running to the end (~4.1 s); host ceilings `host_limit_exceeded`; Spec 045 browser resolver, Deno + Node, Traverse v0.17.0 | `model/model.execute@1.0.0` | [kill-switch](https://traverse-framework.com/blog/kill-switch.html) |
