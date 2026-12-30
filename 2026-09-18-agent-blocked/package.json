@@ -1,7 +1,7 @@
 {
   "name": "weekly-demo-2026-09-18-agent-blocked",
   "version": "1.0.0",
-  "description": "Weekly Traverse demo 2026-09-18: agent freestyle \u2192 blocked (core.authorize deny).",
+  "description": "Weekly Traverse demo 2026-09-18: agent freestyle gets blocked (core.authorize deny).",
   "main": "index.js",
   "scripts": {
     "start": "node server.mjs",
