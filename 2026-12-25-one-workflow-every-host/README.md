@@ -1,8 +1,12 @@
-# One Workflow, Every Host: Composed Multi-Capability Pipeline with a Live Model Kill Switch
+# 2026-12-25 · One workflow, every host
 
-If your team ships an AI-assisted business workflow across web apps, backend services, .NET enterprise systems, and agent tools, one emergency model revocation usually means chasing four codebases and hoping downstream services stop calling the bad model. This demo proves a different architecture on **Traverse v0.17.1**: the exact same 4 published catalog WASM capabilities and the exact same signed ONNX model package (`traverse.digits-onnx@1.0.0`) execute across **Node, Deno, Chromium, Native Rust, .NET 8, and traverse-mcp** with byte-identical outputs and a live host-owned kill switch that stops a revoked model at Step 1 with **0 downstream capability calls**.
+**A signed model gets revoked mid-incident. On every host, the cheque workflow stops at step 1 and nothing downstream runs.**
 
-## Outcome at a Glance
+When an AI-assisted workflow runs in a web app, a backend service, a .NET system and an agent tool, pulling a bad model usually means chasing four codebases and hoping nothing downstream keeps calling it. Here the same 4 published catalog WASM capabilities and the same signed ONNX package (`traverse.digits-onnx@1.0.0`) run on **Node, Deno, Chromium, Native Rust, .NET 8 and traverse-mcp** on **Traverse v0.17.1**. Outputs match byte for byte, and a host-owned status switch stops a revoked model at step 1 with **0 downstream capability calls**.
+
+Part of **[traverse-framework/weekly-demos](https://github.com/traverse-framework/weekly-demos)**, see the [repo README](../README.md) (week table) and [topic index](../INDEX.md).
+
+## Outcome at a glance
 
 ![Hero & Live Kill-Switch Controls](docs/screenshots/01-hero.png)
 
@@ -10,7 +14,7 @@ If your team ships an AI-assisted business workflow across web apps, backend ser
 
 ![Step-by-Step Execution Trace & Blast-Radius Proof](docs/screenshots/03-trace.png)
 
-## One Command to Run
+## Run it
 
 ```bash
 ./run.sh
@@ -18,7 +22,7 @@ If your team ships an AI-assisted business workflow across web apps, backend ser
 
 Then open **http://127.0.0.1:8784** in Chromium. The page automatically executes all 4 scenarios live in Chromium using `traverse-embedder-web@0.17.1`, saves `proof/chromium.json` via `POST /api/browser-proof`, and immediately regenerates `docs/report.html` with all 6 hosts.
 
-## The 4-Step Composed Workflow
+## The 4-step composed workflow
 
 Every host runs the same 4 published catalog capabilities (allowlisted via `catalog.allowlist`, 4 of 259 registry entries):
 
@@ -27,7 +31,7 @@ Every host runs the same 4 published catalog capabilities (allowlisted via `cata
 3. `core/core.authorize@1.2.0` (enforces mobile deposit policy: `$500 CAD` auto-deposit limit + tenant isolation)
 4. `formatting/formatting.format-currency@1.2.0` (formats the approved CAD payout amount)
 
-## 4 Deterministic Scenarios
+## 4 deterministic scenarios
 
 | Scenario | Host Model Status | Cheque Input | Expected & Observed Outcome | Downstream Calls |
 |---|---|---|---|---|
@@ -36,7 +40,7 @@ Every host runs the same 4 published catalog capabilities (allowlisted via `cata
 | `deprecated-warned` | `deprecated` | Digit `4` ($400 CAD, same as Scenario 1) | Step 1 succeeds with identical 56B tensor `4c6e6fda454d...` + `model_evidence.status = "deprecated"` and retirement reason; Steps 2-4 complete | 3 / 3 |
 | `revoked-kill-switch` | `revoked` | Digit `4` ($400 CAD, same as Scenario 1) | Step 1 fails closed immediately (`code = "model_unavailable"`, `reason = "package_revoked"`); Steps 2, 3, and 4 never execute | **0 / 3** |
 
-## Runtime Version Truth (Traverse v0.17.1, verified 2026-12-25)
+## Runtime version truth (Traverse v0.17.1, verified 2026-12-25)
 
 - **Web / JS hosts (Node, Deno, Chromium):** `traverse-embedder-web@0.17.1` + `runtime.wasm` v0.17.1 + `ExactModelBrowserHost` + `exactModelMediatedConnector`.
 - **Native Rust host:** crates.io `traverse-runtime@0.17.1` (`ExactModelHostConnector` + `ExactModelMediatedConnector` + `WasmExecutor`) + `traverse-contracts@0.17.1`.
@@ -44,7 +48,7 @@ Every host runs the same 4 published catalog capabilities (allowlisted via `cata
 - **Agent host:** `traverse-mcp` v0.17.1 release binary in Mode A (verified public, JSON-RPC stdio).
 - **Minimal catalog:** Built strictly via `tools/minimal-catalog.mjs` from `catalog.allowlist` (4/259 entries, zero private fields, zero signing keys in tree).
 
-## Honest Gaps
+## Honest gaps
 
 1. **`traverse-mcp` v0.17.1 Mode A:** Executes Steps 2, 3, and 4 natively over JSON-RPC stdio with byte-identical `output_sha256` digests, and fails closed on Step 1 (`registry_registration_failed: missing_required_connector: traverse.model-runtime 2.3.0`) because Mode A does not yet wire the mediated model-runtime connector.
 2. **Native Rust (`traverse-embedder@0.17.1`):** `BundleEmbedder` does not yet expose `activate_mediated_connector`. Native Rust therefore executes the 4 catalog WASM modules directly through `traverse-runtime@0.17.1` `WasmExecutor` + `ExactModelMediatedConnector`.

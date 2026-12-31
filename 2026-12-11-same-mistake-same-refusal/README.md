@@ -1,4 +1,4 @@
-# Same mistake, same refusal?
+# 2026-12-11 · Same mistake, same refusal?
 
 **Traverse weekly demo, 2026-12-11 · Traverse v0.17.1 · 7 host runs · real catalog WASM**
 
