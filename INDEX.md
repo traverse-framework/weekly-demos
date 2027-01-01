@@ -16,6 +16,7 @@ Links point into dated folders under this repo.
 ### Governed model execution (`model.execute`)
 
 
+- [2027-01-01-live-model-hot-swap](2027-01-01-live-model-hot-swap/): two signed Hugging Face ONNX models pinned through `model/model.execute@1.0.0`; v1 is deprecated with replacement metadata, three unsafe candidates are refused, five hosts cut over to v2, and revoked v1 fails closed. Identical audit evidence on Node, Deno, Chromium, Native Rust and .NET 8; `traverse-mcp` blocks model execution because it lacks the model-runtime connector (Traverse v0.17.1). Static report: [`docs/report.html`](2027-01-01-live-model-hot-swap/docs/report.html).
 - [2026-12-25-one-workflow-every-host](2026-12-25-one-workflow-every-host/): the host status map for the signed ONNX package flips from `active` to `deprecated` to `revoked` on a live host. Deprecated runs keep `model_evidence.status = "deprecated"` and the retirement reason; revoked runs fail closed at Step 1 with `model_unavailable` / `package_revoked` on all 5 model-capable hosts (v0.17.1, Spec 138).
 - [2026-12-18-same-model-same-refusal](2026-12-18-same-model-same-refusal/): 12 supply-chain, governance, contract and lifecycle mistakes plus 2 valid controls on catalog `model/model.execute@1.0.0` with the signed `traverse.digits-onnx@1.0.0` package, across Node 24, Deno 2.9, Chromium, Native Rust, .NET 8 and `traverse-mcp`. No host fails open (0 of 84 cells), 68 of 84 cells match Spec 138 exactly, and all 5 model-capable hosts return bit-identical 56-byte output tensors (Traverse v0.17.1, Spec 138). Static report: [`docs/report.html`](2026-12-18-same-model-same-refusal/docs/report.html).
 - [2026-11-27-handwritten-cheque](2026-11-27-handwritten-cheque/): signed digits model plus confidence policy, `core.authorize`, and currency format; the $25 misread (model says $19) is held (Traverse v0.17.1).
@@ -24,6 +25,7 @@ Links point into dated folders under this repo.
 
 ### Signed exact-ref models (Spec 138)
 
+- [2027-01-01-live-model-hot-swap](2027-01-01-live-model-hot-swap/): signed Hugging Face models are deprecated, unsafe replacements are refused, and each host cuts over to a verified replacement before the old model is revoked (Traverse v0.17.1).
 - [2026-12-25-one-workflow-every-host](2026-12-25-one-workflow-every-host/): Spec 138 model lifecycle inside a composed workflow. Deprecation evidence is preserved and revocation stops the pipeline before any downstream capability runs (v0.17.1).
 - [2026-12-18-same-model-same-refusal](2026-12-18-same-model-same-refusal/): Spec 138 governed ONNX execution graded case by case against the contract on 6 hosts. Supply-chain mistakes (`pin_mismatch`, `digest_mismatch`, `key_untrusted`, `signature_invalid`) and governance mistakes (`package_revoked`, `usage_undeclared`, `rights_mismatch`) fail closed on every host (v0.17.1).
 - [2026-10-09-agent-mcp-exact-ref](2026-10-09-agent-mcp-exact-ref/): Same `digits-mlp-1.0.0` via Browser + Node + MCP-shaped agent façade; tamper → `digest_mismatch`, empty trust → `key_untrusted`, rights lie → `rights_mismatch`. Blog: [agent-mcp-exact-ref](https://traverse-framework.com/blog/agent-mcp-exact-ref.html).
@@ -69,6 +71,7 @@ Links point into dated folders under this repo.
 
 ### Multi-host / same-bytes
 
+- [2027-01-01-live-model-hot-swap](2027-01-01-live-model-hot-swap/): 10 upgrade phases on Node, Deno, Chromium, Native Rust and .NET 8, with 50/50 checks passed and the same audit hash; `traverse-mcp` blocks model execution (Traverse v0.17.1).
 - [2026-12-25-one-workflow-every-host](2026-12-25-one-workflow-every-host/): 4 workflow scenarios on 6 hosts (Node 24, Deno 2.9, live Chromium, Native Rust, .NET 8, `traverse-mcp`); bit-identical 56-byte tensors on the 5 model-capable hosts and identical Step 2 to 4 output digests on all 6 (v0.17.1).
 - [2026-12-18-same-model-same-refusal](2026-12-18-same-model-same-refusal/): 14 model cases on 6 hosts (Node 24, Deno 2.9, Chromium, Native Rust, .NET 8, `traverse-mcp`), 84 cells graded against Spec 138, never against another host; 0 fail open, and the 5 model-capable hosts agree bit for bit on both control outputs (v0.17.1).
 - [2026-12-11-same-mistake-same-refusal](2026-12-11-same-mistake-same-refusal/): refusal conformance on Node, Deno, Chromium, native Rust (Production and Development), .NET 8 and `traverse-mcp`; 0 of 17 mistakes refused identically on all 7 host runs, 5 fail-open cells on .NET 8, and the web trio identical on 20 of 20 (v0.17.1).
@@ -89,6 +92,7 @@ Links point into dated folders under this repo.
 ### `model/model.execute@1.0.0`
 
 
+- [2027-01-01-live-model-hot-swap](2027-01-01-live-model-hot-swap/): upgrade from one signed Hugging Face ONNX model to another through the same `model.execute` contract (Traverse v0.17.1).
 - [2026-12-25-one-workflow-every-host](2026-12-25-one-workflow-every-host/): first step of a 4-capability workflow, with deprecation evidence and a revoked kill switch across 6 hosts (v0.17.1).
 - [2026-12-18-same-model-same-refusal](2026-12-18-same-model-same-refusal/): governed ONNX model refusals across 6 hosts, 0 of 84 fail open (v0.17.1).
 - [2026-11-27-handwritten-cheque](2026-11-27-handwritten-cheque/): signed digits package, one run per digit, in a four-capability deposit chain. Blog: [handwritten-cheque](https://traverse-framework.com/blog/handwritten-cheque.html).
@@ -102,6 +106,7 @@ Links point into dated folders under this repo.
 
 ### `classification/classification.outcome-resolve@1.1.0`
 
+- [2027-01-01-live-model-hot-swap](2027-01-01-live-model-hot-swap/): v1 confidence of 68.3% goes to human review, while v2 confidence of 97.1% is accepted at the 95% threshold (Traverse v0.17.1).
 - [2026-12-25-one-workflow-every-host](2026-12-25-one-workflow-every-host/): Step 2 of the composed workflow, checking digit confidence against the 950 per mille floor (v0.17.1).
 - [2026-11-27-handwritten-cheque](2026-11-27-handwritten-cheque/): marks each digit read confident or unsure under a 950 per mille floor. Blog: [handwritten-cheque](https://traverse-framework.com/blog/handwritten-cheque.html).
 
@@ -124,6 +129,7 @@ Links point into dated folders under this repo.
 
 ## By date
 
+- **2027-01-01** [`2027-01-01-live-model-hot-swap`](./2027-01-01-live-model-hot-swap/): live upgrade from a deprecated signed Hugging Face model to a signed replacement; 50/50 checks passed on 5 hosts, unsafe upgrades and revoked v1 fail closed (Traverse v0.17.1).
 - **2026-12-25** [`2026-12-25-one-workflow-every-host`](./2026-12-25-one-workflow-every-host/): one 4-step composed workflow on 6 hosts with a live model kill switch; bit-identical 56-byte tensors on the 5 model-capable hosts, 0 downstream calls on revoke (v0.17.1).
 - **2026-12-18** [`2026-12-18-same-model-same-refusal`](./2026-12-18-same-model-same-refusal/): same signed model, same refusals across 6 hosts; 12 mistakes plus 2 controls, 0 of 84 fail open, 68 of 84 exact (v0.17.1).
 - **2026-12-11** [`2026-12-11-same-mistake-same-refusal`](./2026-12-11-same-mistake-same-refusal/): same 17 mistakes on 7 host runs including the `traverse-mcp` agent host; 0 of 17 refused identically everywhere, 5 fail-open cells on .NET 8, reusable refusal conformance pack (v0.17.1).
@@ -162,5 +168,6 @@ Links point into dated folders under this repo.
 | 2026-12-11 | [2026-12-11-same-mistake-same-refusal](2026-12-11-same-mistake-same-refusal/) | refusal-conformance, fail-closed, fails-open, contract-validation, json-schema, error-codes, multi-host, deno, node, browser-embedder, native, rust-embedder, dotnet, traverse-mcp, agent, tamper, security-posture, canonical-json, format-currency, privacy-risk-evaluate |
 | 2026-12-18 | [2026-12-18-same-model-same-refusal](2026-12-18-same-model-same-refusal/) | model-execute, catalog, signed-exact-ref, spec-138, onnx, fail-closed, multi-host, same-bytes, browser-embedder, deno, node, native, rust-embedder, dotnet, traverse-mcp, kill-switch |
 | 2026-12-25 | [2026-12-25-one-workflow-every-host](2026-12-25-one-workflow-every-host/) | composition, model-execute, kill-switch, model-lifecycle, deprecation, revocation, core.authorize, classification.outcome-resolve, format-currency, signed-exact-ref, spec-138, multi-host, same-bytes, browser-embedder, deno, node, native, rust-embedder, dotnet, traverse-mcp, fail-closed, onnx |
+| 2027-01-01 | [2027-01-01-live-model-hot-swap](2027-01-01-live-model-hot-swap/) | model-execute, catalog, signed-exact-ref, spec-138, onnx, fail-closed, multi-host, same-bytes, browser-embedder, deno, node, native, dotnet, traverse-mcp, model-lifecycle, deprecation, revocation, classification.outcome-resolve, hugging-face |
 
 Full week table (with blog links): [README.md](README.md).

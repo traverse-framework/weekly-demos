@@ -1,0 +1,11 @@
+[package]
+name = "hot-swap-native"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+traverse-runtime = { version = "=0.17.1", features = ["wasmtime-executor"] }
+traverse-contracts = "=0.17.1"
+serde_json = "1"
+sha2 = "0.10"

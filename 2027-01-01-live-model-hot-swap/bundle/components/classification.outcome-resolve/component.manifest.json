@@ -1,0 +1,19 @@
+{
+  "component_id": "catalog.classification.outcome-resolve",
+  "version": "1.1.0",
+  "schema_version": "1.0.0",
+  "capability_id": "classification.outcome-resolve",
+  "capability_version": "1.1.0",
+  "execution_mode": "wasm",
+  "contract_path": "contract.json",
+  "wasm_binary_path": "outcome-resolve.wasm",
+  "wasm_digest": "sha256:a3d2c6d6c203975ebee32bfd31f6353ba60dc1d2524df66caa87019fdbb54b42",
+  "runtime_constraints": {},
+  "permitted_targets": [
+    "local",
+    "browser"
+  ],
+  "dependencies": [],
+  "connector_requirements": [],
+  "validation_evidence": []
+}

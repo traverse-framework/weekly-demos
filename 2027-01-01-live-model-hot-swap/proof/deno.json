@@ -1,0 +1,365 @@
+{
+  "host_id": "deno",
+  "host": "Deno 2.9.9",
+  "sdk": "traverse-embedder-web@0.17.1",
+  "platform": "browser",
+  "execution_path": "BundleEmbedder -> model.execute@1.0.0 -> mediated model runtime",
+  "host_instances": 1,
+  "generated_at": "2027-01-01T22:13:51.492Z",
+  "initial_registration": {
+    "package": "v1",
+    "outcome": "accepted",
+    "code": null,
+    "reason": null,
+    "ms": 327
+  },
+  "total_ms": 1127,
+  "scenarios": [
+    {
+      "id": "01-baseline",
+      "title": "Start on signed v1",
+      "action": "none",
+      "registration": null,
+      "selected": "v1",
+      "active_route": "v1",
+      "status": "ok",
+      "model_version": "1.0.0",
+      "model_digest": "8eb75581543c0fe531890214bd4462a908dfee59dffa9e27e1f93cfc346a6de9",
+      "package_status": "active",
+      "status_reason": null,
+      "license_id": "MIT",
+      "tensor_bytes": 56,
+      "tensor_sha256": "fba53fa08f36cd7c8ff49c23b1c85f46f07ccc93e8b863dcfac758b3a4fbbf82",
+      "tensor_hex": "01000302010000000a00000028000000ee9511c0e4054dc0d14e93c0535d24c0ea9988c090213b4014fcb23f0c41cec06923b93f67b115c0",
+      "digit": 5,
+      "score_millis": 683,
+      "error_code": null,
+      "error_reason": null,
+      "downstream_invocations": 1,
+      "downstream": {
+        "status": "ok",
+        "state": "unknown",
+        "output_sha256": "554dd8d778037cb6e9382efc8b8d02d363486a012b5fbd4061270e2439b59a19"
+      },
+      "runtime_events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "ms": 96
+    },
+    {
+      "id": "02-deprecated",
+      "title": "Deprecate v1 and publish its replacement",
+      "action": "deprecate",
+      "registration": null,
+      "selected": "v1",
+      "active_route": "v1",
+      "status": "ok",
+      "model_version": "1.0.0",
+      "model_digest": "8eb75581543c0fe531890214bd4462a908dfee59dffa9e27e1f93cfc346a6de9",
+      "package_status": "deprecated",
+      "status_reason": "Use replacement demo.hf-digits@2.0.0 sha256:a1f0293929ab0624c494e48d7e65a1a46bdf3e70a5edfc066ae1c677657168e7",
+      "license_id": "MIT",
+      "tensor_bytes": 56,
+      "tensor_sha256": "fba53fa08f36cd7c8ff49c23b1c85f46f07ccc93e8b863dcfac758b3a4fbbf82",
+      "tensor_hex": "01000302010000000a00000028000000ee9511c0e4054dc0d14e93c0535d24c0ea9988c090213b4014fcb23f0c41cec06923b93f67b115c0",
+      "digit": 5,
+      "score_millis": 683,
+      "error_code": null,
+      "error_reason": null,
+      "downstream_invocations": 1,
+      "downstream": {
+        "status": "ok",
+        "state": "unknown",
+        "output_sha256": "554dd8d778037cb6e9382efc8b8d02d363486a012b5fbd4061270e2439b59a19"
+      },
+      "runtime_events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "ms": 38
+    },
+    {
+      "id": "03-bad-signature",
+      "title": "Refuse a v2 manifest changed after signing",
+      "action": "tampered_manifest",
+      "registration": {
+        "package": "v2",
+        "outcome": "rejected",
+        "code": "model_incompatible",
+        "reason": "signature_invalid",
+        "message": "model signature verification failed",
+        "ms": 25
+      },
+      "selected": "v1",
+      "active_route": "v1",
+      "status": "ok",
+      "model_version": "1.0.0",
+      "model_digest": "8eb75581543c0fe531890214bd4462a908dfee59dffa9e27e1f93cfc346a6de9",
+      "package_status": "deprecated",
+      "status_reason": "Use replacement demo.hf-digits@2.0.0 sha256:a1f0293929ab0624c494e48d7e65a1a46bdf3e70a5edfc066ae1c677657168e7",
+      "license_id": "MIT",
+      "tensor_bytes": 56,
+      "tensor_sha256": "fba53fa08f36cd7c8ff49c23b1c85f46f07ccc93e8b863dcfac758b3a4fbbf82",
+      "tensor_hex": "01000302010000000a00000028000000ee9511c0e4054dc0d14e93c0535d24c0ea9988c090213b4014fcb23f0c41cec06923b93f67b115c0",
+      "digit": 5,
+      "score_millis": 683,
+      "error_code": null,
+      "error_reason": null,
+      "downstream_invocations": 1,
+      "downstream": {
+        "status": "ok",
+        "state": "unknown",
+        "output_sha256": "554dd8d778037cb6e9382efc8b8d02d363486a012b5fbd4061270e2439b59a19"
+      },
+      "runtime_events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "ms": 62
+    },
+    {
+      "id": "04-bad-wasm",
+      "title": "Refuse v2 WASM with one flipped bit",
+      "action": "tampered_wasm",
+      "registration": {
+        "package": "v2",
+        "outcome": "rejected",
+        "code": "model_incompatible",
+        "reason": "digest_mismatch",
+        "message": "model wasm digest mismatch",
+        "ms": 39
+      },
+      "selected": "v1",
+      "active_route": "v1",
+      "status": "ok",
+      "model_version": "1.0.0",
+      "model_digest": "8eb75581543c0fe531890214bd4462a908dfee59dffa9e27e1f93cfc346a6de9",
+      "package_status": "deprecated",
+      "status_reason": "Use replacement demo.hf-digits@2.0.0 sha256:a1f0293929ab0624c494e48d7e65a1a46bdf3e70a5edfc066ae1c677657168e7",
+      "license_id": "MIT",
+      "tensor_bytes": 56,
+      "tensor_sha256": "fba53fa08f36cd7c8ff49c23b1c85f46f07ccc93e8b863dcfac758b3a4fbbf82",
+      "tensor_hex": "01000302010000000a00000028000000ee9511c0e4054dc0d14e93c0535d24c0ea9988c090213b4014fcb23f0c41cec06923b93f67b115c0",
+      "digit": 5,
+      "score_millis": 683,
+      "error_code": null,
+      "error_reason": null,
+      "downstream_invocations": 1,
+      "downstream": {
+        "status": "ok",
+        "state": "unknown",
+        "output_sha256": "554dd8d778037cb6e9382efc8b8d02d363486a012b5fbd4061270e2439b59a19"
+      },
+      "runtime_events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "ms": 72
+    },
+    {
+      "id": "05-bad-license",
+      "title": "Refuse a candidate whose usage rights prohibit commercial use",
+      "action": "restricted",
+      "registration": {
+        "package": "v2-restricted",
+        "outcome": "rejected",
+        "code": "model_incompatible",
+        "reason": "rights_policy_denied",
+        "message": "package commercial_use is not permitted for the effective model_usage",
+        "ms": 22
+      },
+      "selected": "v1",
+      "active_route": "v1",
+      "status": "ok",
+      "model_version": "1.0.0",
+      "model_digest": "8eb75581543c0fe531890214bd4462a908dfee59dffa9e27e1f93cfc346a6de9",
+      "package_status": "deprecated",
+      "status_reason": "Use replacement demo.hf-digits@2.0.0 sha256:a1f0293929ab0624c494e48d7e65a1a46bdf3e70a5edfc066ae1c677657168e7",
+      "license_id": "MIT",
+      "tensor_bytes": 56,
+      "tensor_sha256": "fba53fa08f36cd7c8ff49c23b1c85f46f07ccc93e8b863dcfac758b3a4fbbf82",
+      "tensor_hex": "01000302010000000a00000028000000ee9511c0e4054dc0d14e93c0535d24c0ea9988c090213b4014fcb23f0c41cec06923b93f67b115c0",
+      "digit": 5,
+      "score_millis": 683,
+      "error_code": null,
+      "error_reason": null,
+      "downstream_invocations": 1,
+      "downstream": {
+        "status": "ok",
+        "state": "unknown",
+        "output_sha256": "554dd8d778037cb6e9382efc8b8d02d363486a012b5fbd4061270e2439b59a19"
+      },
+      "runtime_events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "ms": 53
+    },
+    {
+      "id": "06-cutover",
+      "title": "Register verified v2 and follow the replacement",
+      "action": "cutover",
+      "registration": {
+        "package": "v2",
+        "outcome": "accepted",
+        "code": null,
+        "reason": null,
+        "ms": 281
+      },
+      "selected": "v2",
+      "active_route": "v2",
+      "status": "ok",
+      "model_version": "2.0.0",
+      "model_digest": "a1f0293929ab0624c494e48d7e65a1a46bdf3e70a5edfc066ae1c677657168e7",
+      "package_status": "active",
+      "status_reason": null,
+      "license_id": "Apache-2.0",
+      "tensor_bytes": 56,
+      "tensor_sha256": "1dfb41df5846032f7ac2ac273d9388041e69c64e3813246d3c7cad989b8c7f8d",
+      "tensor_hex": "01000302010000000a000000280000001a86c7bf300e1fc1b5eef4c050e161c010980ac051987d41d3b3444187b611c130750041b52abebf",
+      "digit": 5,
+      "score_millis": 971,
+      "error_code": null,
+      "error_reason": null,
+      "downstream_invocations": 1,
+      "downstream": {
+        "status": "ok",
+        "state": "provisional",
+        "output_sha256": "478973fcaf1e2cae3a9e6582fb1589e6578ac5fcc9dc6456786014da5886756b"
+      },
+      "runtime_events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "ms": 331
+    },
+    {
+      "id": "07-revoke",
+      "title": "Revoke v1 while v2 keeps serving",
+      "action": "revoke",
+      "registration": null,
+      "selected": "v2",
+      "active_route": "v2",
+      "status": "ok",
+      "model_version": "2.0.0",
+      "model_digest": "a1f0293929ab0624c494e48d7e65a1a46bdf3e70a5edfc066ae1c677657168e7",
+      "package_status": "active",
+      "status_reason": null,
+      "license_id": "Apache-2.0",
+      "tensor_bytes": 56,
+      "tensor_sha256": "1dfb41df5846032f7ac2ac273d9388041e69c64e3813246d3c7cad989b8c7f8d",
+      "tensor_hex": "01000302010000000a000000280000001a86c7bf300e1fc1b5eef4c050e161c010980ac051987d41d3b3444187b611c130750041b52abebf",
+      "digit": 5,
+      "score_millis": 971,
+      "error_code": null,
+      "error_reason": null,
+      "downstream_invocations": 1,
+      "downstream": {
+        "status": "ok",
+        "state": "provisional",
+        "output_sha256": "478973fcaf1e2cae3a9e6582fb1589e6578ac5fcc9dc6456786014da5886756b"
+      },
+      "runtime_events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "ms": 28
+    },
+    {
+      "id": "08-direct-v1",
+      "title": "Direct call to revoked v1 fails closed",
+      "action": "none",
+      "registration": null,
+      "selected": "v1",
+      "active_route": "v2",
+      "status": "error",
+      "model_version": null,
+      "model_digest": null,
+      "package_status": "revoked",
+      "status_reason": "v1 retired; only demo.hf-digits@2.0.0 may serve new requests",
+      "license_id": null,
+      "tensor_bytes": 0,
+      "tensor_sha256": null,
+      "tensor_hex": null,
+      "digit": null,
+      "score_millis": null,
+      "error_code": "model_unavailable",
+      "error_reason": "package_revoked",
+      "downstream_invocations": 0,
+      "downstream": null,
+      "runtime_events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "ms": 19
+    },
+    {
+      "id": "09-reregister-v1",
+      "title": "Reloading revoked v1 also fails closed",
+      "action": "reregister_revoked",
+      "registration": {
+        "package": "v1",
+        "outcome": "rejected",
+        "code": "model_unavailable",
+        "reason": "package_revoked",
+        "message": "the host package status map marks this package revoked",
+        "ms": 25
+      },
+      "selected": "v1",
+      "active_route": "v2",
+      "status": "error",
+      "model_version": null,
+      "model_digest": null,
+      "package_status": "revoked",
+      "status_reason": "v1 retired; only demo.hf-digits@2.0.0 may serve new requests",
+      "license_id": null,
+      "tensor_bytes": 0,
+      "tensor_sha256": null,
+      "tensor_hex": null,
+      "digit": null,
+      "score_millis": null,
+      "error_code": "model_unavailable",
+      "error_reason": "package_revoked",
+      "downstream_invocations": 0,
+      "downstream": null,
+      "runtime_events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "ms": 51
+    },
+    {
+      "id": "10-after",
+      "title": "Continue serving new requests on v2",
+      "action": "none",
+      "registration": null,
+      "selected": "v2",
+      "active_route": "v2",
+      "status": "ok",
+      "model_version": "2.0.0",
+      "model_digest": "a1f0293929ab0624c494e48d7e65a1a46bdf3e70a5edfc066ae1c677657168e7",
+      "package_status": "active",
+      "status_reason": null,
+      "license_id": "Apache-2.0",
+      "tensor_bytes": 56,
+      "tensor_sha256": "c698d0ba30d08070ef343781fd93f48e539342184241f8a18525f5375f5a875c",
+      "tensor_hex": "01000302010000000a00000028000000469d7cbf857cea3ec35a0a4139e211410d1c58c1d3d6c2c073afb7c17614dd410a08cec0635e6440",
+      "digit": 7,
+      "score_millis": 999,
+      "error_code": null,
+      "error_reason": null,
+      "downstream_invocations": 1,
+      "downstream": {
+        "status": "ok",
+        "state": "provisional",
+        "output_sha256": "478973fcaf1e2cae3a9e6582fb1589e6578ac5fcc9dc6456786014da5886756b"
+      },
+      "runtime_events": [
+        "capability_invoked",
+        "capability_result"
+      ],
+      "ms": 29
+    }
+  ]
+}

@@ -1,0 +1,710 @@
+{
+  "demo": "live-model-hot-swap",
+  "traverse_version": "0.17.1",
+  "reference_host": "node",
+  "model_hosts": [
+    "node",
+    "deno",
+    "chromium",
+    "native",
+    "dotnet"
+  ],
+  "missing_hosts": [],
+  "total_passed": 50,
+  "total_cells": 50,
+  "all_full_model_hosts_conformant": true,
+  "audit_note": "Hash chain computed by tools/build-report.mjs from each host's recorded evidence, excluding timings.",
+  "distinct_audit_heads": 1,
+  "audit_heads_identical": true,
+  "totals": {
+    "served_requests": 40,
+    "successful_served_requests": 40,
+    "rejected_registrations": 20,
+    "revoked_calls_refused": 10,
+    "revoked_downstream_calls": 0
+  },
+  "packages": {
+    "v1": {
+      "version": "1.0.0",
+      "digest": "8eb75581543c0fe531890214bd4462a908dfee59dffa9e27e1f93cfc346a6de9",
+      "wasm_sha256": "43e2631a4870f4bca3789178e62f1c06d88f4c27422faa32b600944c2e863ee8",
+      "license": "MIT",
+      "signature_valid": true
+    },
+    "v2": {
+      "version": "2.0.0",
+      "digest": "a1f0293929ab0624c494e48d7e65a1a46bdf3e70a5edfc066ae1c677657168e7",
+      "wasm_sha256": "3155da4d005ee5d280d09448095272bf7a59c5a9a207b7e965b588798043df99",
+      "license": "Apache-2.0",
+      "signature_valid": true
+    },
+    "v2-restricted": {
+      "version": "2.0.1",
+      "digest": "f7ddb194f020ada2739a9dc9db2da1afed29efffe30ea3b2cadd7e0098671cbc",
+      "wasm_sha256": "3155da4d005ee5d280d09448095272bf7a59c5a9a207b7e965b588798043df99",
+      "license": "Apache-2.0",
+      "signature_valid": true
+    }
+  },
+  "hosts": {
+    "node": {
+      "model_supported": true,
+      "passed": 10,
+      "total": 10,
+      "served_requests": 8,
+      "successful_served_requests": 8,
+      "rejected_registrations": 4,
+      "revoked_calls_refused": 2,
+      "revoked_downstream_calls": 0,
+      "audit_head": "b8b59b1f45d6975ba6bf288da9cc837f34ac9895316eae6cc298436fa6f5c653",
+      "audit": [
+        {
+          "id": "01-baseline",
+          "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+          "entry": "e7b47e95d371d2281e53ddc6f66824d3047da6605ca4da74397e1027d5b312e4"
+        },
+        {
+          "id": "02-deprecated",
+          "previous": "e7b47e95d371d2281e53ddc6f66824d3047da6605ca4da74397e1027d5b312e4",
+          "entry": "a2b666640951ec754976da542c870cc2a849ca11fbf96cfa587df34673a1edb7"
+        },
+        {
+          "id": "03-bad-signature",
+          "previous": "a2b666640951ec754976da542c870cc2a849ca11fbf96cfa587df34673a1edb7",
+          "entry": "b0bdba2cc2140a2d6f2085be2f175d12de6c7fa2729afd39e7d170007b3f3c18"
+        },
+        {
+          "id": "04-bad-wasm",
+          "previous": "b0bdba2cc2140a2d6f2085be2f175d12de6c7fa2729afd39e7d170007b3f3c18",
+          "entry": "0ef057b4df4c5d68c67307bb36c57e1e7ced380ca7fd74c60fc79f3e3852563a"
+        },
+        {
+          "id": "05-bad-license",
+          "previous": "0ef057b4df4c5d68c67307bb36c57e1e7ced380ca7fd74c60fc79f3e3852563a",
+          "entry": "302450847b29173a18d910d0848efeecc02ff3b3185518896eafd3efe1449cff"
+        },
+        {
+          "id": "06-cutover",
+          "previous": "302450847b29173a18d910d0848efeecc02ff3b3185518896eafd3efe1449cff",
+          "entry": "8c8e68dba606d1c7f10a3f7261fbf95bc38ecb258fb74723cbc717a112884d82"
+        },
+        {
+          "id": "07-revoke",
+          "previous": "8c8e68dba606d1c7f10a3f7261fbf95bc38ecb258fb74723cbc717a112884d82",
+          "entry": "988882d2940bc00e4ab0eb40beda0daf7b779a3eb0eb29da8ba0dca775d20deb"
+        },
+        {
+          "id": "08-direct-v1",
+          "previous": "988882d2940bc00e4ab0eb40beda0daf7b779a3eb0eb29da8ba0dca775d20deb",
+          "entry": "4607a1ae027ce8e089aa98333655d519b717798b1ef66f2daf78084a3692f3cd"
+        },
+        {
+          "id": "09-reregister-v1",
+          "previous": "4607a1ae027ce8e089aa98333655d519b717798b1ef66f2daf78084a3692f3cd",
+          "entry": "f03fa6a429914d8f725fe62d600c057d0bf1fe9333ba2da6722f965f437d9af0"
+        },
+        {
+          "id": "10-after",
+          "previous": "f03fa6a429914d8f725fe62d600c057d0bf1fe9333ba2da6722f965f437d9af0",
+          "entry": "b8b59b1f45d6975ba6bf288da9cc837f34ac9895316eae6cc298436fa6f5c653"
+        }
+      ],
+      "max_logit_delta_vs_reference": 0
+    },
+    "deno": {
+      "model_supported": true,
+      "passed": 10,
+      "total": 10,
+      "served_requests": 8,
+      "successful_served_requests": 8,
+      "rejected_registrations": 4,
+      "revoked_calls_refused": 2,
+      "revoked_downstream_calls": 0,
+      "audit_head": "b8b59b1f45d6975ba6bf288da9cc837f34ac9895316eae6cc298436fa6f5c653",
+      "audit": [
+        {
+          "id": "01-baseline",
+          "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+          "entry": "e7b47e95d371d2281e53ddc6f66824d3047da6605ca4da74397e1027d5b312e4"
+        },
+        {
+          "id": "02-deprecated",
+          "previous": "e7b47e95d371d2281e53ddc6f66824d3047da6605ca4da74397e1027d5b312e4",
+          "entry": "a2b666640951ec754976da542c870cc2a849ca11fbf96cfa587df34673a1edb7"
+        },
+        {
+          "id": "03-bad-signature",
+          "previous": "a2b666640951ec754976da542c870cc2a849ca11fbf96cfa587df34673a1edb7",
+          "entry": "b0bdba2cc2140a2d6f2085be2f175d12de6c7fa2729afd39e7d170007b3f3c18"
+        },
+        {
+          "id": "04-bad-wasm",
+          "previous": "b0bdba2cc2140a2d6f2085be2f175d12de6c7fa2729afd39e7d170007b3f3c18",
+          "entry": "0ef057b4df4c5d68c67307bb36c57e1e7ced380ca7fd74c60fc79f3e3852563a"
+        },
+        {
+          "id": "05-bad-license",
+          "previous": "0ef057b4df4c5d68c67307bb36c57e1e7ced380ca7fd74c60fc79f3e3852563a",
+          "entry": "302450847b29173a18d910d0848efeecc02ff3b3185518896eafd3efe1449cff"
+        },
+        {
+          "id": "06-cutover",
+          "previous": "302450847b29173a18d910d0848efeecc02ff3b3185518896eafd3efe1449cff",
+          "entry": "8c8e68dba606d1c7f10a3f7261fbf95bc38ecb258fb74723cbc717a112884d82"
+        },
+        {
+          "id": "07-revoke",
+          "previous": "8c8e68dba606d1c7f10a3f7261fbf95bc38ecb258fb74723cbc717a112884d82",
+          "entry": "988882d2940bc00e4ab0eb40beda0daf7b779a3eb0eb29da8ba0dca775d20deb"
+        },
+        {
+          "id": "08-direct-v1",
+          "previous": "988882d2940bc00e4ab0eb40beda0daf7b779a3eb0eb29da8ba0dca775d20deb",
+          "entry": "4607a1ae027ce8e089aa98333655d519b717798b1ef66f2daf78084a3692f3cd"
+        },
+        {
+          "id": "09-reregister-v1",
+          "previous": "4607a1ae027ce8e089aa98333655d519b717798b1ef66f2daf78084a3692f3cd",
+          "entry": "f03fa6a429914d8f725fe62d600c057d0bf1fe9333ba2da6722f965f437d9af0"
+        },
+        {
+          "id": "10-after",
+          "previous": "f03fa6a429914d8f725fe62d600c057d0bf1fe9333ba2da6722f965f437d9af0",
+          "entry": "b8b59b1f45d6975ba6bf288da9cc837f34ac9895316eae6cc298436fa6f5c653"
+        }
+      ],
+      "max_logit_delta_vs_reference": 0
+    },
+    "chromium": {
+      "model_supported": true,
+      "passed": 10,
+      "total": 10,
+      "served_requests": 8,
+      "successful_served_requests": 8,
+      "rejected_registrations": 4,
+      "revoked_calls_refused": 2,
+      "revoked_downstream_calls": 0,
+      "audit_head": "b8b59b1f45d6975ba6bf288da9cc837f34ac9895316eae6cc298436fa6f5c653",
+      "audit": [
+        {
+          "id": "01-baseline",
+          "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+          "entry": "e7b47e95d371d2281e53ddc6f66824d3047da6605ca4da74397e1027d5b312e4"
+        },
+        {
+          "id": "02-deprecated",
+          "previous": "e7b47e95d371d2281e53ddc6f66824d3047da6605ca4da74397e1027d5b312e4",
+          "entry": "a2b666640951ec754976da542c870cc2a849ca11fbf96cfa587df34673a1edb7"
+        },
+        {
+          "id": "03-bad-signature",
+          "previous": "a2b666640951ec754976da542c870cc2a849ca11fbf96cfa587df34673a1edb7",
+          "entry": "b0bdba2cc2140a2d6f2085be2f175d12de6c7fa2729afd39e7d170007b3f3c18"
+        },
+        {
+          "id": "04-bad-wasm",
+          "previous": "b0bdba2cc2140a2d6f2085be2f175d12de6c7fa2729afd39e7d170007b3f3c18",
+          "entry": "0ef057b4df4c5d68c67307bb36c57e1e7ced380ca7fd74c60fc79f3e3852563a"
+        },
+        {
+          "id": "05-bad-license",
+          "previous": "0ef057b4df4c5d68c67307bb36c57e1e7ced380ca7fd74c60fc79f3e3852563a",
+          "entry": "302450847b29173a18d910d0848efeecc02ff3b3185518896eafd3efe1449cff"
+        },
+        {
+          "id": "06-cutover",
+          "previous": "302450847b29173a18d910d0848efeecc02ff3b3185518896eafd3efe1449cff",
+          "entry": "8c8e68dba606d1c7f10a3f7261fbf95bc38ecb258fb74723cbc717a112884d82"
+        },
+        {
+          "id": "07-revoke",
+          "previous": "8c8e68dba606d1c7f10a3f7261fbf95bc38ecb258fb74723cbc717a112884d82",
+          "entry": "988882d2940bc00e4ab0eb40beda0daf7b779a3eb0eb29da8ba0dca775d20deb"
+        },
+        {
+          "id": "08-direct-v1",
+          "previous": "988882d2940bc00e4ab0eb40beda0daf7b779a3eb0eb29da8ba0dca775d20deb",
+          "entry": "4607a1ae027ce8e089aa98333655d519b717798b1ef66f2daf78084a3692f3cd"
+        },
+        {
+          "id": "09-reregister-v1",
+          "previous": "4607a1ae027ce8e089aa98333655d519b717798b1ef66f2daf78084a3692f3cd",
+          "entry": "f03fa6a429914d8f725fe62d600c057d0bf1fe9333ba2da6722f965f437d9af0"
+        },
+        {
+          "id": "10-after",
+          "previous": "f03fa6a429914d8f725fe62d600c057d0bf1fe9333ba2da6722f965f437d9af0",
+          "entry": "b8b59b1f45d6975ba6bf288da9cc837f34ac9895316eae6cc298436fa6f5c653"
+        }
+      ],
+      "max_logit_delta_vs_reference": 0
+    },
+    "native": {
+      "model_supported": true,
+      "passed": 10,
+      "total": 10,
+      "served_requests": 8,
+      "successful_served_requests": 8,
+      "rejected_registrations": 4,
+      "revoked_calls_refused": 2,
+      "revoked_downstream_calls": 0,
+      "audit_head": "b8b59b1f45d6975ba6bf288da9cc837f34ac9895316eae6cc298436fa6f5c653",
+      "audit": [
+        {
+          "id": "01-baseline",
+          "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+          "entry": "e7b47e95d371d2281e53ddc6f66824d3047da6605ca4da74397e1027d5b312e4"
+        },
+        {
+          "id": "02-deprecated",
+          "previous": "e7b47e95d371d2281e53ddc6f66824d3047da6605ca4da74397e1027d5b312e4",
+          "entry": "a2b666640951ec754976da542c870cc2a849ca11fbf96cfa587df34673a1edb7"
+        },
+        {
+          "id": "03-bad-signature",
+          "previous": "a2b666640951ec754976da542c870cc2a849ca11fbf96cfa587df34673a1edb7",
+          "entry": "b0bdba2cc2140a2d6f2085be2f175d12de6c7fa2729afd39e7d170007b3f3c18"
+        },
+        {
+          "id": "04-bad-wasm",
+          "previous": "b0bdba2cc2140a2d6f2085be2f175d12de6c7fa2729afd39e7d170007b3f3c18",
+          "entry": "0ef057b4df4c5d68c67307bb36c57e1e7ced380ca7fd74c60fc79f3e3852563a"
+        },
+        {
+          "id": "05-bad-license",
+          "previous": "0ef057b4df4c5d68c67307bb36c57e1e7ced380ca7fd74c60fc79f3e3852563a",
+          "entry": "302450847b29173a18d910d0848efeecc02ff3b3185518896eafd3efe1449cff"
+        },
+        {
+          "id": "06-cutover",
+          "previous": "302450847b29173a18d910d0848efeecc02ff3b3185518896eafd3efe1449cff",
+          "entry": "8c8e68dba606d1c7f10a3f7261fbf95bc38ecb258fb74723cbc717a112884d82"
+        },
+        {
+          "id": "07-revoke",
+          "previous": "8c8e68dba606d1c7f10a3f7261fbf95bc38ecb258fb74723cbc717a112884d82",
+          "entry": "988882d2940bc00e4ab0eb40beda0daf7b779a3eb0eb29da8ba0dca775d20deb"
+        },
+        {
+          "id": "08-direct-v1",
+          "previous": "988882d2940bc00e4ab0eb40beda0daf7b779a3eb0eb29da8ba0dca775d20deb",
+          "entry": "4607a1ae027ce8e089aa98333655d519b717798b1ef66f2daf78084a3692f3cd"
+        },
+        {
+          "id": "09-reregister-v1",
+          "previous": "4607a1ae027ce8e089aa98333655d519b717798b1ef66f2daf78084a3692f3cd",
+          "entry": "f03fa6a429914d8f725fe62d600c057d0bf1fe9333ba2da6722f965f437d9af0"
+        },
+        {
+          "id": "10-after",
+          "previous": "f03fa6a429914d8f725fe62d600c057d0bf1fe9333ba2da6722f965f437d9af0",
+          "entry": "b8b59b1f45d6975ba6bf288da9cc837f34ac9895316eae6cc298436fa6f5c653"
+        }
+      ],
+      "max_logit_delta_vs_reference": 0
+    },
+    "dotnet": {
+      "model_supported": true,
+      "passed": 10,
+      "total": 10,
+      "served_requests": 8,
+      "successful_served_requests": 8,
+      "rejected_registrations": 4,
+      "revoked_calls_refused": 2,
+      "revoked_downstream_calls": 0,
+      "audit_head": "b8b59b1f45d6975ba6bf288da9cc837f34ac9895316eae6cc298436fa6f5c653",
+      "audit": [
+        {
+          "id": "01-baseline",
+          "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+          "entry": "e7b47e95d371d2281e53ddc6f66824d3047da6605ca4da74397e1027d5b312e4"
+        },
+        {
+          "id": "02-deprecated",
+          "previous": "e7b47e95d371d2281e53ddc6f66824d3047da6605ca4da74397e1027d5b312e4",
+          "entry": "a2b666640951ec754976da542c870cc2a849ca11fbf96cfa587df34673a1edb7"
+        },
+        {
+          "id": "03-bad-signature",
+          "previous": "a2b666640951ec754976da542c870cc2a849ca11fbf96cfa587df34673a1edb7",
+          "entry": "b0bdba2cc2140a2d6f2085be2f175d12de6c7fa2729afd39e7d170007b3f3c18"
+        },
+        {
+          "id": "04-bad-wasm",
+          "previous": "b0bdba2cc2140a2d6f2085be2f175d12de6c7fa2729afd39e7d170007b3f3c18",
+          "entry": "0ef057b4df4c5d68c67307bb36c57e1e7ced380ca7fd74c60fc79f3e3852563a"
+        },
+        {
+          "id": "05-bad-license",
+          "previous": "0ef057b4df4c5d68c67307bb36c57e1e7ced380ca7fd74c60fc79f3e3852563a",
+          "entry": "302450847b29173a18d910d0848efeecc02ff3b3185518896eafd3efe1449cff"
+        },
+        {
+          "id": "06-cutover",
+          "previous": "302450847b29173a18d910d0848efeecc02ff3b3185518896eafd3efe1449cff",
+          "entry": "8c8e68dba606d1c7f10a3f7261fbf95bc38ecb258fb74723cbc717a112884d82"
+        },
+        {
+          "id": "07-revoke",
+          "previous": "8c8e68dba606d1c7f10a3f7261fbf95bc38ecb258fb74723cbc717a112884d82",
+          "entry": "988882d2940bc00e4ab0eb40beda0daf7b779a3eb0eb29da8ba0dca775d20deb"
+        },
+        {
+          "id": "08-direct-v1",
+          "previous": "988882d2940bc00e4ab0eb40beda0daf7b779a3eb0eb29da8ba0dca775d20deb",
+          "entry": "4607a1ae027ce8e089aa98333655d519b717798b1ef66f2daf78084a3692f3cd"
+        },
+        {
+          "id": "09-reregister-v1",
+          "previous": "4607a1ae027ce8e089aa98333655d519b717798b1ef66f2daf78084a3692f3cd",
+          "entry": "f03fa6a429914d8f725fe62d600c057d0bf1fe9333ba2da6722f965f437d9af0"
+        },
+        {
+          "id": "10-after",
+          "previous": "f03fa6a429914d8f725fe62d600c057d0bf1fe9333ba2da6722f965f437d9af0",
+          "entry": "b8b59b1f45d6975ba6bf288da9cc837f34ac9895316eae6cc298436fa6f5c653"
+        }
+      ],
+      "max_logit_delta_vs_reference": 0
+    },
+    "mcp": {
+      "model_supported": false,
+      "conformant_refusals": 10,
+      "independent_downstream_matches": 8
+    }
+  },
+  "cells": {
+    "node": {
+      "01-baseline": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "02-deprecated": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "03-bad-signature": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "04-bad-wasm": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "05-bad-license": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "06-cutover": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "07-revoke": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "08-direct-v1": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "09-reregister-v1": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "10-after": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      }
+    },
+    "deno": {
+      "01-baseline": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "02-deprecated": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "03-bad-signature": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "04-bad-wasm": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "05-bad-license": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "06-cutover": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "07-revoke": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "08-direct-v1": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "09-reregister-v1": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "10-after": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      }
+    },
+    "chromium": {
+      "01-baseline": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "02-deprecated": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "03-bad-signature": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "04-bad-wasm": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "05-bad-license": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "06-cutover": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "07-revoke": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "08-direct-v1": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "09-reregister-v1": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "10-after": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      }
+    },
+    "native": {
+      "01-baseline": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "02-deprecated": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "03-bad-signature": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "04-bad-wasm": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "05-bad-license": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "06-cutover": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "07-revoke": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "08-direct-v1": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "09-reregister-v1": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "10-after": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      }
+    },
+    "dotnet": {
+      "01-baseline": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "02-deprecated": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "03-bad-signature": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "04-bad-wasm": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "05-bad-license": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "06-cutover": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "07-revoke": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "08-direct-v1": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "09-reregister-v1": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      },
+      "10-after": {
+        "passed": true,
+        "differences": [],
+        "errors": []
+      }
+    },
+    "mcp": {
+      "01-baseline": {
+        "passed": false,
+        "conformant_refusal": true,
+        "downstream_match": true,
+        "differences": [],
+        "errors": []
+      },
+      "02-deprecated": {
+        "passed": false,
+        "conformant_refusal": true,
+        "downstream_match": true,
+        "differences": [],
+        "errors": []
+      },
+      "03-bad-signature": {
+        "passed": false,
+        "conformant_refusal": true,
+        "downstream_match": true,
+        "differences": [],
+        "errors": []
+      },
+      "04-bad-wasm": {
+        "passed": false,
+        "conformant_refusal": true,
+        "downstream_match": true,
+        "differences": [],
+        "errors": []
+      },
+      "05-bad-license": {
+        "passed": false,
+        "conformant_refusal": true,
+        "downstream_match": true,
+        "differences": [],
+        "errors": []
+      },
+      "06-cutover": {
+        "passed": false,
+        "conformant_refusal": true,
+        "downstream_match": true,
+        "differences": [],
+        "errors": []
+      },
+      "07-revoke": {
+        "passed": false,
+        "conformant_refusal": true,
+        "downstream_match": true,
+        "differences": [],
+        "errors": []
+      },
+      "08-direct-v1": {
+        "passed": false,
+        "conformant_refusal": true,
+        "downstream_match": true,
+        "differences": [],
+        "errors": []
+      },
+      "09-reregister-v1": {
+        "passed": false,
+        "conformant_refusal": true,
+        "downstream_match": true,
+        "differences": [],
+        "errors": []
+      },
+      "10-after": {
+        "passed": false,
+        "conformant_refusal": true,
+        "downstream_match": true,
+        "differences": [],
+        "errors": []
+      }
+    }
+  }
+}

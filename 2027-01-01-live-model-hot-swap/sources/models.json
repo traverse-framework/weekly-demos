@@ -1,0 +1,87 @@
+{
+  "packages": {
+    "v1": {
+      "label": "LeNet (Hugging Face)",
+      "file": "v1-lenet_mnist.onnx",
+      "repo": "vtemplier/LeNet_MNIST",
+      "commit": "33bdb7d04703ad9cbc1b302376222c48fca7e57c",
+      "repo_file": "lenet_mnist.onnx",
+      "sha256": "751b7c49883885e44e1a5f4bb05dda00e66b89a9552b0817ed246f15d37bdaec",
+      "license": "MIT",
+      "version": "1.0.0",
+      "attribution": "LeNet MNIST model from Hugging Face vtemplier/LeNet_MNIST (commit 33bdb7d04703ad9cbc1b302376222c48fca7e57c), MIT license; packaged unchanged on the Traverse v0.17.1 ONNX runner guest.",
+      "tensor": {
+        "input_name": "input",
+        "output_name": "output",
+        "input_shape": [
+          1,
+          1,
+          28,
+          28
+        ],
+        "output_shape": [
+          1,
+          10
+        ],
+        "input_dtype": 2,
+        "output_dtype": 3
+      }
+    },
+    "v2": {
+      "label": "ONNX Model Zoo MNIST-12 (Hugging Face)",
+      "file": "v2-mnist-12.onnx",
+      "repo": "onnxmodelzoo/mnist-12",
+      "commit": "1cd752f4a3d818fa215aa621c78b8a10a4a1a3a5",
+      "repo_file": "mnist-12.onnx",
+      "sha256": "5c688690f8bacf667d4c2074af5ad0646ca328d7ab03eccf944a65b320171bdd",
+      "license": "Apache-2.0",
+      "version": "2.0.0",
+      "attribution": "MNIST-12 CNN from the ONNX Model Zoo, Hugging Face onnxmodelzoo/mnist-12 (commit 1cd752f4a3d818fa215aa621c78b8a10a4a1a3a5), Apache-2.0; packaged unchanged on the Traverse v0.17.1 ONNX runner guest.",
+      "tensor": {
+        "input_name": "Input3",
+        "output_name": "Plus214_Output_0",
+        "input_shape": [
+          1,
+          1,
+          28,
+          28
+        ],
+        "output_shape": [
+          1,
+          10
+        ],
+        "input_dtype": 2,
+        "output_dtype": 3
+      }
+    },
+    "v2-restricted": {
+      "label": "Demo-only noncommercial candidate",
+      "file": "v2-mnist-12.onnx",
+      "repo": "onnxmodelzoo/mnist-12",
+      "commit": "1cd752f4a3d818fa215aa621c78b8a10a4a1a3a5",
+      "repo_file": "mnist-12.onnx",
+      "sha256": "5c688690f8bacf667d4c2074af5ad0646ca328d7ab03eccf944a65b320171bdd",
+      "license": "Apache-2.0",
+      "version": "2.0.1",
+      "attribution": "MNIST-12 CNN from the ONNX Model Zoo, Hugging Face onnxmodelzoo/mnist-12 (commit 1cd752f4a3d818fa215aa621c78b8a10a4a1a3a5), Apache-2.0; packaged unchanged on the Traverse v0.17.1 ONNX runner guest.",
+      "tensor": {
+        "input_name": "Input3",
+        "output_name": "Plus214_Output_0",
+        "input_shape": [
+          1,
+          1,
+          28,
+          28
+        ],
+        "output_shape": [
+          1,
+          10
+        ],
+        "input_dtype": 2,
+        "output_dtype": 3
+      },
+      "commercial_use": "prohibited",
+      "reuse_wasm_from": "v2"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <BaseOutputPath>/tmp/hot-swap-dotnet/bin/</BaseOutputPath>
+    <BaseIntermediateOutputPath>/tmp/hot-swap-dotnet/obj/</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>

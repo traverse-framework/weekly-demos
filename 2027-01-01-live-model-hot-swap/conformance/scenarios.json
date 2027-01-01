@@ -1,0 +1,170 @@
+{
+  "capabilities": {
+    "step1": "model/model.execute@1.0.0",
+    "step2": "classification/classification.outcome-resolve@1.1.0"
+  },
+  "model_usage": "commercial",
+  "read_policy": {
+    "version": "digit-read-v1",
+    "minimum_score_millis": 950
+  },
+  "deprecation": {
+    "from": {
+      "model_id": "demo.hf-digits",
+      "version": "1.0.0",
+      "digest": "8eb75581543c0fe531890214bd4462a908dfee59dffa9e27e1f93cfc346a6de9"
+    },
+    "replacement": {
+      "model_id": "demo.hf-digits",
+      "version": "2.0.0",
+      "digest": "a1f0293929ab0624c494e48d7e65a1a46bdf3e70a5edfc066ae1c677657168e7"
+    },
+    "replacement_package": "v2",
+    "reason": "Use replacement demo.hf-digits@2.0.0 sha256:a1f0293929ab0624c494e48d7e65a1a46bdf3e70a5edfc066ae1c677657168e7"
+  },
+  "revocation": {
+    "reason": "v1 retired; only demo.hf-digits@2.0.0 may serve new requests"
+  },
+  "scenarios": [
+    {
+      "id": "01-baseline",
+      "short": "Serve v1",
+      "title": "Start on signed v1",
+      "action": "none",
+      "sample": 0,
+      "candidate": null,
+      "route": "current",
+      "expected": {
+        "model": "v1",
+        "status": "active",
+        "registration": null
+      }
+    },
+    {
+      "id": "02-deprecated",
+      "short": "Deprecate v1",
+      "title": "Deprecate v1 and publish its replacement",
+      "action": "deprecate",
+      "sample": 0,
+      "candidate": null,
+      "route": "current",
+      "expected": {
+        "model": "v1",
+        "status": "deprecated",
+        "registration": null
+      }
+    },
+    {
+      "id": "03-bad-signature",
+      "short": "Bad signature",
+      "title": "Refuse a v2 manifest changed after signing",
+      "action": "tampered_manifest",
+      "sample": 0,
+      "candidate": "v2",
+      "route": "current",
+      "expected": {
+        "model": "v1",
+        "status": "deprecated",
+        "registration": "rejected"
+      }
+    },
+    {
+      "id": "04-bad-wasm",
+      "short": "Bad WASM",
+      "title": "Refuse v2 WASM with one flipped bit",
+      "action": "tampered_wasm",
+      "sample": 0,
+      "candidate": "v2",
+      "route": "current",
+      "expected": {
+        "model": "v1",
+        "status": "deprecated",
+        "registration": "rejected"
+      }
+    },
+    {
+      "id": "05-bad-license",
+      "short": "Bad license",
+      "title": "Refuse a candidate whose usage rights prohibit commercial use",
+      "action": "restricted",
+      "sample": 0,
+      "candidate": "v2-restricted",
+      "route": "current",
+      "expected": {
+        "model": "v1",
+        "status": "deprecated",
+        "registration": "rejected"
+      }
+    },
+    {
+      "id": "06-cutover",
+      "short": "Cut over",
+      "title": "Register verified v2 and follow the replacement",
+      "action": "cutover",
+      "sample": 0,
+      "candidate": "v2",
+      "route": "current",
+      "expected": {
+        "model": "v2",
+        "status": "active",
+        "registration": "accepted"
+      }
+    },
+    {
+      "id": "07-revoke",
+      "short": "Revoke v1",
+      "title": "Revoke v1 while v2 keeps serving",
+      "action": "revoke",
+      "sample": 0,
+      "candidate": null,
+      "route": "current",
+      "expected": {
+        "model": "v2",
+        "status": "active",
+        "registration": null
+      }
+    },
+    {
+      "id": "08-direct-v1",
+      "short": "Direct v1 call",
+      "title": "Direct call to revoked v1 fails closed",
+      "action": "none",
+      "sample": 0,
+      "candidate": null,
+      "route": "v1",
+      "expected": {
+        "model": null,
+        "status": "revoked",
+        "registration": null
+      }
+    },
+    {
+      "id": "09-reregister-v1",
+      "short": "Reload v1",
+      "title": "Reloading revoked v1 also fails closed",
+      "action": "reregister_revoked",
+      "sample": 0,
+      "candidate": "v1",
+      "route": "v1",
+      "expected": {
+        "model": null,
+        "status": "revoked",
+        "registration": "rejected"
+      }
+    },
+    {
+      "id": "10-after",
+      "short": "Continue v2",
+      "title": "Continue serving new requests on v2",
+      "action": "none",
+      "sample": 1,
+      "candidate": null,
+      "route": "current",
+      "expected": {
+        "model": "v2",
+        "status": "active",
+        "registration": null
+      }
+    }
+  ]
+}

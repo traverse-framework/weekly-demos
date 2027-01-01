@@ -1,0 +1,49 @@
+{
+  "app_id": "weekly-live-model-hot-swap",
+  "version": "0.17.1",
+  "schema_version": "1.0.0",
+  "workspace_defaults": {
+    "workspace_id": "local-default",
+    "registry_scope": "private"
+  },
+  "components": [
+    {
+      "component_id": "catalog.model.execute",
+      "version": "1.0.0",
+      "digest": "sha256:5ccfa3721db61b42a598d703c2a110c57beaf57cde26e1c5cb7f9c5fbc8b4275",
+      "manifest_path": "components/model.execute/component.manifest.json"
+    },
+    {
+      "component_id": "catalog.classification.outcome-resolve",
+      "version": "1.1.0",
+      "digest": "sha256:a3d2c6d6c203975ebee32bfd31f6353ba60dc1d2524df66caa87019fdbb54b42",
+      "manifest_path": "components/classification.outcome-resolve/component.manifest.json"
+    }
+  ],
+  "workflows": [],
+  "model_dependencies": [],
+  "config_schema": {
+    "type": "object",
+    "required": [
+      "workspace_id"
+    ],
+    "properties": {
+      "workspace_id": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  },
+  "default_config": {
+    "workspace_id": "local-default"
+  },
+  "placement_policy": {
+    "preferred_targets": [
+      "browser"
+    ],
+    "allow_fallback": false
+  },
+  "public_surfaces": [
+    "http_json"
+  ]
+}

@@ -1,0 +1,4 @@
+# Capabilities this demo actually executes (namespace/id@version), one per line.
+# Signed Hugging Face model packages are not catalog capabilities.
+model/model.execute@1.0.0
+classification/classification.outcome-resolve@1.1.0

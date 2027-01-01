@@ -1,0 +1,19 @@
+{
+  "data_classification": "public",
+  "input_ref": "input-1",
+  "input_schema_ref": "schema:mnist-28x28-f32",
+  "input_schema_version": "1.0.0",
+  "max_output_bytes": 56,
+  "model_ref": {
+    "digest": "sha256:8eb75581543c0fe531890214bd4462a908dfee59dffa9e27e1f93cfc346a6de9",
+    "model_id": "demo.hf-digits",
+    "version": "1.0.0"
+  },
+  "model_usage": "commercial",
+  "policy_ref": "policy:default-wasm-cpu",
+  "trust_root": {
+    "allowed_signers": [
+      "weekly-demo-hot-swap"
+    ]
+  }
+}
