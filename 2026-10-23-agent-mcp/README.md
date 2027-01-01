@@ -2,11 +2,15 @@
 
 **Traverse v0.15.0 · `traverse-mcp` 0.15.0 (crates.io) · `traverse-embedder-web` 0.15.0 · catalog `core.authorize@1.2.0`**
 
+Part of **[traverse-framework/weekly-demos](https://github.com/traverse-framework/weekly-demos)**, see the [repo README](../README.md) (week table) and [topic index](../INDEX.md).
+
+**The problem:** giving an agent a real MCP server usually means giving it room to improvise. It can ask for a version nobody pinned, invent a capability, or hand the server a tampered file, and you find out later. This week checks whether the published Traverse MCP server closes those doors, and whether it decides exactly like the browser and Node hosts.
+
 Atlas, an ops agent, tries to push a $2.4M offshore wire for a junior analyst. The catalog's `core.authorize@1.2.0` WASM (`sha256:0c318fff…`) decides it on three hosts, live from one button:
 
 | Host | Path | Engine |
 |---|---|---|
-| Browser | `traverse-embedder-web` 0.15.0 BundleEmbedder → `runtime.wasm` (`a254c161…`) | nested wasmi in the tab |
+| Browser | `traverse-embedder-web` 0.15.0 BundleEmbedder over `runtime.wasm` (`a254c161…`) | nested wasmi in the tab |
 | Node | same npm package, NodeFsBundleLoader | nested wasmi in Node |
 | **Agent** | **published `traverse-mcp` 0.15.0 binary**, stdio, Mode A `verified_public` over a digest-verified registry cache prepared from `index-v407` | native wasmtime |
 
@@ -32,7 +36,7 @@ npm install
 cargo +1.94.0 install traverse-mcp --version 0.15.0 --locked --root /tmp/tmcp-bin && cp /tmp/tmcp-bin/bin/traverse-mcp mcp/bin/
 npm run stage-mcp-fixture   # workaround for traverse#1720
 mcp/bin/traverse-mcp prepare-cache --synced-state mcp/synced-state.json --cache mcp/cache --ref 'core/core.authorize@=1.2.0' --json
-npm run digest-match        # Node + Node(sorted keys) + Agent → proof/*.json
+npm run digest-match        # Node, Node (sorted keys) and Agent, writes proof/*.json
 PORT=8777 npm start          # open http://127.0.0.1:8777  (#auto runs on load)
 ```
 
